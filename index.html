@@ -216,7 +216,6 @@
       gap: 10px;
     }
 
-    /* Clean circular logo without extra mismatched outer ring or padding gap */
     .hero-logo-circle {
       position: relative;
       width: min(285px, 76vw);
@@ -533,7 +532,6 @@
     }
 
     .size-btn {
-      min-width: 44px;
       padding: 6px 11px;
       border-radius: 8px;
       border: 1.5px solid var(--border-soft);
@@ -543,6 +541,7 @@
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
     .size-btn:hover:not(:disabled) {
       border-color: var(--magenta);
@@ -937,10 +936,11 @@
         <tr><th>Size / Age</th><th>Chest (in)</th><th>Waist (in)</th><th>Length (in)</th></tr>
       </thead>
       <tbody>
-        <tr><td>0-1 Y</td><td>19.5"</td><td>19"</td><td>17"</td></tr>
-        <tr><td>1-2 Y</td><td>21"</td><td>20"</td><td>19"</td></tr>
-        <tr><td>3-5 Y</td><td>24"</td><td>22"</td><td>23"</td></tr>
-        <tr><td>5-7 Y</td><td>26.5"</td><td>24"</td><td>27"</td></tr>
+        <tr><td>6-12M</td><td>19"</td><td>18.5"</td><td>16"</td></tr>
+        <tr><td>1-2Y</td><td>21"</td><td>20"</td><td>19"</td></tr>
+        <tr><td>2-3Y</td><td>22.5"</td><td>21"</td><td>21"</td></tr>
+        <tr><td>4-5Y</td><td>24.5"</td><td>22.5"</td><td>24"</td></tr>
+        <tr><td>6-7Y</td><td>26.5"</td><td>24"</td><td>27"</td></tr>
       </tbody>
     </table>
   </div>
@@ -979,7 +979,7 @@
         category: "Jumpsuits",
         price: 379,
         original_price: 499,
-        sizes: ["0-1 Y", "1-2 Y", "3-5 Y", "5-7 Y"],
+        sizes: ["6-12M", "1-2Y", "2-3Y", "4-5Y", "6-7Y"],
         out_of_stock_sizes: [],
         stock_status: "In Stock",
         fabric: "100% Pure Cotton • Breathable Weave",
@@ -991,7 +991,7 @@
         category: "Frocks",
         price: 379,
         original_price: 499,
-        sizes: ["0-1 Y", "1-2 Y", "3-5 Y", "5-7 Y"],
+        sizes: ["6-12M", "1-2Y", "2-3Y", "4-5Y", "6-7Y"],
         out_of_stock_sizes: [],
         stock_status: "In Stock",
         fabric: "100% Pure Cotton • Soft Comfort",
@@ -1003,7 +1003,7 @@
         category: "Sets",
         price: 379,
         original_price: 499,
-        sizes: ["0-1 Y", "1-2 Y", "3-5 Y", "5-7 Y"],
+        sizes: ["6-12M", "1-2Y", "2-3Y", "4-5Y", "6-7Y"],
         out_of_stock_sizes: [],
         stock_status: "In Stock",
         fabric: "100% Pure Cotton • Airy Layers",
@@ -1012,9 +1012,9 @@
     ];
 
     let products = [];
-    let selectedSizes = {};      // Stores the 1 chosen size per product id (starts unselected)
-    let activeSlideIndex = {};   // Current image index (0, 1, 2) per product id
-    let touchStartX = {};        // Swipe start X per product id
+    let selectedSizes = {};
+    let activeSlideIndex = {};
+    let touchStartX = {};
     let activeCategory = "All";
     let cart = [];
 
@@ -1022,6 +1022,13 @@
       cart = JSON.parse(localStorage.getItem("paruthi_cart") || "[]");
     } catch (_) {
       cart = [];
+    }
+
+    function splitListValues(rawText) {
+      return (rawText || "")
+        .split(/[|,]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
     }
 
     function resolveProductImage(rawImg) {
@@ -1160,8 +1167,8 @@
       return rows.slice(1).filter(r => r[0] || r[1]).map((r, idx) => {
         const obj = {};
         headers.forEach((h, i) => obj[h] = (r[i] || "").trim());
-        const sizes = (obj.sizes || "0-1 Y,1-2 Y,3-5 Y,5-7 Y").split(",").map(s => s.trim()).filter(Boolean);
-        const outSizes = (obj.out_of_stock_sizes || "").split(",").map(s => s.trim()).filter(Boolean);
+        const sizes = splitListValues(obj.sizes || "6-12M|1-2Y|2-3Y|4-5Y|6-7Y");
+        const outSizes = splitListValues(obj.out_of_stock_sizes || "");
         const imgs = buildImageList(obj);
         const pid = (obj.id && obj.id.trim()) ? `${obj.id.trim()}-${idx}` : `PRT-${idx + 1}`;
         return {
@@ -1341,7 +1348,6 @@
     }
 
     function selectSize(productId, size, btnEl) {
-      // Clicking the already selected size deselects it; clicking another selects only that one
       if (selectedSizes[productId] === size) {
         delete selectedSizes[productId];
         if (btnEl) btnEl.classList.remove("selected");
