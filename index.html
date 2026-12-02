@@ -163,6 +163,18 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cart-trigger.bag-pop {
+      animation: bagBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.35);
+    }
+
+    @keyframes bagBounce {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.08); }
+      100% { transform: scale(1); }
     }
 
     .cart-badge {
@@ -176,6 +188,11 @@
       display: inline-grid;
       place-items: center;
       padding: 0 5px;
+      transition: transform 0.25s ease;
+    }
+
+    .cart-badge.bump {
+      transform: scale(1.28);
     }
 
     .hero {
@@ -188,39 +205,84 @@
       max-width: 1120px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
+      grid-template-columns: 1fr 1.05fr;
       align-items: center;
       gap: 36px;
     }
 
-    .emblem-stage-card {
-      background: linear-gradient(145deg, #FFFDFC, #FDE7E4);
-      border: 2px solid var(--gold);
-      border-radius: 28px;
-      padding: 22px;
-      box-shadow: 0 18px 44px rgba(158, 11, 75, 0.13);
+    .emblem-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      gap: 10px;
     }
 
-    .hero-logo-frame {
-      width: 100%;
-      max-width: 310px;
+    .hero-logo-circle {
+      position: relative;
+      width: min(290px, 76vw);
       aspect-ratio: 1 / 1;
-      border-radius: 20px;
-      overflow: hidden;
-      background: var(--white);
-      border: 1.5px solid rgba(212, 175, 55, 0.6);
-      display: grid;
-      place-items: center;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      box-shadow: 0 16px 38px rgba(158, 11, 75, 0.14);
+      cursor: pointer;
+      transition: transform 0.28s ease;
     }
 
-    .hero-logo-frame img {
+    .hero-logo-circle:hover {
+      transform: scale(1.02);
+    }
+
+    .hero-logo-circle::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .hero-logo-circle.gold-click {
+      animation: goldRingPulse 0.65s ease-out;
+    }
+
+    .hero-logo-circle.gold-click::after {
+      animation: goldHaloExpand 0.65s ease-out;
+    }
+
+    @keyframes goldRingPulse {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7), 0 16px 38px rgba(158, 11, 75, 0.14);
+      }
+      50% {
+        transform: scale(1.04);
+        box-shadow: 0 0 24px 6px rgba(212, 175, 55, 0.55), 0 18px 42px rgba(158, 11, 75, 0.18);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0), 0 16px 38px rgba(158, 11, 75, 0.14);
+      }
+    }
+
+    @keyframes goldHaloExpand {
+      0% {
+        opacity: 0.9;
+        transform: scale(0.98);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.12);
+      }
+    }
+
+    .hero-logo-circle img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      border-radius: 50%;
+      object-fit: cover;
       display: block;
     }
 
@@ -382,14 +444,77 @@
       flex-direction: column;
     }
 
+    /* Swipeable multi-image frame (2-3 images per collection) */
     .product-img-wrap {
       position: relative;
       aspect-ratio: 4 / 4.4;
       background: #FDECEB;
       overflow: hidden;
+      touch-action: pan-y;
     }
 
-    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+    }
+
+    .slide-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--magenta-dark);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .slide-btn:hover {
+      background: var(--white);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .slide-btn.prev { left: 10px; }
+    .slide-btn.next { right: 10px; }
+
+    .slide-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 2;
+      background: rgba(43, 23, 32, 0.35);
+      padding: 4px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .slide-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .slide-dot.active {
+      background: var(--gold-light);
+      transform: scale(1.2);
+    }
 
     .badge-tag {
       position: absolute;
@@ -403,6 +528,7 @@
       padding: 4px 10px;
       border-radius: var(--radius-pill);
       text-transform: uppercase;
+      z-index: 2;
     }
 
     .badge-soldout { background: #4A3B41; border-color: #CCC; }
@@ -419,20 +545,44 @@
     .size-label-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 7px; }
     .size-guide-inline { color: var(--magenta); text-decoration: underline; cursor: pointer; background: none; border: none; font-size: 0.76rem; font-weight: 600; }
 
-    .size-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    /* Individual size selector bar per product */
+    .size-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding: 8px;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+    }
+
     .size-btn {
-      min-width: 40px;
+      min-width: 42px;
       padding: 6px 10px;
       border-radius: 8px;
       border: 1.5px solid var(--border-soft);
-      background: var(--bg-cream);
+      background: var(--white);
       color: var(--text-dark);
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .size-btn.selected { background: var(--magenta); color: var(--white); border-color: var(--gold); }
+    .size-btn.selected {
+      background: var(--magenta);
+      color: var(--white);
+      border-color: var(--gold);
+      box-shadow: 0 3px 10px rgba(158, 11, 75, 0.22);
+    }
     .size-btn:disabled { opacity: 0.42; text-decoration: line-through; cursor: not-allowed; }
+
+    .selected-size-note {
+      font-size: 0.78rem;
+      color: var(--magenta-dark);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
 
     .add-cart-btn {
       margin-top: auto;
@@ -445,6 +595,17 @@
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .add-cart-btn:hover:not(:disabled) {
+      background: var(--magenta-dark);
+    }
+    .add-cart-btn.added-state {
+      background: #1E8E5A;
+      border-color: var(--gold-light);
+      color: var(--white);
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(30, 142, 90, 0.28);
     }
     .add-cart-btn:disabled { background: #B9A7AE; border-color: #B9A7AE; cursor: not-allowed; }
 
@@ -654,8 +815,8 @@
 
       <div class="nav-actions">
         <button type="button" class="btn-outline-gold" onclick="openSizeModal()">Size Chart</button>
-        <button type="button" class="cart-trigger" onclick="toggleCart(true)">
-          Bag <span class="cart-badge" id="cartCount">0</span>
+        <button type="button" class="cart-trigger" id="headerBagBtn" onclick="toggleCart(true)">
+          Paruthi Bag <span class="cart-badge" id="cartCount">0</span>
         </button>
       </div>
     </div>
@@ -663,19 +824,18 @@
 
   <section class="hero" id="top">
     <div class="hero-inner">
-      <div class="emblem-stage-card">
-        <div class="hero-logo-frame">
+      <div class="emblem-stage">
+        <div class="hero-logo-circle" id="heroLogoCircle" onclick="triggerLogoGoldAnimation(this)" title="PARUTHI Emblem">
           <img id="heroLogoImg" alt="PARUTHI Emblem" />
         </div>
         <span id="logoStatusLabel" style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">PARUTHI • Simple Edition, Tiny Tradition</span>
       </div>
 
       <div class="hero-copy">
-        <span class="hero-pill">Handpicked Pure Cotton • Tiny Tradition</span>
-        <h1>Soft Cotton Staples Crafted With Everyday Tradition</h1>
+        <span class="hero-pill">PURE • SOFT • COMFORT</span>
+        <h1>Simple Edition, Tiny Tradition</h1>
         <p>
-          Breathable, skin-friendly cotton wear designed for comfort and timeless charm.
-          Pick your size, check live availability, and order directly via WhatsApp in seconds.
+          Breathable, skin-friendly cotton wear designed for comfort and charm. Pick your size, select the material, and order now.
         </p>
 
         <div class="hero-cta-row">
@@ -687,8 +847,8 @@
 
         <div class="trust-strip">
           <div class="trust-item">100% Pure Cotton<span>Gentle, breathable weave</span></div>
-          <div class="trust-item">Live Stock Sync<span>Updated straight from sheet</span></div>
-          <div class="trust-item">Easy Size Exchange<span>Clear measurement guide</span></div>
+          <div class="trust-item">Live Collection<span>Updated via CSV &amp; GitHub</span></div>
+          <div class="trust-item">Comfort Fit<span>Soft everyday cotton</span></div>
         </div>
       </div>
     </div>
@@ -696,8 +856,8 @@
 
   <section class="catalog-section" id="collection">
     <div class="section-header">
-      <div><h2>Little Wardrobe &amp; Cotton Collection</h2></div>
-      <div class="sync-status" id="syncStatus">Loading catalog...</div>
+      <div><h2>Pure Cotton Collection</h2></div>
+      <div class="sync-status" id="syncStatus">Loading collection...</div>
     </div>
 
     <div class="filter-bar">
@@ -705,7 +865,7 @@
         <button type="button" class="cat-pill active" data-cat="All">All</button>
       </div>
       <div class="search-box">
-        <input type="search" id="searchInput" placeholder="Search frocks, sets, cotton wear..." oninput="renderProducts()" />
+        <input type="search" id="searchInput" placeholder="Search cotton styles..." oninput="renderProducts()" />
       </div>
     </div>
 
@@ -718,16 +878,16 @@
         <h3>Shipping &amp; Dispatch Details</h3>
         <ul>
           <li><strong>Dispatch Time:</strong> Orders ship within 24–48 business hours.</li>
-          <li><strong>Delivery Charges:</strong> Flat ₹70 across India; <strong>Free Shipping</strong> above ₹1,499.</li>
-          <li><strong>Tracking:</strong> Tracking ID shared immediately on WhatsApp after dispatch.</li>
+          <li><strong>Delivery Charges:</strong> Flat ₹70 across India; <strong id="infoFreeShipText">Free Shipping above ₹1,499</strong>.</li>
+          <li><strong>Tracking:</strong> Tracking ID shared on WhatsApp after dispatch.</li>
         </ul>
       </div>
 
       <div class="info-card">
         <h3>Size Reference &amp; Fit</h3>
         <p>
-          Our cotton garments are pre-washed for minimal shrinkage. Between two sizes?
-          We recommend sizing up for relaxed all-day comfort.
+          Select the exact size for each garment before adding to your Paruthi Bag. Between two sizes?
+          Sizing up gives extra breathing room.
         </p>
         <button type="button" class="btn-outline-gold" style="margin-top: 12px;" onclick="openSizeModal()">
           View Full Measurement Chart
@@ -737,8 +897,8 @@
       <div class="info-card">
         <h3>Direct WhatsApp Ordering</h3>
         <p>
-          Add items and sizes to your bag, enter your delivery address, and tap
-          <strong>Order via WhatsApp</strong>—your itemized bill is sent directly to our team.
+          Pick each item's size separately, add to your <strong>Paruthi Bag</strong>, enter your delivery details, and tap
+          <strong>Order via WhatsApp</strong> to send your order summary directly.
         </p>
       </div>
     </div>
@@ -769,9 +929,9 @@
   <a id="floatingWa" class="floating-wa" href="#" target="_blank" rel="noopener">WhatsApp Us</a>
   <div class="backdrop" id="backdrop" onclick="closeAllOverlays()"></div>
 
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Bag">
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Paruthi Bag">
     <div class="drawer-head">
-      <h3>Your Shopping Bag</h3>
+      <h3>Paruthi Bag</h3>
       <button type="button" class="close-btn" onclick="toggleCart(false)">&times;</button>
     </div>
 
@@ -807,11 +967,10 @@
         <tr><th>Size / Age</th><th>Chest (in)</th><th>Waist (in)</th><th>Length (in)</th></tr>
       </thead>
       <tbody>
-        <tr><td>1-2 Y (XS)</td><td>21"</td><td>20"</td><td>19"</td></tr>
-        <tr><td>2-3 Y (S)</td><td>22.5"</td><td>21"</td><td>21"</td></tr>
-        <tr><td>3-4 Y (M)</td><td>24"</td><td>22"</td><td>23"</td></tr>
-        <tr><td>5-6 Y (L)</td><td>26"</td><td>23.5"</td><td>26"</td></tr>
-        <tr><td>7-8 Y (XL)</td><td>28"</td><td>25"</td><td>29"</td></tr>
+        <tr><td>0-1 Y</td><td>19.5"</td><td>19"</td><td>17"</td></tr>
+        <tr><td>1-2 Y</td><td>21"</td><td>20"</td><td>19"</td></tr>
+        <tr><td>3-5 Y</td><td>24"</td><td>22"</td><td>23"</td></tr>
+        <tr><td>5-7 Y</td><td>26.5"</td><td>24"</td><td>27"</td></tr>
       </tbody>
     </table>
   </div>
@@ -820,6 +979,7 @@
 
   <script>
     const LOGO_IMAGE_SRC = "Paruthilogo.webp";
+
     const FALLBACK_LOGO_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
         <circle cx="120" cy="120" r="112" fill="#FAD4D0" stroke="#D4AF37" stroke-width="6"/>
@@ -833,44 +993,60 @@
       brandName: "PARUTHI",
       whatsappNumber: "917339478996",
       sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF74AI53C07B9YrPYiT_RkQeFndjemz6o2g_cL7jDfqfmY-k-hJuFtKjGRtvvvn31sSFri8NyByKRE/pub?output=csv",
+      githubImageBase: "",
       shippingFlatRate: 70,
       freeShippingAbove: 1499,
       socialLinks: {
-        instagram: "https://www.instagram.com/houseof_paruthi?evlk=MWxsejAydDd5dWtxNg%3D%3D&utm_source=qr/",
-        facebook: "https://facebook.com/",
-        youtube: "https://youtube.com/"
+        instagram: "YOUR_INSTAGRAM_URL_HERE",
+        facebook: "YOUR_FACEBOOK_URL_HERE",
+        youtube: "YOUR_YOUTUBE_URL_HERE"
       }
     };
 
+    // Each product supports 2-3 images in `images: [img1, img2, img3]` for swipe left/right
     const DEMO_PRODUCTS = [
       {
         id: "PRT-01",
-        name: "Blush Petal Cotton Frock",
-        category: "Frocks",
-        price: 799,
-        original_price: 999,
-        sizes: ["1-2 Y", "2-3 Y", "3-4 Y", "5-6 Y"],
-        out_of_stock_sizes: ["5-6 Y"],
+        name: "White Star Ruffle Jumpsuit",
+        category: "Jumpsuits",
+        price: 379,
+        original_price: 499,
+        sizes: ["0-1 Y", "1-2 Y", "3-5 Y", "5-7 Y"],
+        out_of_stock_sizes: [],
         stock_status: "In Stock",
-        fabric: "100% Handloom Mulmul Cotton • Soft Lining",
-        image: FALLBACK_PRODUCT_IMG
+        fabric: "100% Pure Cotton • Breathable Weave",
+        images: [FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG]
       },
       {
         id: "PRT-02",
-        name: "Tiny Tradition Dungaree Set",
-        category: "Overalls & Sets",
-        price: 899,
-        original_price: 1150,
-        sizes: ["1-2 Y", "2-3 Y", "3-4 Y", "5-6 Y", "7-8 Y"],
+        name: "Royal Blue Daisy Frock",
+        category: "Frocks",
+        price: 379,
+        original_price: 499,
+        sizes: ["0-1 Y", "1-2 Y", "3-5 Y", "5-7 Y"],
         out_of_stock_sizes: [],
         stock_status: "In Stock",
-        fabric: "Breathable Slub Cotton • Coconut Buttons",
-        image: FALLBACK_PRODUCT_IMG
+        fabric: "100% Pure Cotton • Soft Comfort",
+        images: [FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG]
+      },
+      {
+        id: "PRT-03",
+        name: "Tiered Eyelet Top & Shorts Set",
+        category: "Sets",
+        price: 379,
+        original_price: 499,
+        sizes: ["0-1 Y", "1-2 Y", "3-5 Y", "5-7 Y"],
+        out_of_stock_sizes: [],
+        stock_status: "In Stock",
+        fabric: "100% Pure Cotton • Airy Layers",
+        images: [FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG]
       }
     ];
 
     let products = [];
-    let selectedSizes = {};
+    let selectedSizes = {};      // Independent selected size per product id
+    let activeSlideIndex = {};   // Current image index (0, 1, 2) per product id
+    let touchStartX = {};        // Swipe start X per product id
     let activeCategory = "All";
     let cart = [];
 
@@ -878,6 +1054,36 @@
       cart = JSON.parse(localStorage.getItem("paruthi_cart") || "[]");
     } catch (_) {
       cart = [];
+    }
+
+    function resolveProductImage(rawImg) {
+      const val = (rawImg || "").trim();
+      if (!val) return FALLBACK_PRODUCT_IMG;
+      if (/^(https?:\/\/|data:|blob:|\/)/i.test(val)) return val;
+      const base = (STORE_CONFIG.githubImageBase || "").trim();
+      if (!base) return val;
+      return base.endsWith("/") ? base + val : base + "/" + val;
+    }
+
+    function buildImageList(obj) {
+      const rawList = [];
+      if (obj.image) {
+        obj.image.split("|").forEach(part => {
+          if (part.trim()) rawList.push(part.trim());
+        });
+      }
+      if (obj.image_2 && obj.image_2.trim()) rawList.push(obj.image_2.trim());
+      if (obj.image_3 && obj.image_3.trim()) rawList.push(obj.image_3.trim());
+
+      if (rawList.length === 0) return [FALLBACK_PRODUCT_IMG];
+      return rawList.slice(0, 3).map(resolveProductImage);
+    }
+
+    function triggerLogoGoldAnimation(el) {
+      if (!el) return;
+      el.classList.remove("gold-click");
+      void el.offsetWidth;
+      el.classList.add("gold-click");
     }
 
     function applyLogoImages() {
@@ -892,7 +1098,7 @@
           this.dataset.fallbackApplied = "1";
           this.src = FALLBACK_LOGO_SVG;
           if (labelEl) {
-            labelEl.textContent = "Using built-in emblem (check Paruthilogo.webp path)";
+            labelEl.textContent = `Check logo filename (${LOGO_IMAGE_SRC})`;
           }
         };
         img.src = LOGO_IMAGE_SRC;
@@ -905,9 +1111,14 @@
       const yearEl = document.getElementById("yearNow");
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+      const shipFormatted = `₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}`;
       const bannerEl = document.getElementById("shippingBannerText");
       if (bannerEl) {
-        bannerEl.textContent = `Pure Cotton Craft • Free Shipping on Orders Above ₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}`;
+        bannerEl.textContent = `Pure Cotton Craft • Free Shipping on Orders Above ${shipFormatted}`;
+      }
+      const infoFreeShipEl = document.getElementById("infoFreeShipText");
+      if (infoFreeShipEl) {
+        infoFreeShipEl.textContent = `Free Shipping above ${shipFormatted}`;
       }
 
       const generalWa = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Hi PARUTHI! I would like to know more about your cotton collection.")}`;
@@ -938,7 +1149,7 @@
       renderProducts();
 
       if (!STORE_CONFIG.sheetCsvUrl) {
-        if (statusEl) statusEl.textContent = "Preview Catalog • Ready for Google Sheets CSV";
+        if (statusEl) statusEl.textContent = "Preview collection • Ready for CSV";
         return;
       }
 
@@ -955,17 +1166,17 @@
         const parsed = parseCsv(csvText);
         if (parsed.length > 0) {
           products = parsed;
-          if (statusEl) statusEl.textContent = `Live stock synced (${parsed.length} items)`;
+          if (statusEl) statusEl.textContent = `Live collection (${parsed.length} items)`;
           initCategories();
           renderProducts();
         } else if (statusEl) {
-          statusEl.textContent = "Showing sample stock (Sheet empty)";
+          statusEl.textContent = "Showing sample items (CSV empty)";
         }
       } catch (_) {
         if (statusEl) {
           statusEl.textContent = location.protocol === "file:"
-            ? "Local file mode • Showing sample stock"
-            : "Showing sample stock • Check CSV publish setting";
+            ? "Local preview • Showing sample items"
+            : "Showing sample items • Check CSV link";
         }
       } finally {
         if (timer) clearTimeout(timer);
@@ -994,8 +1205,9 @@
       return rows.slice(1).filter(r => r[0] || r[1]).map((r, idx) => {
         const obj = {};
         headers.forEach((h, i) => obj[h] = (r[i] || "").trim());
-        const sizes = (obj.sizes || "S,M,L").split(",").map(s => s.trim()).filter(Boolean);
+        const sizes = (obj.sizes || "0-1 Y,1-2 Y,3-5 Y,5-7 Y").split(",").map(s => s.trim()).filter(Boolean);
         const outSizes = (obj.out_of_stock_sizes || "").split(",").map(s => s.trim()).filter(Boolean);
+        const imgs = buildImageList(obj);
         return {
           id: obj.id || `PRT-${idx + 1}`,
           name: obj.name || "Cotton Garment",
@@ -1006,7 +1218,8 @@
           out_of_stock_sizes: outSizes,
           stock_status: obj.stock_status || "In Stock",
           fabric: obj.fabric || "100% Pure Cotton",
-          image: obj.image || FALLBACK_PRODUCT_IMG
+          images: imgs,
+          image: imgs[0]
         };
       });
     }
@@ -1029,6 +1242,59 @@
       renderProducts();
     }
 
+    function getProductImages(p) {
+      if (Array.isArray(p.images) && p.images.length > 0) {
+        return p.images.map(resolveProductImage);
+      }
+      return [resolveProductImage(p.image)];
+    }
+
+    function stepProductSlide(productId, delta) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const imgs = getProductImages(product);
+      if (imgs.length <= 1) return;
+      const cur = activeSlideIndex[productId] || 0;
+      const next = (cur + delta + imgs.length) % imgs.length;
+      setProductSlide(productId, next);
+    }
+
+    function setProductSlide(productId, index) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const imgs = getProductImages(product);
+      activeSlideIndex[productId] = Math.max(0, Math.min(index, imgs.length - 1));
+
+      const card = document.querySelector(`.product-card[data-pid="${productId}"]`);
+      if (!card) return;
+      const imgEl = card.querySelector(".product-slide-img");
+      if (imgEl) {
+        imgEl.dataset.fb = "";
+        imgEl.src = imgs[activeSlideIndex[productId]];
+      }
+      card.querySelectorAll(".slide-dot").forEach((dot, idx) => {
+        dot.classList.toggle("active", idx === activeSlideIndex[productId]);
+      });
+    }
+
+    function handleTouchStart(productId, e) {
+      if (e.touches && e.touches.length > 0) {
+        touchStartX[productId] = e.touches[0].clientX;
+      }
+    }
+
+    function handleTouchEnd(productId, e) {
+      const startX = touchStartX[productId];
+      if (typeof startX !== "number" || !e.changedTouches || e.changedTouches.length === 0) return;
+      const endX = e.changedTouches[0].clientX;
+      const diff = endX - startX;
+      if (Math.abs(diff) > 35) {
+        if (diff < 0) stepProductSlide(productId, 1);   // Swipe left -> next photo
+        else stepProductSlide(productId, -1);          // Swipe right -> previous photo
+      }
+      delete touchStartX[productId];
+    }
+
     function renderProducts() {
       const searchEl = document.getElementById("searchInput");
       const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
@@ -1042,7 +1308,7 @@
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:32px;">No garments match your filter.</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:32px;">No items match your filter.</p>`;
         return;
       }
 
@@ -1056,14 +1322,20 @@
         }
 
         const activeSize = selectedSizes[p.id] || "";
+        const imgs = getProductImages(p);
+        const slideIdx = Math.min(activeSlideIndex[p.id] || 0, imgs.length - 1);
+        const hasMulti = imgs.length > 1;
+
         const discount = p.original_price > p.price
           ? Math.round(((p.original_price - p.price) / p.original_price) * 100)
           : 0;
 
         return `
           <article class="product-card" data-pid="${p.id}">
-            <div class="product-img-wrap">
-              <img src="${p.image || FALLBACK_PRODUCT_IMG}" alt="${p.name}" loading="lazy"
+            <div class="product-img-wrap"
+              ontouchstart="handleTouchStart('${p.id}', event)"
+              ontouchend="handleTouchEnd('${p.id}', event)">
+              <img class="product-slide-img" src="${imgs[slideIdx]}" alt="${p.name}" loading="lazy"
                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${FALLBACK_PRODUCT_IMG}';}" />
               ${isAllSoldOut
                 ? `<span class="badge-tag badge-soldout">Sold Out</span>`
@@ -1071,6 +1343,16 @@
                   ? `<span class="badge-tag">${discount}% Off</span>`
                   : `<span class="badge-tag">Pure Cotton</span>`
               }
+              ${hasMulti ? `
+                <button type="button" class="slide-btn prev" aria-label="Previous image" onclick="stepProductSlide('${p.id}', -1)">&lsaquo;</button>
+                <button type="button" class="slide-btn next" aria-label="Next image" onclick="stepProductSlide('${p.id}', 1)">&rsaquo;</button>
+                <div class="slide-dots">
+                  ${imgs.map((_, i) => `
+                    <button type="button" class="slide-dot ${i === slideIdx ? "active" : ""}"
+                      aria-label="Image ${i + 1}" onclick="setProductSlide('${p.id}', ${i})"></button>
+                  `).join("")}
+                </div>
+              ` : ""}
             </div>
             <div class="product-body">
               <div class="product-meta">${p.category}</div>
@@ -1083,11 +1365,11 @@
               </div>
 
               <div class="size-label-row">
-                <span>Select Size:</span>
+                <span>Choose Size for Billing:</span>
                 <button type="button" class="size-guide-inline" onclick="openSizeModal()">Size Chart</button>
               </div>
 
-              <div class="size-pills">
+              <div class="size-pills" role="group" aria-label="Sizes for ${p.name}">
                 ${p.sizes.map(sz => {
                   const oos = isAllSoldOut || p.out_of_stock_sizes.includes(sz);
                   const isSel = !oos && activeSize === sz;
@@ -1097,9 +1379,13 @@
                 }).join("")}
               </div>
 
+              <div class="selected-size-note" id="sizeNote-${p.id}">
+                ${isAllSoldOut ? "Currently unavailable" : `Selected Size: ${activeSize || "None"}`}
+              </div>
+
               <button type="button" class="add-cart-btn" ${isAllSoldOut ? "disabled" : ""}
-                onclick="addToCart('${p.id}')">
-                ${isAllSoldOut ? "Out of Stock" : "Add to Bag"}
+                onclick="addToCart('${p.id}', this)">
+                ${isAllSoldOut ? "Out of Stock" : "Add to Paruthi Bag"}
               </button>
             </div>
           </article>
@@ -1114,17 +1400,20 @@
         card.querySelectorAll(".size-btn").forEach(b => b.classList.remove("selected"));
         btnEl.classList.add("selected");
       }
+      const noteEl = document.getElementById(`sizeNote-${productId}`);
+      if (noteEl) noteEl.textContent = `Selected Size: ${size}`;
     }
 
-    function addToCart(productId) {
+    function addToCart(productId, btnEl) {
       const product = products.find(p => p.id === productId);
       if (!product) return;
       const size = selectedSizes[productId];
       if (!size) {
-        showToast("Please select an available size.");
+        showToast("Please select a size for this item first.");
         return;
       }
 
+      const imgs = getProductImages(product);
       const key = `${product.id}__${size}`;
       const existing = cart.find(item => item.key === key);
       if (existing) {
@@ -1136,14 +1425,25 @@
           name: product.name,
           size,
           price: product.price,
-          image: product.image || FALLBACK_PRODUCT_IMG,
+          image: imgs[0] || FALLBACK_PRODUCT_IMG,
           qty: 1
         });
       }
 
       saveCart();
-      updateCartUI();
-      showToast(`Added ${product.name} (${size}) to bag`);
+      updateCartUI(true);
+
+      if (btnEl) {
+        clearTimeout(btnEl.__addedTimer);
+        btnEl.classList.add("added-state");
+        btnEl.textContent = `✓ Added (${size}) to Paruthi Bag`;
+        btnEl.__addedTimer = setTimeout(() => {
+          btnEl.classList.remove("added-state");
+          btnEl.textContent = "Add to Paruthi Bag";
+        }, 1200);
+      }
+
+      showToast(`Added ${product.name} • Size ${size} to Paruthi Bag`);
     }
 
     function changeQty(key, delta) {
@@ -1161,19 +1461,36 @@
       } catch (_) {}
     }
 
-    function updateCartUI() {
+    function updateCartUI(animateBag = false) {
       const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
       const countEl = document.getElementById("cartCount");
-      if (countEl) countEl.textContent = totalItems;
+      const bagBtn = document.getElementById("headerBagBtn");
+
+      if (countEl) {
+        countEl.textContent = totalItems;
+        if (animateBag) {
+          countEl.classList.remove("bump");
+          void countEl.offsetWidth;
+          countEl.classList.add("bump");
+          setTimeout(() => countEl.classList.remove("bump"), 280);
+        }
+      }
+
+      if (bagBtn && animateBag) {
+        bagBtn.classList.remove("bag-pop");
+        void bagBtn.offsetWidth;
+        bagBtn.classList.add("bag-pop");
+        setTimeout(() => bagBtn.classList.remove("bag-pop"), 460);
+      }
 
       const listEl = document.getElementById("cartItems");
       if (listEl) {
         if (cart.length === 0) {
-          listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:40px 10px;">Your PARUTHI shopping bag is empty.</p>`;
+          listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:40px 10px;">Your Paruthi Bag is empty.</p>`;
         } else {
           listEl.innerHTML = cart.map(item => `
             <div class="cart-item">
-              <img src="${item.image || FALLBACK_PRODUCT_IMG}" alt="${item.name}"
+              <img src="${resolveProductImage(item.image)}" alt="${item.name}"
                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${FALLBACK_PRODUCT_IMG}';}" />
               <div class="cart-item-info">
                 <div class="cart-item-title">${item.name}</div>
@@ -1204,7 +1521,7 @@
 
     function checkoutWhatsApp() {
       if (cart.length === 0) {
-        showToast("Your bag is empty. Add an item first!");
+        showToast("Your Paruthi Bag is empty. Add an item first!");
         return;
       }
 
@@ -1222,7 +1539,7 @@
       const total = subtotal + shipping;
 
       const lines = cart.map((item, i) =>
-        `${i + 1}. ${item.name} (${item.size}) x${item.qty} = ₹${(item.price * item.qty).toLocaleString("en-IN")}`
+        `${i + 1}. ${item.name} [Size: ${item.size}] x${item.qty} = ₹${(item.price * item.qty).toLocaleString("en-IN")}`
       ).join("\n");
 
       const message =
