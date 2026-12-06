@@ -2781,5 +2781,49 @@ Address: ${address}`;
       window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
     }
   </script>
+  <script>
+  const FREE_SHIPPING_THRESHOLD = 1499;
+  const STANDARD_SHIPPING_FEE = 70;
+
+  function formatINR(amount) {
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0,
+    }).format(amount);
+  }
+
+  // Call this inside your existing addToCart / renderCart function
+  function updateCartTotals(cartItems) {
+    const subtotal = cartItems.reduce(
+      (sum, item) => sum + Number(item.price) * Number(item.quantity),
+      0
+    );
+
+    const shippingCharge =
+      subtotal > 0 && subtotal < FREE_SHIPPING_THRESHOLD
+        ? STANDARD_SHIPPING_FEE
+        : 0;
+
+    const total = subtotal + shippingCharge;
+
+    const subtotalEl = document.getElementById("cart-subtotal");
+    const shippingEl = document.getElementById("cart-shipping");
+    const totalEl = document.getElementById("cart-total");
+
+    if (subtotalEl) subtotalEl.textContent = formatINR(subtotal);
+    if (shippingEl) {
+      shippingEl.textContent =
+        subtotal === 0
+          ? formatINR(0)
+          : shippingCharge > 0
+          ? formatINR(shippingCharge)
+          : "Free";
+    }
+    if (totalEl) totalEl.textContent = formatINR(total);
+
+    return { subtotal, shippingCharge, total };
+  }
+</script>
 </body>
 </html>
