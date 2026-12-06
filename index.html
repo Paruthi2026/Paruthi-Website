@@ -96,8 +96,6 @@
       min-width: 0;
       overflow: hidden;
       position: relative;
-      user-select: text;
-      -webkit-user-select: text;
       mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
     }
@@ -107,13 +105,10 @@
       align-items: center;
       white-space: nowrap;
       will-change: transform;
-      user-select: text;
-      -webkit-user-select: text;
       animation: runningTicker 22s linear infinite;
     }
 
-    .ticker-track:hover,
-    .ticker-track:focus-within {
+    .ticker-track:hover {
       animation-play-state: paused;
     }
 
@@ -1339,8 +1334,8 @@
     <div class="top-bar-inner">
       <div class="ticker-viewport" aria-label="Store Announcements">
         <div class="ticker-track">
-          <span class="ticker-item" id="tickerTextA">PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HAKOBA FAB • FREE SHIPPING ABOVE ₹1,499</span>
-          <span class="ticker-item" id="tickerTextB" aria-hidden="true">PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HAKOBA FAB • FREE SHIPPING ABOVE ₹1,499</span>
+          <span class="ticker-item" id="tickerTextA">PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HAKOBA COTTON • FREE SHIPPING ABOVE ₹1,499</span>
+          <span class="ticker-item" id="tickerTextB" aria-hidden="true">PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HAKOBA COTTON • FREE SHIPPING ABOVE ₹1,499</span>
         </div>
       </div>
       <div class="top-social">
@@ -1407,7 +1402,7 @@
       </div>
 
       <div class="hero-copy">
-        <span class="hero-pill">HAKOBA FAB</span>
+        <span class="hero-pill">HAKOBA Cotton</span>
         <h1>Simple Edition, Tiny Tradition</h1>
         <p>
           Breathable, skin-friendly cotton wear designed for comfort and charm. Pick your size, select the material, and order now.
@@ -1421,8 +1416,8 @@
         </div>
 
         <div class="trust-strip">
-          <div class="trust-item">HAKOBA FAB<span>Gentle, breathable weave</span></div>
-          <div class="trust-item">Kiddos to Grown-Up<span>Custom &amp; everyday wear</span></div>
+          <div class="trust-item">HAKOBA Cotton<span>Gentle, breathable weave</span></div>
+          <div class="trust-item">Kiddos to Grown-Ups<span>Custom &amp; everyday wear</span></div>
           <div class="trust-item">Crafted in Tiruppur<span>Reaching across the globe</span></div>
         </div>
       </div>
@@ -1431,7 +1426,7 @@
 
   <section class="catalog-section" id="collection">
     <div class="section-header">
-      <div><h2>HAKOBA FAB Collection</h2></div>
+      <div><h2>HAKOBA Cotton Collection</h2></div>
     </div>
 
     <div class="filter-bar">
@@ -1465,11 +1460,11 @@
               <line x1="2" y1="12" x2="22" y2="12"></line>
               <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
-            <span>HAKOBA FAB • Customized Collections</span>
+            <span>HAKOBA Cotton • Customised Collections</span>
           </div>
           <h2>Tailored Your Way — Fab, Cut, Fit</h2>
           <p class="custom-lead">
-            Our signature edge is bespoke <strong>HAKOBA FAB</strong> wear made for <strong>kiddos to grown-up</strong>—matching siblings, mom-and-me sets, or custom measurements crafted in <strong>affordable premium cotton</strong>.
+            Our signature edge is bespoke <strong>HAKOBA Cotton</strong> wear made for <strong>kiddos to grown-ups</strong>—matching siblings, mom-and-me sets, or custom measurements crafted in <strong>affordable premium cotton</strong>.
           </p>
         </div>
 
@@ -1491,13 +1486,13 @@
       <div class="fcf-grid">
         <div class="fcf-card">
           <div class="fcf-card-tag">Step 01 • Fab</div>
-          <h3>Pick Your FAB</h3>
-          <p>Choose HAKOBA FAB, soft cambric, breathable weave, stripes, or printed cottons suited for delicate skin and warm days.</p>
+          <h3>Pick Your Fabric</h3>
+          <p>Choose HAKOBA cotton, soft cambric, breathable weave, stripes, or printed cottons suited for delicate skin and warm days.</p>
         </div>
         <div class="fcf-card">
           <div class="fcf-card-tag">Step 02 • Cut</div>
           <h3>Pick Your Cut</h3>
-          <p>Select silhouettes, collars, ruffles, sleeves, or jumpsuits crafted for kiddos to grown-up at honest pricing.</p>
+          <p>Select silhouettes, collars, ruffles, sleeves, or jumpsuits crafted for kiddos to grown-ups at honest pricing.</p>
         </div>
         <div class="fcf-card">
           <div class="fcf-card-tag">Step 03 • Fit</div>
@@ -1519,7 +1514,7 @@
     <div class="choose-box">
       <div class="choose-header">
         <h2>Why Choose Us?</h2>
-        <span class="choose-tagline">Single to Bulk Customized</span>
+        <span class="choose-tagline">Single to Bulk Available</span>
       </div>
       <div class="choose-list-grid">
         <div class="choose-pill-card"><span class="choose-check">✓</span><span>Direct Manufacturer Pricing</span></div>
@@ -1536,7 +1531,7 @@
       <div class="info-card">
         <h3>Shipping &amp; Dispatch Details</h3>
         <ul>
-          <li><strong>Dispatch Time:</strong> Orders ship within 3-5 Days.</li>
+          <li><strong>Dispatch Time:</strong> Orders ship within 24–48 business hours.</li>
           <li><strong>Free Shipping:</strong> <strong id="infoFreeShipText">Free Shipping above ₹1,499</strong>.</li>
           <li><strong>Tracking:</strong> Tracking ID shared on WhatsApp after dispatch.</li>
         </ul>
@@ -1711,7 +1706,7 @@
         size_orig_prices: { "6-12M": 499, "1-2Y": 549, "2-3Y": 599, "4-5Y": 629, "6-7Y": 659 },
         out_of_stock_sizes: [],
         stock_status: "In Stock",
-        fabric: "HAKOBA FAB • Breathable Weave",
+        fabric: "HAKOBA Cotton • Breathable Weave",
         images: [FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG]
       },
       {
@@ -1726,7 +1721,7 @@
         size_orig_prices: { "6-12M": 499, "1-2Y": 549, "2-3Y": 599, "4-5Y": 629, "6-7Y": 659 },
         out_of_stock_sizes: [],
         stock_status: "Low Stock",
-        fabric: "HAKOBA FAB • Soft Comfort",
+        fabric: "HAKOBA Cotton • Soft Comfort",
         images: [FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG]
       },
       {
@@ -1741,7 +1736,7 @@
         size_orig_prices: { "6-12M": 499, "1-2Y": 549, "2-3Y": 599, "4-5Y": 629, "6-7Y": 659 },
         out_of_stock_sizes: [],
         stock_status: "In Stock",
-        fabric: "FAB Cotton • Airy Layers",
+        fabric: "HAKOBA Cotton • Airy Layers",
         images: [FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG]
       }
     ];
@@ -1770,14 +1765,12 @@
     }
 
     function resolveProductImage(rawImg) {
-      let val = (rawImg || "").trim();
+      const val = (rawImg || "").trim();
       if (!val) return FALLBACK_PRODUCT_IMG;
       if (/^(https?:\/\/|data:|blob:|\/)/i.test(val)) return val;
-      val = val.replace(/^\.\/+/, "");
-      const base = (STORE_CONFIG.githubImageBase || "").trim().replace(/^\/+|\/+$/g, "");
+      const base = (STORE_CONFIG.githubImageBase || "").trim();
       if (!base) return val;
-      if (val.toLowerCase().startsWith(base.toLowerCase() + "/")) return val;
-      return `${base}/${val}`;
+      return base.endsWith("/") ? base + val : base + "/" + val;
     }
 
     function buildImageList(obj) {
@@ -1950,7 +1943,7 @@
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
       const shipFormatted = `₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}`;
-      const tickerMsg = `PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HAKOBA FAB • FREE SHIPPING ABOVE ${shipFormatted}`;
+      const tickerMsg = `PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HAKOBA COTTON • FREE SHIPPING ABOVE ${shipFormatted}`;
       const tickerA = document.getElementById("tickerTextA");
       const tickerB = document.getElementById("tickerTextB");
       if (tickerA) tickerA.textContent = tickerMsg;
@@ -2049,14 +2042,10 @@
         if (ch === '"' && inQuotes && next === '"') { cur += '"'; i++; }
         else if (ch === '"') { inQuotes = !inQuotes; }
         else if (ch === ',' && !inQuotes) { row.push(cur.trim()); cur = ""; }
-        else if ((ch === '
-' || ch === '
-') && !inQuotes) {
+        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
           if (cur !== "" || row.length > 0) { row.push(cur.trim()); rows.push(row); }
           cur = ""; row = [];
-          if (ch === '
-' && next === '
-') i++;
+          if (ch === '\r' && next === '\n') i++;
         } else { cur += ch; }
       }
       if (cur !== "" || row.length > 0) { row.push(cur.trim()); rows.push(row); }
@@ -2078,35 +2067,32 @@
           });
         }
 
-        const itemName = (obj.name || obj.product_name || obj.title || "").trim();
-        const rawPrice = (obj.price || obj.product_price || obj.rate || "").trim();
-
-        if (!itemName && !rawPrice) return;
+        if (!obj.name && !obj.price && rawBanner) return;
 
         const sizes = splitListValues(obj.sizes || "6-12M|1-2Y|2-3Y|4-5Y|6-7Y");
-        const sizePrices = buildSizePriceMap(sizes, rawPrice || "0");
-        const sizeOrigPrices = buildSizePriceMap(sizes, obj.original_price || obj.mrp || "0");
+        const sizePrices = buildSizePriceMap(sizes, obj.price || "0");
+        const sizeOrigPrices = buildSizePriceMap(sizes, obj.original_price || "0");
         const firstPrice = sizePrices[sizes[0]] || 0;
         const firstOrig = sizeOrigPrices[sizes[0]] || 0;
 
         const outSizes = splitListValues(obj.out_of_stock_sizes || "");
         const imgs = buildImageList(obj);
-        const rawStyleId = (obj.id || obj.style_id || obj.sku || "").trim() || `PRT-${idx + 1}`;
+        const rawStyleId = (obj.id && obj.id.trim()) ? obj.id.trim() : `PRT-${idx + 1}`;
         const pid = `${rawStyleId}-${idx}`;
 
         items.push({
           id: pid,
           style_id: rawStyleId,
-          name: itemName || "Cotton Garment",
-          category: (obj.category || "Collection").trim(),
+          name: obj.name || "Cotton Garment",
+          category: obj.category || "Collection",
           price: firstPrice,
           original_price: firstOrig,
           sizes,
           size_prices: sizePrices,
           size_orig_prices: sizeOrigPrices,
           out_of_stock_sizes: outSizes,
-          stock_status: (obj.stock_status || obj.status || "In Stock").trim(),
-          fabric: (obj.fabric || "HAKOBA FAB").trim(),
+          stock_status: obj.stock_status || "In Stock",
+          fabric: obj.fabric || "HAKOBA Cotton",
           images: imgs,
           image: imgs[0]
         });
@@ -2121,7 +2107,7 @@
       if (!wrap) return;
       wrap.innerHTML = cats.map(c => `
         <button type="button" class="cat-pill ${c === activeCategory ? "active" : ""}"
-          onclick="setCategory('${c.replace(/'/g, "\'")}')">${c}</button>
+          onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c}</button>
       `).join("");
     }
 
@@ -2274,7 +2260,7 @@
       if (imgs.length > 1) {
         thumbsWrap.innerHTML = imgs.map((src, i) => `
           <button type="button" class="zoom-thumb ${i === currentSlide ? "active" : ""}"
-            onclick="switchZoomThumb('${src.replace(/'/g, "\'")}', this)">
+            onclick="switchZoomThumb('${src.replace(/'/g, "\\'")}', this)">
             <img src="${src}" alt="View ${i + 1}" />
           </button>
         `).join("");
@@ -2288,7 +2274,7 @@
         const isSel = !oos && selectedSizes[product.id] === sz;
         return `<button type="button" class="size-btn ${isSel ? "selected" : ""}"
           ${oos ? "disabled" : ""}
-          onclick="selectZoomSize('${product.id}', '${sz.replace(/'/g, "\'")}', this)">${sz}</button>`;
+          onclick="selectZoomSize('${product.id}', '${sz.replace(/'/g, "\\'")}', this)">${sz}</button>`;
       }).join("");
 
       const addBtn = document.getElementById("zoomAddBtn");
@@ -2474,7 +2460,7 @@
                   const isSel = !oos && activeSize === sz;
                   return `<button type="button" class="size-btn ${isSel ? "selected" : ""}"
                     ${oos ? "disabled" : ""}
-                    onclick="selectSize('${p.id}', '${sz.replace(/'/g, "\'")}', this)">${sz}</button>`;
+                    onclick="selectSize('${p.id}', '${sz.replace(/'/g, "\\'")}', this)">${sz}</button>`;
                 }).join("")}
               </div>
 
@@ -2688,8 +2674,7 @@
 
       const lines = cart.map((item, i) =>
         `${i + 1}. ${item.name}${item.style_id ? ` (${item.style_id})` : ""} [Size: ${item.size}] x${item.qty} = ₹${(item.price * item.qty).toLocaleString("en-IN")}`
-      ).join("
-");
+      ).join("\n");
 
       const message =
 `Hello *PARUTHI*! Order Ref: *${orderRef}*
