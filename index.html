@@ -73,11 +73,12 @@
     .brand-social-btn.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
     .brand-social-btn.fb { background: #1877F2; }
 
+    /* Running Top Bar */
     .top-bar {
       background: linear-gradient(90deg, var(--magenta-dark), var(--magenta), var(--magenta-dark));
       color: var(--white);
       font-size: 0.82rem;
-      padding: 8px 16px;
+      padding: 8px 14px;
     }
 
     .top-bar-inner {
@@ -87,11 +88,43 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
       gap: 12px;
     }
 
-    .top-social { display: flex; align-items: center; gap: 8px; }
+    .ticker-viewport {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      will-change: transform;
+      animation: runningTicker 22s linear infinite;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      display: inline-block;
+      padding-right: 36px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    @keyframes runningTicker {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .top-social { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .top-social .brand-social-btn { width: 26px; height: 26px; box-shadow: none; }
     .top-social .brand-social-btn svg { width: 13px; height: 13px; }
 
@@ -99,8 +132,8 @@
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(255, 249, 248, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 249, 248, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-soft);
       width: 100%;
     }
@@ -133,6 +166,8 @@
       flex-shrink: 0;
       display: grid;
       place-items: center;
+      border: 1px solid var(--gold);
+      background: var(--bg-blush);
     }
 
     .brand-title-group { display: flex; flex-direction: column; min-width: 0; }
@@ -154,12 +189,12 @@
       text-overflow: ellipsis;
     }
 
-    .nav-links { display: flex; align-items: center; gap: 22px; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
     .nav-links button, .nav-links a {
       background: none;
       border: none;
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 600;
       color: var(--text-dark);
       cursor: pointer;
@@ -233,9 +268,7 @@
       transition: transform 0.25s ease;
     }
 
-    .cart-badge.bump {
-      transform: scale(1.28);
-    }
+    .cart-badge.bump { transform: scale(1.28); }
 
     .hero {
       background: radial-gradient(circle at top center, #FFEAE8 0%, var(--bg-blush) 55%, var(--bg-cream) 100%);
@@ -597,9 +630,7 @@
       stroke-width: 2;
       transition: fill 0.2s ease;
     }
-    .fav-card-btn.is-fav svg {
-      fill: #E11D48;
-    }
+    .fav-card-btn.is-fav svg { fill: #E11D48; }
     .share-card-btn svg {
       width: 15px;
       height: 15px;
@@ -720,9 +751,7 @@
       transition: all 0.15s ease;
       white-space: nowrap;
     }
-    .size-btn:hover:not(:disabled) {
-      border-color: var(--magenta);
-    }
+    .size-btn:hover:not(:disabled) { border-color: var(--magenta); }
     .size-btn.selected {
       background: var(--magenta);
       color: var(--white);
@@ -744,9 +773,7 @@
       cursor: pointer;
       transition: transform 0.2s ease, background-color 0.25s ease, box-shadow 0.25s ease;
     }
-    .add-cart-btn:hover:not(:disabled) {
-      background: var(--magenta-dark);
-    }
+    .add-cart-btn:hover:not(:disabled) { background: var(--magenta-dark); }
     .add-cart-btn.added-state {
       background: #1E8E5A;
       border-color: var(--gold-light);
@@ -756,11 +783,11 @@
     }
     .add-cart-btn:disabled { background: #B9A7AE; border-color: #B9A7AE; cursor: not-allowed; }
 
-    /* Highlighted Customised Collections Section */
+    /* Customised Collections Section */
     .custom-highlight-section {
       max-width: 1220px;
       width: 100%;
-      margin: 0 auto 40px;
+      margin: 0 auto 36px;
       padding: 0 16px;
     }
 
@@ -900,6 +927,81 @@
       border-radius: var(--radius-pill);
     }
 
+    /* Why Choose Us Section */
+    .choose-section {
+      max-width: 1220px;
+      width: 100%;
+      margin: 0 auto 40px;
+      padding: 0 16px;
+    }
+
+    .choose-box {
+      background: var(--white);
+      border: 1.5px solid var(--gold);
+      border-radius: 22px;
+      padding: 26px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .choose-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .choose-header h2 {
+      font-size: clamp(1.85rem, 4vw, 2.4rem);
+      color: var(--magenta-dark);
+    }
+
+    .choose-tagline {
+      background: var(--magenta-soft);
+      color: var(--magenta-dark);
+      border: 1px solid var(--gold);
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .choose-list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+
+    .choose-pill-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-dark);
+    }
+
+    .choose-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--magenta);
+      color: var(--gold-light);
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
     .info-section {
       background: linear-gradient(180deg, var(--bg-cream), #FCE9E7);
       border-top: 1px solid var(--border-soft);
@@ -913,7 +1015,7 @@
       width: 100%;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 20px;
     }
 
@@ -929,6 +1031,7 @@
     .info-card h3 { font-size: 1.4rem; color: var(--magenta); margin-bottom: 8px; }
     .info-card p, .info-card li { font-size: 0.9rem; color: var(--text-muted); }
     .info-card ul { padding-left: 18px; margin-top: 6px; }
+    .info-card ul li + li { margin-top: 5px; }
 
     footer { background: var(--magenta-dark); color: #FCE8F0; padding: 36px 16px 26px; width: 100%; }
     .footer-inner {
@@ -937,12 +1040,33 @@
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 20px;
       padding-bottom: 22px;
       border-bottom: 1px solid rgba(243, 229, 171, 0.22);
     }
-    .footer-brand h3 { font-size: 1.7rem; color: var(--gold-light); letter-spacing: 0.06em; }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-logo-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1.5px solid var(--gold);
+      background: var(--bg-blush);
+      flex-shrink: 0;
+    }
+    .footer-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .footer-brand h3 { font-size: 1.7rem; color: var(--gold-light); letter-spacing: 0.06em; line-height: 1.1; }
     .footer-links { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
     .footer-links a { color: var(--white); text-decoration: none; font-size: 0.9rem; }
     .footer-social-icons { display: inline-flex; align-items: center; gap: 10px; }
@@ -1091,21 +1215,21 @@
       margin-bottom: 10px;
     }
 
-    /* Compact Mobile-Friendly Stock Image Zoom Modal */
+    /* Larger Stock Image Zoom Modal */
     .zoom-modal {
       position: fixed;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 94%;
-      max-width: 780px;
+      width: 95%;
+      max-width: 880px;
       max-height: 92vh;
       overflow-y: auto;
       background: var(--white);
       border: 2px solid var(--gold);
       border-radius: 20px;
       z-index: 135;
-      padding: 16px;
+      padding: 18px;
       display: none;
       box-shadow: 0 26px 64px rgba(0, 0, 0, 0.32);
     }
@@ -1113,41 +1237,41 @@
 
     .zoom-grid {
       display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      gap: 16px;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 20px;
       align-items: center;
     }
 
     .zoom-media {
       position: relative;
-      border-radius: 14px;
+      border-radius: 16px;
       overflow: hidden;
       background: #FDECEB;
       border: 1px solid var(--border-soft);
-      aspect-ratio: 4 / 4.2;
-      max-height: 290px;
+      aspect-ratio: 4 / 4.4;
+      max-height: 380px;
       width: 100%;
     }
 
     .zoom-media img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
-      background: #FFF9F8;
+      object-fit: cover;
       display: block;
     }
 
     .zoom-thumbs {
       display: flex;
-      gap: 6px;
-      margin-top: 8px;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
       justify-content: center;
     }
 
     .zoom-thumb {
-      width: 42px;
-      height: 46px;
-      border-radius: 7px;
+      width: 48px;
+      height: 54px;
+      border-radius: 8px;
       border: 2px solid transparent;
       overflow: hidden;
       cursor: pointer;
@@ -1158,7 +1282,7 @@
     .zoom-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .zoom-details h3 {
-      font-size: 1.5rem;
+      font-size: 1.65rem;
       color: var(--magenta-dark);
       line-height: 1.15;
       margin: 4px 0;
@@ -1190,9 +1314,9 @@
     }
 
     @media (max-width: 680px) {
-      .zoom-grid { grid-template-columns: 1fr; gap: 10px; }
-      .zoom-media { max-height: 200px; aspect-ratio: 4 / 3; }
-      .zoom-details h3 { font-size: 1.3rem; }
+      .zoom-grid { grid-template-columns: 1fr; gap: 12px; }
+      .zoom-media { max-height: 290px; aspect-ratio: 4 / 4.2; }
+      .zoom-details h3 { font-size: 1.35rem; }
       .zoom-details .size-pills { margin-bottom: 10px; }
     }
   </style>
@@ -1201,7 +1325,12 @@
 
   <div class="top-bar">
     <div class="top-bar-inner">
-      <span id="shippingBannerText">Pure Cotton Craft • Free Shipping on Orders Above ₹1499</span>
+      <div class="ticker-viewport" aria-label="Store Announcements">
+        <div class="ticker-track">
+          <span class="ticker-item" id="tickerTextA">PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HACOBA COTTON • FREE SHIPPING ABOVE ₹1,499</span>
+          <span class="ticker-item" id="tickerTextB" aria-hidden="true">PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HACOBA COTTON • FREE SHIPPING ABOVE ₹1,499</span>
+        </div>
+      </div>
       <div class="top-social">
         <a id="igLink" class="brand-social-btn ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
@@ -1231,6 +1360,7 @@
       <nav class="nav-links">
         <a href="#collection">Collection</a>
         <a href="#customised-collections">Customised (Fab, Cut, Fit)</a>
+        <a href="#choose-us">Choose Us</a>
         <a href="#shipping-info">Shipping Details</a>
       </nav>
 
@@ -1343,7 +1473,7 @@
         <div class="fcf-card">
           <div class="fcf-card-tag">Step 01 • Fab</div>
           <h3>Pick Your Fabric</h3>
-          <p>Choose soft cambric, breathable weave, stripes, or printed pure cottons suited for delicate skin and warm days.</p>
+          <p>Choose soft cambric, Hacoba cotton, breathable weave, stripes, or printed pure cottons suited for delicate skin and warm days.</p>
         </div>
         <div class="fcf-card">
           <div class="fcf-card-tag">Step 02 • Cut</div>
@@ -1372,30 +1502,44 @@
     </div>
   </section>
 
+  <!-- Why Choose Us Section -->
+  <section class="choose-section" id="choose-us">
+    <div class="choose-box">
+      <div class="choose-header">
+        <h2>Why Choose Us?</h2>
+        <span class="choose-tagline">Single to Bulk Available</span>
+      </div>
+      <div class="choose-list-grid">
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Direct Manufacturer Pricing</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Flexible Quantities</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Consistent Quality &amp; Finish</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Custom Sizing &amp; Styling</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Pan-India &amp; Worldwide Shipping</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="info-section" id="shipping-info">
     <div class="info-grid">
       <div class="info-card">
         <h3>Shipping &amp; Dispatch Details</h3>
         <ul>
-          <li><strong>Dispatch Time:</strong> Orders ship within 3-5 days.</li>
-          <li><strong id="infoFreeShipText">Free Shipping above ₹1499.</strong>.</li>
+          <li><strong>Dispatch Time:</strong> Orders ship within 24–48 business hours.</li>
+          <li><strong>Free Shipping:</strong> <strong id="infoFreeShipText">Free Shipping above ₹1,499</strong>.</li>
           <li><strong>Tracking:</strong> Tracking ID shared on WhatsApp after dispatch.</li>
         </ul>
       </div>
 
       <div class="info-card">
-        <h3>Customised Wear</h3>
-        <p>
-          Made for <strong>kiddos to grown-ups</strong> with <strong>Fab, Cut, Fit</strong> customization in <strong>affordable premium cotton</strong>—crafted in <strong>Tiruppur</strong> and reaching across the globe.
-        </p>
-      </div>
-
-      <div class="info-card">
-        <h3>Direct WhatsApp Ordering</h3>
-        <p>
-          Select your size, add items to your <strong>Paruthi Bag</strong>, enter your delivery details, and tap
-          <strong>Order via WhatsApp</strong> to send your order summary directly.
-        </p>
+        <h3>Why Choose Us?</h3>
+        <p style="font-weight:700;color:var(--magenta-dark);margin-bottom:6px;">Single to Bulk Available</p>
+        <ul>
+          <li>Direct Manufacturer Pricing</li>
+          <li>Flexible Quantities</li>
+          <li>Consistent Quality &amp; Finish</li>
+          <li>Custom Sizing &amp; Styling</li>
+          <li>Pan-India &amp; Worldwide Shipping</li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1403,14 +1547,20 @@
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <h3>PARUTHI</h3>
-        <p style="font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;">
-          Simple Edition, Tiny Tradition
-        </p>
+        <div class="footer-logo-badge" aria-hidden="true">
+          <img id="footerLogoImg" alt="PARUTHI Logo" />
+        </div>
+        <div>
+          <h3>PARUTHI</h3>
+          <p style="font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;">
+            Simple Edition, Tiny Tradition
+          </p>
+        </div>
       </div>
       <div class="footer-links">
         <a href="#collection">Collection</a>
         <a href="#customised-collections">Customised (Fab, Cut, Fit)</a>
+        <a href="#choose-us">Choose Us</a>
         <a href="#shipping-info">Shipping Policy</a>
         <div class="footer-social-icons">
           <a id="footerIg" class="brand-social-btn ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
@@ -1453,7 +1603,7 @@
     </div>
 
     <div class="shipping-progress-box">
-      <div id="shippingProgressText">Add ₹1499 more for Free Shipping</div>
+      <div id="shippingProgressText">Add ₹1,499 more for Free Shipping</div>
       <div class="shipping-bar-track">
         <div class="shipping-bar-fill" id="shippingProgressBar"></div>
       </div>
@@ -1540,7 +1690,7 @@
       whatsappNumber: "917339478996",
       sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF74AI53C07B9YrPYiT_RkQeFndjemz6o2g_cL7jDfqfmY-k-hJuFtKjGRtvvvn31sSFri8NyByKRE/pub?output=csv",
       githubImageBase: "images/",
-      shippingFlatRate: 70,
+      shippingFlatRate: 0,
       freeShippingAbove: 1499,
       socialLinks: {
         instagram: "https://www.instagram.com/paruthi_house/",
@@ -1630,13 +1780,31 @@
 
     function buildImageList(obj) {
       const rawList = [];
-      if (obj.image) {
-        obj.image.split(/[|,]+/).forEach(part => {
-          if (part.trim()) rawList.push(part.trim());
-        });
-      }
-      if (obj.image_2 && obj.image_2.trim()) rawList.push(obj.image_2.trim());
-      if (obj.image_3 && obj.image_3.trim()) rawList.push(obj.image_3.trim());
+
+      const pushValues = (val) => {
+        if (!val) return;
+        String(val)
+          .split(/[|,]+/)
+          .map(part => part.trim())
+          .filter(Boolean)
+          .forEach(item => {
+            if (!rawList.includes(item)) rawList.push(item);
+          });
+      };
+
+      pushValues(obj.image);
+      pushValues(obj.images);
+      pushValues(obj.additional_images);
+
+      // Automatically supports image_2, image_3, image_4, image_5, ...
+      Object.keys(obj)
+        .filter(key => /^image(_\d+)?$/.test(key))
+        .sort((a, b) => {
+          const numA = a === "image" ? 1 : Number(a.split("_")[1] || 99);
+          const numB = b === "image" ? 1 : Number(b.split("_")[1] || 99);
+          return numA - numB;
+        })
+        .forEach(key => pushValues(obj[key]));
 
       if (rawList.length === 0) return [FALLBACK_PRODUCT_IMG];
       return rawList.map(resolveProductImage);
@@ -1719,15 +1887,17 @@
     }
 
     function applyLogoImages() {
-      const headerLogo = document.getElementById("headerLogoImg");
-      if (headerLogo) {
-        headerLogo.onerror = function () {
-          if (this.dataset.fallbackApplied) return;
-          this.dataset.fallbackApplied = "1";
-          this.src = FALLBACK_LOGO_SVG;
-        };
-        headerLogo.src = LOGO_IMAGE_SRC;
-      }
+      ["headerLogoImg", "footerLogoImg"].forEach(id => {
+        const logoEl = document.getElementById(id);
+        if (logoEl) {
+          logoEl.onerror = function () {
+            if (this.dataset.fallbackApplied) return;
+            this.dataset.fallbackApplied = "1";
+            this.src = FALLBACK_LOGO_SVG;
+          };
+          logoEl.src = LOGO_IMAGE_SRC;
+        }
+      });
       renderHeroBanners([LOGO_IMAGE_SRC]);
     }
 
@@ -1778,10 +1948,12 @@
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
       const shipFormatted = `₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}`;
-      const bannerEl = document.getElementById("shippingBannerText");
-      if (bannerEl) {
-        bannerEl.textContent = `Pure Cotton Craft • Free Shipping on Orders Above ${shipFormatted}`;
-      }
+      const tickerMsg = `PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HACOBA COTTON • FREE SHIPPING ABOVE ${shipFormatted}`;
+      const tickerA = document.getElementById("tickerTextA");
+      const tickerB = document.getElementById("tickerTextB");
+      if (tickerA) tickerA.textContent = tickerMsg;
+      if (tickerB) tickerB.textContent = tickerMsg;
+
       const infoFreeShipEl = document.getElementById("infoFreeShipText");
       if (infoFreeShipEl) {
         infoFreeShipEl.textContent = `Free Shipping above ${shipFormatted}`;
@@ -1968,7 +2140,7 @@
           if (imgs.length <= 1) return;
           stepProductSlide(p.id, 1);
         });
-      }, 3000);
+      }, 1500);
     }
 
     function stepProductSlide(productId, delta) {
@@ -2243,7 +2415,7 @@
               <div class="product-slide-track" style="transform: translateX(-${slideIdx * 100}%);">
                 ${imgs.map((imgSrc, i) => `
                   <div class="product-slide-item" onclick="openZoomModal('${p.id}', ${i})" title="Click image to zoom">
-                    <img src="${imgSrc}" alt="${p.name}" loading="lazy"
+                    <img src="${imgSrc}" alt="${p.name}"
                       onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${FALLBACK_PRODUCT_IMG}';}" />
                   </div>
                 `).join("")}
