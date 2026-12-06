@@ -1,8 +1,3 @@
-
-
-
-HTML icon
-index-v4
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1810,6 +1805,10 @@ index-v4
     function resolveProductImage(rawImg) {
       let val = (rawImg || "").trim();
       if (!val) return FALLBACK_PRODUCT_IMG;
+      const driveMatch = val.match(/drive\.google\.com\/file\/d\/([^/]+)/i) || val.match(/[?&]id=([^&]+)/i);
+      if (driveMatch && val.includes("drive.google.com")) {
+        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+      }
       if (/^(https?:\/\/|data:|blob:|\/)/i.test(val)) return val;
       val = val.replace(/^\.\/+/, "");
       const base = (STORE_CONFIG.githubImageBase || "").trim().replace(/^\/+|\/+$/g, "");
@@ -1836,7 +1835,6 @@ index-v4
       pushValues(obj.images);
       pushValues(obj.additional_images);
 
-      // Supports image_2, image_3, image_4, image_5, ... automatically
       Object.keys(obj)
         .filter(key => /^image(_\d+)?$/.test(key))
         .sort((a, b) => {
@@ -2087,14 +2085,10 @@ index-v4
         if (ch === '"' && inQuotes && next === '"') { cur += '"'; i++; }
         else if (ch === '"') { inQuotes = !inQuotes; }
         else if (ch === ',' && !inQuotes) { row.push(cur.trim()); cur = ""; }
-        else if ((ch === '
-' || ch === '
-') && !inQuotes) {
+        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
           if (cur !== "" || row.length > 0) { row.push(cur.trim()); rows.push(row); }
           cur = ""; row = [];
-          if (ch === '
-' && next === '
-') i++;
+          if (ch === '\r' && next === '\n') i++;
         } else { cur += ch; }
       }
       if (cur !== "" || row.length > 0) { row.push(cur.trim()); rows.push(row); }
@@ -2127,7 +2121,8 @@ index-v4
         const firstPrice = sizePrices[sizes[0]] || 0;
         const firstOrig = sizeOrigPrices[sizes[0]] || 0;
 
-        const outSizes = splitListValues(obj.out_of_stock_sizes || "");
+        const outSizes = splitListValues(obj.out_of_stock_sizes || obj.sold_out_sizes || "");
+        const rawStatus = (obj.stock_status || obj.status || obj.stock || obj.availability || "In Stock").trim();
         const imgs = buildImageList(obj);
         const rawStyleId = (obj.id || obj.style_id || obj.sku || "").trim() || `PRT-${idx + 1}`;
         const pid = `${rawStyleId}-${idx}`;
@@ -2143,7 +2138,7 @@ index-v4
           size_prices: sizePrices,
           size_orig_prices: sizeOrigPrices,
           out_of_stock_sizes: outSizes,
-          stock_status: (obj.stock_status || obj.status || "In Stock").trim(),
+          stock_status: rawStatus,
           fabric: (obj.fabric || "HAKOBA FAB").trim(),
           images: imgs,
           image: imgs[0]
@@ -2159,7 +2154,7 @@ index-v4
       if (!wrap) return;
       wrap.innerHTML = cats.map(c => `
         <button type="button" class="cat-pill ${c === activeCategory ? "active" : ""}"
-          onclick="setCategory('${c.replace(/'/g, "\'")}')">${c}</button>
+          onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c}</button>
       `).join("");
     }
 
@@ -2295,8 +2290,10 @@ index-v4
       activeZoomProductId = productId;
       const imgs = getProductImages(product);
       const currentSlide = typeof startIdx === "number" ? startIdx : (activeSlideIndex[productId] || 0);
-      const isAllSoldOut = product.stock_status.toLowerCase() === "out of stock" ||
-        product.sizes.every(s => product.out_of_stock_sizes.includes(s));
+      const statusLower = (product.stock_status || "").toLowerCase();
+      const outLower = (product.out_of_stock_sizes || []).map(x => x.toLowerCase());
+      const isAllSoldOut = statusLower === "out of stock" || statusLower === "sold out" ||
+        (product.sizes.length > 0 && product.sizes.every(s => outLower.includes(s.toLowerCase())));
 
       document.getElementById("zoomStyleCode").textContent = `Style: ${product.style_id}`;
       document.getElementById("zoomCategory").textContent = product.category;
@@ -2312,7 +2309,7 @@ index-v4
       if (imgs.length > 1) {
         thumbsWrap.innerHTML = imgs.map((src, i) => `
           <button type="button" class="zoom-thumb ${i === currentSlide ? "active" : ""}"
-            onclick="switchZoomThumb('${src.replace(/'/g, "\'")}', this)">
+            onclick="switchZoomThumb('${src.replace(/'/g, "\\'")}', this)">
             <img src="${src}" alt="View ${i + 1}" />
           </button>
         `).join("");
@@ -2322,11 +2319,11 @@ index-v4
 
       const pillsWrap = document.getElementById("zoomSizePills");
       pillsWrap.innerHTML = product.sizes.map(sz => {
-        const oos = isAllSoldOut || product.out_of_stock_sizes.includes(sz);
+        const oos = isAllSoldOut || outLower.includes(sz.toLowerCase());
         const isSel = !oos && selectedSizes[product.id] === sz;
         return `<button type="button" class="size-btn ${isSel ? "selected" : ""}"
           ${oos ? "disabled" : ""}
-          onclick="selectZoomSize('${product.id}', '${sz.replace(/'/g, "\'")}', this)">${sz}</button>`;
+          onclick="selectZoomSize('${product.id}', '${sz.replace(/'/g, "\\'")}', this)">${sz}</button>`;
       }).join("");
 
       const addBtn = document.getElementById("zoomAddBtn");
@@ -2417,8 +2414,9 @@ index-v4
 
       grid.innerHTML = filtered.map(p => {
         const statusLower = (p.stock_status || "").toLowerCase();
-        const isAllSoldOut = statusLower === "out of stock" ||
-          p.sizes.every(s => p.out_of_stock_sizes.includes(s));
+        const outLower = (p.out_of_stock_sizes || []).map(x => x.toLowerCase());
+        const isAllSoldOut = statusLower === "out of stock" || statusLower === "sold out" ||
+          (p.sizes.length > 0 && p.sizes.every(s => outLower.includes(s.toLowerCase())));
         const isLowStock = !isAllSoldOut && statusLower.includes("low");
 
         const activeSize = selectedSizes[p.id] || null;
@@ -2508,11 +2506,11 @@ index-v4
 
               <div class="size-pills" role="group" aria-label="Sizes for ${p.name}">
                 ${p.sizes.map(sz => {
-                  const oos = isAllSoldOut || p.out_of_stock_sizes.includes(sz);
+                  const oos = isAllSoldOut || outLower.includes(sz.toLowerCase());
                   const isSel = !oos && activeSize === sz;
                   return `<button type="button" class="size-btn ${isSel ? "selected" : ""}"
                     ${oos ? "disabled" : ""}
-                    onclick="selectSize('${p.id}', '${sz.replace(/'/g, "\'")}', this)">${sz}</button>`;
+                    onclick="selectSize('${p.id}', '${sz.replace(/'/g, "\\'")}', this)">${sz}</button>`;
                 }).join("")}
               </div>
 
@@ -2726,8 +2724,7 @@ index-v4
 
       const lines = cart.map((item, i) =>
         `${i + 1}. ${item.name}${item.style_id ? ` (${item.style_id})` : ""} [Size: ${item.size}] x${item.qty} = ₹${(item.price * item.qty).toLocaleString("en-IN")}`
-      ).join("
-");
+      ).join("\n");
 
       const message =
 `Hello *PARUTHI*! Order Ref: *${orderRef}*
@@ -2786,4 +2783,3 @@ Address: ${address}`;
   </script>
 </body>
 </html>
-Analysing
