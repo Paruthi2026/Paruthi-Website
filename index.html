@@ -1373,12 +1373,12 @@
   </section>
 
   <section class="info-section" id="shipping-info">
-    <div class="info-grid">
+    <div class="info-grid"
       <div class="info-card">
         <h3>Shipping &amp; Dispatch Details</h3>
         <ul>
           <li><strong>Dispatch Time:</strong> Orders ship within 3-5 days.</li>
-          <li><strong>Delivery Charges:</strong>  <strong id="infoFreeShipText">Free Shipping above ₹1499</strong>.</li>
+          <li><strong>Delivery Charges:</strong>  <strong id="infoFreeShipText">Free Shipping above ₹1499.</strong>.</li>
           <li><strong>Tracking:</strong> Tracking ID shared on WhatsApp after dispatch.</li>
         </ul>
       </div>
@@ -1780,7 +1780,7 @@
       const shipFormatted = `₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}`;
       const bannerEl = document.getElementById("shippingBannerText");
       if (bannerEl) {
-        bannerEl.textContent = `Pure Cotton Craft • Free Shipping on Orders Above ${shipFormatted}`;
+        bannerEl.textContent = `Pure Cotton Craft • Free Shipping on Orders Above ₹1499.{shipFormatted}`;
       }
       const infoFreeShipEl = document.getElementById("infoFreeShipText");
       if (infoFreeShipEl) {
