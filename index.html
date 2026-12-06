@@ -132,8 +132,7 @@
       position: sticky;
       top: 0;
       z-index: 90;
-      background: rgba(255, 249, 248, 0.96);
-      backdrop-filter: blur(10px);
+      background: var(--bg-cream);
       border-bottom: 1px solid var(--border-soft);
       width: 100%;
     }
@@ -202,6 +201,30 @@
       white-space: nowrap;
     }
     .nav-links button:hover, .nav-links a:hover { color: var(--magenta); }
+
+    /* Mobile Section Quick-Jump Bar */
+    .mobile-jump-bar {
+      display: none;
+      gap: 8px;
+      padding: 8px 16px;
+      overflow-x: auto;
+      background: #FFF3F1;
+      border-top: 1px solid var(--border-soft);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .mobile-jump-bar::-webkit-scrollbar { display: none; }
+    .mobile-jump-bar a {
+      flex-shrink: 0;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--magenta-dark);
+      background: var(--white);
+      border: 1px solid var(--gold);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
 
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
@@ -546,7 +569,7 @@
       display: flex;
       width: 100%;
       height: 100%;
-      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
       will-change: transform;
     }
 
@@ -903,28 +926,12 @@
 
     .custom-bottom-bar {
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
       flex-wrap: wrap;
       gap: 14px;
       padding-top: 16px;
       border-top: 1px dashed rgba(158, 11, 75, 0.25);
-    }
-
-    .care-badges-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .care-chip {
-      background: var(--white);
-      border: 1px solid var(--border-soft);
-      color: var(--magenta-dark);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: var(--radius-pill);
     }
 
     /* Why Choose Us Section */
@@ -1015,7 +1022,7 @@
       width: 100%;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: 1fr;
       gap: 20px;
     }
 
@@ -1215,14 +1222,14 @@
       margin-bottom: 10px;
     }
 
-    /* Larger Stock Image Zoom Modal */
+    /* Full-Cover Stock Image Zoom Modal */
     .zoom-modal {
       position: fixed;
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
       width: 95%;
-      max-width: 880px;
+      max-width: 920px;
       max-height: 92vh;
       overflow-y: auto;
       background: var(--white);
@@ -1237,7 +1244,7 @@
 
     .zoom-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
+      grid-template-columns: 1.3fr 0.9fr;
       gap: 20px;
       align-items: center;
     }
@@ -1249,7 +1256,6 @@
       background: #FDECEB;
       border: 1px solid var(--border-soft);
       aspect-ratio: 4 / 4.4;
-      max-height: 380px;
       width: 100%;
     }
 
@@ -1306,6 +1312,7 @@
 
     @media (max-width: 860px) {
       .nav-links { display: none; }
+      .mobile-jump-bar { display: flex; }
       .hero-banner-stage { aspect-ratio: 16 / 9; }
       .fcf-grid { grid-template-columns: 1fr; }
       .search-box { width: 100%; max-width: none; }
@@ -1315,7 +1322,7 @@
 
     @media (max-width: 680px) {
       .zoom-grid { grid-template-columns: 1fr; gap: 12px; }
-      .zoom-media { max-height: 290px; aspect-ratio: 4 / 4.2; }
+      .zoom-media { aspect-ratio: 4 / 4.2; }
       .zoom-details h3 { font-size: 1.35rem; }
       .zoom-details .size-pills { margin-bottom: 10px; }
     }
@@ -1327,8 +1334,8 @@
     <div class="top-bar-inner">
       <div class="ticker-viewport" aria-label="Store Announcements">
         <div class="ticker-track">
-          <span class="ticker-item" id="tickerTextA">PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HACOBA COTTON • FREE SHIPPING ABOVE ₹1,499</span>
-          <span class="ticker-item" id="tickerTextB" aria-hidden="true">PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HACOBA COTTON • FREE SHIPPING ABOVE ₹1,499</span>
+          <span class="ticker-item" id="tickerTextA">PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HAKOBA COTTON • FREE SHIPPING ABOVE ₹1,499</span>
+          <span class="ticker-item" id="tickerTextB" aria-hidden="true">PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HAKOBA COTTON • FREE SHIPPING ABOVE ₹1,499</span>
         </div>
       </div>
       <div class="top-social">
@@ -1374,6 +1381,13 @@
         </button>
       </div>
     </div>
+
+    <nav class="mobile-jump-bar" aria-label="Mobile Section Navigation">
+      <a href="#collection">Collection</a>
+      <a href="#customised-collections">Fab, Cut, Fit</a>
+      <a href="#choose-us">Choose Us</a>
+      <a href="#shipping-info">Shipping</a>
+    </nav>
   </header>
 
   <section class="hero" id="top">
@@ -1388,7 +1402,7 @@
       </div>
 
       <div class="hero-copy">
-        <span class="hero-pill">PURE • SOFT • COMFORT</span>
+        <span class="hero-pill">HAKOBA Cotton</span>
         <h1>Simple Edition, Tiny Tradition</h1>
         <p>
           Breathable, skin-friendly cotton wear designed for comfort and charm. Pick your size, select the material, and order now.
@@ -1402,7 +1416,7 @@
         </div>
 
         <div class="trust-strip">
-          <div class="trust-item">100% Pure Cotton<span>Gentle, breathable weave</span></div>
+          <div class="trust-item">HAKOBA Cotton<span>Gentle, breathable weave</span></div>
           <div class="trust-item">Kiddos to Grown-Ups<span>Custom &amp; everyday wear</span></div>
           <div class="trust-item">Crafted in Tiruppur<span>Reaching across the globe</span></div>
         </div>
@@ -1412,7 +1426,7 @@
 
   <section class="catalog-section" id="collection">
     <div class="section-header">
-      <div><h2>Pure Cotton Collection</h2></div>
+      <div><h2>HAKOBA Cotton Collection</h2></div>
     </div>
 
     <div class="filter-bar">
@@ -1446,11 +1460,11 @@
               <line x1="2" y1="12" x2="22" y2="12"></line>
               <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
             </svg>
-            <span>Customised Collections • Kiddos to Grown-Ups</span>
+            <span>HAKOBA Cotton • Customised Collections</span>
           </div>
           <h2>Tailored Your Way — Fab, Cut, Fit</h2>
           <p class="custom-lead">
-            Our signature edge is bespoke cotton wear made for <strong>kiddos to grown-ups</strong>—matching siblings, mom-and-me sets, or custom measurements crafted in <strong>affordable premium cotton</strong>.
+            Our signature edge is bespoke <strong>HAKOBA Cotton</strong> wear made for <strong>kiddos to grown-ups</strong>—matching siblings, mom-and-me sets, or custom measurements crafted in <strong>affordable premium cotton</strong>.
           </p>
         </div>
 
@@ -1473,7 +1487,7 @@
         <div class="fcf-card">
           <div class="fcf-card-tag">Step 01 • Fab</div>
           <h3>Pick Your Fabric</h3>
-          <p>Choose soft cambric, Hacoba cotton, breathable weave, stripes, or printed pure cottons suited for delicate skin and warm days.</p>
+          <p>Choose HAKOBA cotton, soft cambric, breathable weave, stripes, or printed cottons suited for delicate skin and warm days.</p>
         </div>
         <div class="fcf-card">
           <div class="fcf-card-tag">Step 02 • Cut</div>
@@ -1488,13 +1502,6 @@
       </div>
 
       <div class="custom-bottom-bar">
-        <div class="care-badges-row">
-          <span class="care-chip">Affordable Premium Cotton</span>
-          <span class="care-chip">Kiddos to Grown-Ups</span>
-          <span class="care-chip">Skin-Friendly &amp; Breathable</span>
-          <span class="care-chip">Gentle Wash Care</span>
-        </div>
-
         <button type="button" class="btn-whatsapp-hero" onclick="openCustomOrderWhatsApp()">
           Request Custom Order (Fab, Cut, Fit)
         </button>
@@ -1527,18 +1534,6 @@
           <li><strong>Dispatch Time:</strong> Orders ship within 24–48 business hours.</li>
           <li><strong>Free Shipping:</strong> <strong id="infoFreeShipText">Free Shipping above ₹1,499</strong>.</li>
           <li><strong>Tracking:</strong> Tracking ID shared on WhatsApp after dispatch.</li>
-        </ul>
-      </div>
-
-      <div class="info-card">
-        <h3>Why Choose Us?</h3>
-        <p style="font-weight:700;color:var(--magenta-dark);margin-bottom:6px;">Single to Bulk Available</p>
-        <ul>
-          <li>Direct Manufacturer Pricing</li>
-          <li>Flexible Quantities</li>
-          <li>Consistent Quality &amp; Finish</li>
-          <li>Custom Sizing &amp; Styling</li>
-          <li>Pan-India &amp; Worldwide Shipping</li>
         </ul>
       </div>
     </div>
@@ -1641,7 +1636,7 @@
     <div class="cart-items" id="favItems"></div>
   </aside>
 
-  <!-- Stock Image Zoom Modal -->
+  <!-- Full-Cover Stock Image Zoom Modal -->
   <div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitle">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
       <span id="zoomStyleCode" style="font-size:0.78rem;font-weight:700;color:var(--magenta);background:var(--magenta-soft);padding:3px 11px;border-radius:999px;border:1px solid var(--gold);"></span>
@@ -1711,7 +1706,7 @@
         size_orig_prices: { "6-12M": 499, "1-2Y": 549, "2-3Y": 599, "4-5Y": 629, "6-7Y": 659 },
         out_of_stock_sizes: [],
         stock_status: "In Stock",
-        fabric: "100% Pure Cotton • Breathable Weave",
+        fabric: "HAKOBA Cotton • Breathable Weave",
         images: [FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG]
       },
       {
@@ -1726,7 +1721,7 @@
         size_orig_prices: { "6-12M": 499, "1-2Y": 549, "2-3Y": 599, "4-5Y": 629, "6-7Y": 659 },
         out_of_stock_sizes: [],
         stock_status: "Low Stock",
-        fabric: "100% Pure Cotton • Soft Comfort",
+        fabric: "HAKOBA Cotton • Soft Comfort",
         images: [FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG]
       },
       {
@@ -1741,7 +1736,7 @@
         size_orig_prices: { "6-12M": 499, "1-2Y": 549, "2-3Y": 599, "4-5Y": 629, "6-7Y": 659 },
         out_of_stock_sizes: [],
         stock_status: "In Stock",
-        fabric: "100% Pure Cotton • Airy Layers",
+        fabric: "HAKOBA Cotton • Airy Layers",
         images: [FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG]
       }
     ];
@@ -1796,7 +1791,7 @@
       pushValues(obj.images);
       pushValues(obj.additional_images);
 
-      // Automatically supports image_2, image_3, image_4, image_5, ...
+      // Supports image_2, image_3, image_4, image_5, ... automatically
       Object.keys(obj)
         .filter(key => /^image(_\d+)?$/.test(key))
         .sort((a, b) => {
@@ -1865,7 +1860,7 @@
 
           bannerTimer = setInterval(() => {
             setHeroBannerSlide((bannerIndex + 1) % resolved.length);
-          }, 3500);
+          }, 3800);
         } else {
           dots.style.display = "none";
           dots.innerHTML = "";
@@ -1948,7 +1943,7 @@
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
       const shipFormatted = `₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}`;
-      const tickerMsg = `PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HACOBA COTTON • FREE SHIPPING ABOVE ${shipFormatted}`;
+      const tickerMsg = `PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HAKOBA COTTON • FREE SHIPPING ABOVE ${shipFormatted}`;
       const tickerA = document.getElementById("tickerTextA");
       const tickerB = document.getElementById("tickerTextB");
       if (tickerA) tickerA.textContent = tickerMsg;
@@ -2097,7 +2092,7 @@
           size_orig_prices: sizeOrigPrices,
           out_of_stock_sizes: outSizes,
           stock_status: obj.stock_status || "In Stock",
-          fabric: obj.fabric || "100% Pure Cotton",
+          fabric: obj.fabric || "HAKOBA Cotton",
           images: imgs,
           image: imgs[0]
         });
@@ -2140,7 +2135,7 @@
           if (imgs.length <= 1) return;
           stepProductSlide(p.id, 1);
         });
-      }, 1500);
+      }, 3500);
     }
 
     function stepProductSlide(productId, delta) {
