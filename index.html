@@ -102,10 +102,10 @@
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
     }
 
-    ticker-track {
+    .ticker-track {
       display: inline-flex;
       align-items: center;
-      gap: 56px;
+      gap: 64px;
       white-space: nowrap;
       will-change: transform;
       user-select: text;
@@ -120,10 +120,10 @@
 
     .ticker-item {
       display: inline-block;
-      padding-right: 24px;
-      word-spacing: 0.25em;
+      padding-right: 32px;
+      word-spacing: 0.3em;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
     }
 
     @keyframes runningTicker {
@@ -1370,8 +1370,8 @@
     <div class="top-bar-inner">
       <div class="ticker-viewport" aria-label="Store Announcements">
         <div class="ticker-track">
-          <span class="ticker-item" id="tickerTextA">•  SIMPLE EDITION - TINY TRADITION        •     HAKOBA FAB   •</span>
-          <span class="ticker-item" id="tickerTextB" aria-hidden="true"> •  SIMPLE EDITION - TINY TRADITION        •     HAKOBA FAB   •</span>
+          <span class="ticker-item" id="tickerTextA">SIMPLE EDITION - TINY TRADITION &nbsp;&nbsp;&bull;&nbsp;&nbsp; HAKOBA FAB</span>
+          <span class="ticker-item" id="tickerTextB" aria-hidden="true">SIMPLE EDITION - TINY TRADITION &nbsp;&nbsp;&bull;&nbsp;&nbsp; HAKOBA FAB</span>
         </div>
       </div>
       <div class="top-social">
@@ -1989,7 +1989,7 @@
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
       const shipFormatted = `₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}`;
-      const tickerMsg = `•  SIMPLE EDITION TINY TRADITION        •     HAKOBA FAB   •`;
+      const tickerMsg = "SIMPLE EDITION - TINY TRADITION  •  HAKOBA FAB";
       const tickerA = document.getElementById("tickerTextA");
       const tickerB = document.getElementById("tickerTextB");
       if (tickerA) tickerA.textContent = tickerMsg;
@@ -2786,4 +2786,3 @@ Address: ${address}`;
   </script>
 </body>
 </html>
-```[cite: 25]
