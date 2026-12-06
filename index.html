@@ -96,6 +96,8 @@
       min-width: 0;
       overflow: hidden;
       position: relative;
+      user-select: text;
+      -webkit-user-select: text;
       mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
     }
@@ -105,10 +107,13 @@
       align-items: center;
       white-space: nowrap;
       will-change: transform;
+      user-select: text;
+      -webkit-user-select: text;
       animation: runningTicker 22s linear infinite;
     }
 
-    .ticker-track:hover {
+    .ticker-track:hover,
+    .ticker-track:focus-within {
       animation-play-state: paused;
     }
 
@@ -1334,8 +1339,8 @@
     <div class="top-bar-inner">
       <div class="ticker-viewport" aria-label="Store Announcements">
         <div class="ticker-track">
-          <span class="ticker-item" id="tickerTextA"> • SIMPLE EDITION TINY TRADITION •HAKOBA FAB • </span>
-          <span class="ticker-item" id="tickerTextB" aria-hidden="true"> SIMPLE EDITION, TINY TRADITION. HAKOBA FAB • Single to Bulk Customized</span>
+          <span class="ticker-item" id="tickerTextA">PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HAKOBA FAB • FREE SHIPPING ABOVE ₹1,499</span>
+          <span class="ticker-item" id="tickerTextB" aria-hidden="true">PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HAKOBA FAB • FREE SHIPPING ABOVE ₹1,499</span>
         </div>
       </div>
       <div class="top-social">
@@ -1765,12 +1770,14 @@
     }
 
     function resolveProductImage(rawImg) {
-      const val = (rawImg || "").trim();
+      let val = (rawImg || "").trim();
       if (!val) return FALLBACK_PRODUCT_IMG;
       if (/^(https?:\/\/|data:|blob:|\/)/i.test(val)) return val;
-      const base = (STORE_CONFIG.githubImageBase || "").trim();
+      val = val.replace(/^\.\/+/, "");
+      const base = (STORE_CONFIG.githubImageBase || "").trim().replace(/^\/+|\/+$/g, "");
       if (!base) return val;
-      return base.endsWith("/") ? base + val : base + "/" + val;
+      if (val.toLowerCase().startsWith(base.toLowerCase() + "/")) return val;
+      return `${base}/${val}`;
     }
 
     function buildImageList(obj) {
@@ -1943,7 +1950,7 @@
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
       const shipFormatted = `₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}`;
-      const tickerMsg = `PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HAKOBA FAB • ;
+      const tickerMsg = `PURE. COTTON, COMFORT. — SIMPLE EDITION, TINY TRADITION. HAKOBA FAB • FREE SHIPPING ABOVE ${shipFormatted}`;
       const tickerA = document.getElementById("tickerTextA");
       const tickerB = document.getElementById("tickerTextB");
       if (tickerA) tickerA.textContent = tickerMsg;
@@ -2042,10 +2049,14 @@
         if (ch === '"' && inQuotes && next === '"') { cur += '"'; i++; }
         else if (ch === '"') { inQuotes = !inQuotes; }
         else if (ch === ',' && !inQuotes) { row.push(cur.trim()); cur = ""; }
-        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+        else if ((ch === '
+' || ch === '
+') && !inQuotes) {
           if (cur !== "" || row.length > 0) { row.push(cur.trim()); rows.push(row); }
           cur = ""; row = [];
-          if (ch === '\r' && next === '\n') i++;
+          if (ch === '
+' && next === '
+') i++;
         } else { cur += ch; }
       }
       if (cur !== "" || row.length > 0) { row.push(cur.trim()); rows.push(row); }
@@ -2067,32 +2078,35 @@
           });
         }
 
-        if (!obj.name && !obj.price && rawBanner) return;
+        const itemName = (obj.name || obj.product_name || obj.title || "").trim();
+        const rawPrice = (obj.price || obj.product_price || obj.rate || "").trim();
+
+        if (!itemName && !rawPrice) return;
 
         const sizes = splitListValues(obj.sizes || "6-12M|1-2Y|2-3Y|4-5Y|6-7Y");
-        const sizePrices = buildSizePriceMap(sizes, obj.price || "0");
-        const sizeOrigPrices = buildSizePriceMap(sizes, obj.original_price || "0");
+        const sizePrices = buildSizePriceMap(sizes, rawPrice || "0");
+        const sizeOrigPrices = buildSizePriceMap(sizes, obj.original_price || obj.mrp || "0");
         const firstPrice = sizePrices[sizes[0]] || 0;
         const firstOrig = sizeOrigPrices[sizes[0]] || 0;
 
         const outSizes = splitListValues(obj.out_of_stock_sizes || "");
         const imgs = buildImageList(obj);
-        const rawStyleId = (obj.id && obj.id.trim()) ? obj.id.trim() : `PRT-${idx + 1}`;
+        const rawStyleId = (obj.id || obj.style_id || obj.sku || "").trim() || `PRT-${idx + 1}`;
         const pid = `${rawStyleId}-${idx}`;
 
         items.push({
           id: pid,
           style_id: rawStyleId,
-          name: obj.name || "Cotton Garment",
-          category: obj.category || "Collection",
+          name: itemName || "Cotton Garment",
+          category: (obj.category || "Collection").trim(),
           price: firstPrice,
           original_price: firstOrig,
           sizes,
           size_prices: sizePrices,
           size_orig_prices: sizeOrigPrices,
           out_of_stock_sizes: outSizes,
-          stock_status: obj.stock_status || "In Stock",
-          fabric: obj.fabric || "HAKOBA FAB",
+          stock_status: (obj.stock_status || obj.status || "In Stock").trim(),
+          fabric: (obj.fabric || "HAKOBA FAB").trim(),
           images: imgs,
           image: imgs[0]
         });
@@ -2107,7 +2121,7 @@
       if (!wrap) return;
       wrap.innerHTML = cats.map(c => `
         <button type="button" class="cat-pill ${c === activeCategory ? "active" : ""}"
-          onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c}</button>
+          onclick="setCategory('${c.replace(/'/g, "\'")}')">${c}</button>
       `).join("");
     }
 
@@ -2260,7 +2274,7 @@
       if (imgs.length > 1) {
         thumbsWrap.innerHTML = imgs.map((src, i) => `
           <button type="button" class="zoom-thumb ${i === currentSlide ? "active" : ""}"
-            onclick="switchZoomThumb('${src.replace(/'/g, "\\'")}', this)">
+            onclick="switchZoomThumb('${src.replace(/'/g, "\'")}', this)">
             <img src="${src}" alt="View ${i + 1}" />
           </button>
         `).join("");
@@ -2274,7 +2288,7 @@
         const isSel = !oos && selectedSizes[product.id] === sz;
         return `<button type="button" class="size-btn ${isSel ? "selected" : ""}"
           ${oos ? "disabled" : ""}
-          onclick="selectZoomSize('${product.id}', '${sz.replace(/'/g, "\\'")}', this)">${sz}</button>`;
+          onclick="selectZoomSize('${product.id}', '${sz.replace(/'/g, "\'")}', this)">${sz}</button>`;
       }).join("");
 
       const addBtn = document.getElementById("zoomAddBtn");
@@ -2460,7 +2474,7 @@
                   const isSel = !oos && activeSize === sz;
                   return `<button type="button" class="size-btn ${isSel ? "selected" : ""}"
                     ${oos ? "disabled" : ""}
-                    onclick="selectSize('${p.id}', '${sz.replace(/'/g, "\\'")}', this)">${sz}</button>`;
+                    onclick="selectSize('${p.id}', '${sz.replace(/'/g, "\'")}', this)">${sz}</button>`;
                 }).join("")}
               </div>
 
@@ -2674,7 +2688,8 @@
 
       const lines = cart.map((item, i) =>
         `${i + 1}. ${item.name}${item.style_id ? ` (${item.style_id})` : ""} [Size: ${item.size}] x${item.qty} = ₹${(item.price * item.qty).toLocaleString("en-IN")}`
-      ).join("\n");
+      ).join("
+");
 
       const message =
 `Hello *PARUTHI*! Order Ref: *${orderRef}*
