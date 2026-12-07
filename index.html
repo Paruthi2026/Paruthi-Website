@@ -1645,29 +1645,32 @@
       </div>
     </div>
 
-    <div class="cart-items" id="cartItems"></div>
+    <div class="drawer-scroll-body" id="drawerScrollBody">
+      <div class="cart-items" id="cartItems"></div>
 
-    <div class="drawer-footer">
-      <div class="autofill-meta-row">
-        <span id="savedCustomerStatus">Delivery Details</span>
-        <button type="button" class="clear-saved-btn" onclick="clearSavedCustomer()">Clear Saved</button>
+      <div class="drawer-footer">
+        <div class="autofill-meta-row">
+          <span id="savedCustomerStatus">Delivery Details</span>
+          <button type="button" class="clear-saved-btn" onclick="clearSavedCustomer()">Clear Saved</button>
+        </div>
+        <div class="checkout-fields">
+          <input type="text" id="custName" placeholder="Your Full Name *" oninput="persistCustomerInfo()" />
+          <input type="tel" id="custPhone" placeholder="Mobile / WhatsApp Number *" oninput="persistCustomerInfo()" />
+          <textarea id="custAddress" rows="2" placeholder="Delivery Address & Pincode *" oninput="persistCustomerInfo()"></textarea>
+        </div>
+
+        <div class="summary-row"><span>Subtotal</span><span id="subtotalText">₹0</span></div>
+        <div class="summary-row"><span>Shipping</span><span id="shippingText">₹0</span></div>
+        <div class="summary-total" style="margin-bottom:0;"><span>Total Payable</span><span id="totalText">₹0</span></div>
       </div>
-      <div class="checkout-fields">
-        <input type="text" id="custName" placeholder="Your Full Name *" oninput="persistCustomerInfo()" />
-        <input type="tel" id="custPhone" placeholder="Mobile / WhatsApp Number *" oninput="persistCustomerInfo()" />
-        <textarea id="custAddress" rows="2" placeholder="Delivery Address & Pincode *" oninput="persistCustomerInfo()"></textarea>
-      </div>
+    </div>
 
-      <div class="summary-row"><span>Subtotal</span><span id="subtotalText">₹0</span></div>
-      <div class="summary-row"><span>Shipping</span><span id="shippingText">₹0</span></div>
-      <div class="summary-total"><span>Total Payable</span><span id="totalText">₹0</span></div>
-
+    <div class="drawer-sticky-cta">
       <button type="button" class="btn-whatsapp-hero" style="width: 100%; justify-content: center;" onclick="checkoutWhatsApp()">
         Order via WhatsApp
       </button>
     </div>
   </aside>
-
   <!-- Favorites Drawer -->
   <aside class="cart-drawer" id="favDrawer" aria-label="Saved Favorites">
     <div class="drawer-head">
