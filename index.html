@@ -1151,14 +1151,23 @@
       width: 100%;
       max-width: 420px;
       height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
       background: var(--white);
       z-index: 120;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
       box-shadow: -10px 0 36px rgba(0, 0, 0, 0.16);
       transition: right 0.25s ease;
     }
     .cart-drawer.open { right: 0; }
+
+    .drawer-head,
+    .shipping-progress-box,
+    .drawer-sticky-cta {
+      flex-shrink: 0;
+    }
 
     .drawer-head {
       padding: 18px 20px;
@@ -1168,7 +1177,21 @@
       justify-content: space-between;
       align-items: center;
     }
-    .drawer-head h3 { font-size: 1.5rem; color: var(--magenta-dark); }
+    .drawer-head h3 {
+      font-size: 1.5rem;
+      color: var(--magenta-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .drawer-head h3 svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
     .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--magenta-dark); }
 
     .shipping-progress-box {
@@ -1193,7 +1216,16 @@
       transition: width 0.3s ease;
     }
 
-    .cart-items { flex: 1; overflow-y: auto; padding: 16px 20px; }
+    .drawer-scroll-body {
+      display: block;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    .cart-items { padding: 14px 20px; }
     .cart-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-soft); align-items: center; }
     .cart-item img { width: 62px; height: 68px; object-fit: cover; border-radius: 10px; background: #FDECEB; }
     .cart-item-info { flex: 1; }
@@ -1218,7 +1250,7 @@
     .qty-controls { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; }
     .qty-btn { width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border-soft); background: var(--bg-cream); cursor: pointer; font-weight: 700; }
 
-    .drawer-footer { padding: 14px 20px 18px; border-top: 1px solid var(--border-soft); background: var(--bg-cream); }
+    .drawer-footer { padding: 14px 20px 14px; border-top: 1px solid var(--border-soft); background: var(--bg-cream); }
     .checkout-fields { display: grid; gap: 7px; margin-bottom: 10px; }
     .checkout-fields input, .checkout-fields textarea {
       width: 100%;
@@ -1258,7 +1290,15 @@
       margin-bottom: 10px;
     }
 
-    /* Full-Cover Stock Image Zoom Modal */
+    .drawer-sticky-cta {
+      padding: 10px 20px calc(12px + env(safe-area-inset-bottom));
+      background: var(--white);
+      border-top: 1px solid var(--border-soft);
+      box-shadow: 0 -6px 18px rgba(43, 23, 32, 0.08);
+      z-index: 5;
+    }
+
+    /* Full-Cover Stock Image Zoom Modal (Kept unchanged) */
     .zoom-modal {
       position: fixed;
       top: 50%;
@@ -1354,6 +1394,42 @@
       .search-box { width: 100%; max-width: none; }
       .filter-controls-right { width: 100%; }
       .trust-strip { grid-template-columns: 1fr; gap: 8px; }
+
+      /* Two stock items per row on mobile */
+      .catalog-section { padding: 28px 12px; }
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .product-card { border-radius: 14px; }
+      .style-badge-left {
+        top: 7px;
+        left: 7px;
+        padding: 2px 7px 2px 3px;
+        gap: 4px;
+        font-size: 0.64rem;
+      }
+      .style-badge-logo { width: 16px; height: 16px; }
+      .card-top-right-actions { top: 7px; right: 7px; gap: 4px; }
+      .fav-card-btn, .share-card-btn { width: 26px; height: 26px; }
+      .fav-card-btn svg { width: 13px; height: 13px; }
+      .share-card-btn svg { width: 12px; height: 12px; }
+      .slide-btn { width: 24px; height: 24px; font-size: 0.85rem; }
+      .slide-btn.prev { left: 6px; }
+      .slide-btn.next { right: 6px; }
+      .badge-tag { bottom: 7px; left: 7px; font-size: 0.6rem; padding: 2px 7px; }
+      .product-body { padding: 10px; }
+      .product-meta { font-size: 0.64rem; }
+      .low-stock-note { font-size: 0.62rem; }
+      .product-title { font-size: 1.05rem; margin-bottom: 4px; }
+      .product-fabric { font-size: 0.72rem; margin-bottom: 8px; }
+      .price-now { font-size: 0.96rem; }
+      .price-old { font-size: 0.76rem; }
+      .price-row { margin-bottom: 8px; gap: 5px; flex-wrap: wrap; }
+      .size-label-row { font-size: 0.7rem; margin-bottom: 5px; }
+      .size-pills { gap: 4px; margin-bottom: 10px; }
+      .size-btn { padding: 4px 7px; font-size: 0.68rem; border-radius: 6px; }
+      .add-cart-btn { padding: 8px 10px; font-size: 0.76rem; }
     }
 
     @media (max-width: 680px) {
@@ -1403,7 +1479,7 @@
       <nav class="nav-links">
         <a href="#collection">Collection</a>
         <a href="#customised-collections">Customised (Fab, Cut, Fit)</a>
-        <a href="#choose-us">Why Choose PARUTHI</a>
+        <a href="#choose-us">Choose Us</a>
         <a href="#shipping-info">Shipping Details</a>
       </nav>
 
@@ -1414,9 +1490,9 @@
         </button>
         <button type="button" class="cart-trigger" id="headerBagBtn" onclick="toggleCart(true)" aria-label="Paruthi Bag" title="Paruthi Bag">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
           </svg>
           <span class="cart-badge" id="cartCount">0</span>
         </button>
@@ -1426,7 +1502,7 @@
     <nav class="mobile-jump-bar" aria-label="Mobile Section Navigation">
       <a href="#collection">Collection</a>
       <a href="#customised-collections">Fab, Cut, Fit</a>
-      <a href="#choose-us">Why Choose PARUTHI</a>
+      <a href="#choose-us">Choose Us</a>
       <a href="#shipping-info">Shipping</a>
     </nav>
   </header>
@@ -1596,7 +1672,7 @@
       <div class="footer-links">
         <a href="#collection">Collection</a>
         <a href="#customised-collections">Customised (Fab, Cut, Fit)</a>
-        <a href="#choose-us">Why Choose PARUTHI</a>
+        <a href="#choose-us">Choose Us</a>
         <a href="#shipping-info">Shipping Policy</a>
         <div class="footer-social-icons">
           <a id="footerIg" class="brand-social-btn ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
@@ -1634,7 +1710,14 @@
   <!-- Cart Drawer -->
   <aside class="cart-drawer" id="cartDrawer" aria-label="Paruthi Bag">
     <div class="drawer-head">
-      <h3>Paruthi Bag</h3>
+      <h3>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span>Paruthi Bag</span>
+      </h3>
       <button type="button" class="close-btn" onclick="toggleCart(false)">&times;</button>
     </div>
 
@@ -1671,13 +1754,16 @@
       </button>
     </div>
   </aside>
+
   <!-- Favorites Drawer -->
   <aside class="cart-drawer" id="favDrawer" aria-label="Saved Favorites">
     <div class="drawer-head">
       <h3>Saved Favorites</h3>
       <button type="button" class="close-btn" onclick="toggleFavDrawer(false)">&times;</button>
     </div>
-    <div class="cart-items" id="favItems"></div>
+    <div class="drawer-scroll-body">
+      <div class="cart-items" id="favItems"></div>
+    </div>
   </aside>
 
   <!-- Full-Cover Stock Image Zoom Modal -->
@@ -2016,6 +2102,14 @@
       ["fbLink", "footerFb", "floatingFb"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = STORE_CONFIG.socialLinks.facebook;
+      });
+
+      document.querySelectorAll("#custName, #custPhone, #custAddress").forEach(el => {
+        el.addEventListener("focus", () => {
+          setTimeout(() => {
+            el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }, 250);
+        });
       });
 
       loadCatalog();
