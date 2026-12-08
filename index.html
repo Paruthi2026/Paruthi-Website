@@ -258,10 +258,10 @@
     }
 
     .cart-trigger {
-      background: var(--magenta);
-      color: var(--white);
+      background: linear-gradient(135deg, var(--magenta), var(--magenta-dark));
+      color: var(--gold-light);
       border: 1.5px solid var(--gold);
-      padding: 8px 11px;
+      padding: 8px 12px;
       border-radius: var(--radius-pill);
       font-weight: 600;
       font-size: 0.85rem;
@@ -270,12 +270,13 @@
       align-items: center;
       gap: 6px;
       white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(158, 11, 75, 0.2);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .cart-trigger svg {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       display: block;
     }
 
@@ -453,6 +454,7 @@
       text-decoration: none;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       cursor: pointer;
       box-shadow: 0 8px 20px rgba(37, 211, 102, 0.26);
@@ -492,29 +494,40 @@
     .filter-bar {
       width: 100%;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 24px;
       background: var(--white);
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-soft);
       box-shadow: var(--shadow-soft);
+      overflow-x: auto;
+      scrollbar-width: none;
     }
+    .filter-bar::-webkit-scrollbar { display: none; }
 
-    .category-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .category-pills {
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
 
     .cat-pill {
       background: var(--bg-cream);
       border: 1px solid var(--border-soft);
       color: var(--text-dark);
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: var(--radius-pill);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .cat-pill.active, .cat-pill:hover {
@@ -526,30 +539,38 @@
     .filter-controls-right {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .sort-select {
-      padding: 9px 14px;
+      padding: 8px 12px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-soft);
       background: var(--bg-cream);
       color: var(--text-dark);
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .search-box { display: flex; align-items: center; gap: 8px; width: 240px; }
+    .search-box {
+      display: flex;
+      align-items: center;
+      width: 195px;
+      flex-shrink: 0;
+    }
     .search-box input {
       width: 100%;
-      padding: 9px 14px;
+      padding: 8px 12px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-soft);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
     }
 
     .product-grid {
@@ -601,123 +622,44 @@
       user-select: none;
     }
 
+    /* Compact Style ID right in the top-left corner */
     .style-badge-left {
       position: absolute;
-      top: 10px;
-      left: 10px;
+      top: 6px;
+      left: 6px;
       z-index: 3;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 249, 248, 0.94);
+      background: rgba(255, 249, 248, 0.92);
       border: 1px solid var(--gold);
       color: var(--magenta-dark);
-      padding: 3px 9px 3px 4px;
+      padding: 2px 7px;
       border-radius: var(--radius-pill);
-      font-size: 0.72rem;
+      font-size: 0.66rem;
       font-weight: 700;
       letter-spacing: 0.03em;
-      box-shadow: 0 4px 12px rgba(43, 23, 32, 0.14);
+      line-height: 1.2;
+      box-shadow: 0 2px 8px rgba(43, 23, 32, 0.14);
       pointer-events: none;
     }
 
-    .style-badge-logo {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid var(--gold);
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .card-top-right-actions {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .fav-card-btn, .share-card-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid var(--gold);
-      background: rgba(255, 255, 255, 0.92);
-      color: var(--magenta);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(43, 23, 32, 0.14);
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-    .fav-card-btn:hover, .share-card-btn:hover {
-      transform: scale(1.08);
-      background: var(--white);
-    }
-    .fav-card-btn svg {
-      width: 16px;
-      height: 16px;
-      stroke: #E11D48;
-      fill: transparent;
-      stroke-width: 2;
-      transition: fill 0.2s ease;
-    }
-    .fav-card-btn.is-fav svg { fill: #E11D48; }
-    .share-card-btn svg {
-      width: 15px;
-      height: 15px;
-      stroke: var(--magenta-dark);
-      fill: none;
-      stroke-width: 2;
-    }
-
-    .slide-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: 1px solid var(--gold);
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--magenta-dark);
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      z-index: 3;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .slide-btn:hover {
-      background: var(--white);
-      transform: translateY(-50%) scale(1.06);
-    }
-
-    .slide-btn.prev { left: 10px; }
-    .slide-btn.next { right: 10px; }
-
+    /* Compact moving dots */
     .slide-dots {
       position: absolute;
-      bottom: 10px;
+      bottom: 7px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 6px;
+      gap: 4px;
       z-index: 3;
       background: rgba(43, 23, 32, 0.35);
-      padding: 4px 8px;
+      padding: 3px 6px;
       border-radius: var(--radius-pill);
     }
 
     .slide-dot {
-      width: 7px;
-      height: 7px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       border: none;
       background: rgba(255, 255, 255, 0.55);
@@ -732,14 +674,14 @@
 
     .badge-tag {
       position: absolute;
-      bottom: 10px;
-      left: 10px;
+      bottom: 8px;
+      left: 8px;
       background: var(--magenta);
       color: var(--white);
       border: 1px solid var(--gold);
-      font-size: 0.7rem;
+      font-size: 0.66rem;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: var(--radius-pill);
       text-transform: uppercase;
       z-index: 2;
@@ -939,7 +881,7 @@
 
     .custom-bottom-bar {
       display: flex;
-      justify-content: flex-end;
+      justify-content: center;
       align-items: center;
       flex-wrap: wrap;
       gap: 14px;
@@ -1185,11 +1127,9 @@
       gap: 8px;
     }
     .drawer-head h3 svg {
-      width: 20px;
-      height: 20px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
+      width: 22px;
+      height: 22px;
+      color: var(--magenta);
       flex-shrink: 0;
     }
     .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--magenta-dark); }
@@ -1298,7 +1238,7 @@
       z-index: 5;
     }
 
-    /* Full-Cover Stock Image Zoom Modal (Kept unchanged) */
+    /* Full-Cover Stock Image Zoom Modal */
     .zoom-modal {
       position: fixed;
       top: 50%;
@@ -1370,6 +1310,41 @@
       margin: 4px 0;
     }
 
+    .zoom-action-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .zoom-secondary-btn {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      border: 1.5px solid var(--gold);
+      background: var(--bg-cream);
+      color: var(--magenta-dark);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.2s ease;
+    }
+    .zoom-secondary-btn:hover { background: var(--magenta-soft); }
+    .zoom-secondary-btn.is-fav {
+      background: var(--magenta-soft);
+      border-color: var(--magenta);
+      color: var(--magenta-dark);
+    }
+    .zoom-secondary-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
     .toast {
       position: fixed;
       bottom: 170px;
@@ -1391,9 +1366,9 @@
       .mobile-jump-bar { display: flex; }
       .hero-banner-stage { aspect-ratio: 16 / 9; }
       .fcf-grid { grid-template-columns: 1fr; }
-      .search-box { width: 100%; max-width: none; }
-      .filter-controls-right { width: 100%; }
-      .trust-strip { grid-template-columns: 1fr; gap: 8px; }
+      .trust-strip { grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 12px; }
+      .trust-item { font-size: 0.72rem; line-height: 1.25; }
+      .trust-item span { font-size: 0.64rem; }
 
       /* Two stock items per row on mobile */
       .catalog-section { padding: 28px 12px; }
@@ -1403,21 +1378,14 @@
       }
       .product-card { border-radius: 14px; }
       .style-badge-left {
-        top: 7px;
-        left: 7px;
-        padding: 2px 7px 2px 3px;
-        gap: 4px;
-        font-size: 0.64rem;
+        top: 5px;
+        left: 5px;
+        padding: 2px 6px;
+        font-size: 0.58rem;
       }
-      .style-badge-logo { width: 16px; height: 16px; }
-      .card-top-right-actions { top: 7px; right: 7px; gap: 4px; }
-      .fav-card-btn, .share-card-btn { width: 26px; height: 26px; }
-      .fav-card-btn svg { width: 13px; height: 13px; }
-      .share-card-btn svg { width: 12px; height: 12px; }
-      .slide-btn { width: 24px; height: 24px; font-size: 0.85rem; }
-      .slide-btn.prev { left: 6px; }
-      .slide-btn.next { right: 6px; }
-      .badge-tag { bottom: 7px; left: 7px; font-size: 0.6rem; padding: 2px 7px; }
+      .slide-dots { bottom: 5px; gap: 3px; padding: 2px 5px; }
+      .slide-dot { width: 4.5px; height: 4.5px; }
+      .badge-tag { bottom: 6px; left: 6px; font-size: 0.6rem; padding: 2px 7px; }
       .product-body { padding: 10px; }
       .product-meta { font-size: 0.64rem; }
       .low-stock-note { font-size: 0.62rem; }
@@ -1490,9 +1458,9 @@
         </button>
         <button type="button" class="cart-trigger" id="headerBagBtn" onclick="toggleCart(true)" aria-label="Paruthi Bag" title="Paruthi Bag">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="9" cy="21" r="1"></circle>
-            <circle cx="20" cy="21" r="1"></circle>
-            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
           </svg>
           <span class="cart-badge" id="cartCount">0</span>
         </button>
@@ -1527,9 +1495,6 @@
 
         <div class="hero-cta-row">
           <a href="#collection" class="btn-primary">Explore Collection</a>
-          <a id="heroWaBtn" href="#" target="_blank" rel="noopener" class="btn-whatsapp-hero">
-            Order on WhatsApp
-          </a>
         </div>
 
         <div class="trust-strip">
@@ -1588,9 +1553,9 @@
         <div class="globe-origin-card">
           <div class="globe-icon-circle" aria-hidden="true">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <line x1="2" y1="12" x2="22" y2="12"></line>
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
+              <line x1="8" y1="2" x2="8" y2="18"></line>
+              <line x1="16" y1="6" x2="16" y2="22"></line>
             </svg>
           </div>
           <div>
@@ -1711,10 +1676,10 @@
   <aside class="cart-drawer" id="cartDrawer" aria-label="Paruthi Bag">
     <div class="drawer-head">
       <h3>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="9" cy="21" r="1"></circle>
-          <circle cx="20" cy="21" r="1"></circle>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
         </svg>
         <span>Paruthi Bag</span>
       </h3>
@@ -1750,7 +1715,7 @@
 
     <div class="drawer-sticky-cta">
       <button type="button" class="btn-whatsapp-hero" style="width: 100%; justify-content: center;" onclick="checkoutWhatsApp()">
-        Order via WhatsApp
+        Order Now
       </button>
     </div>
   </aside>
@@ -1766,7 +1731,7 @@
     </div>
   </aside>
 
-  <!-- Full-Cover Stock Image Zoom Modal -->
+  <!-- Full-Cover Stock Image Zoom Modal (Preview Pane) -->
   <div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitle">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
       <span id="zoomStyleCode" style="font-size:0.78rem;font-weight:700;color:var(--magenta);background:var(--magenta-soft);padding:3px 11px;border-radius:999px;border:1px solid var(--gold);"></span>
@@ -1786,6 +1751,16 @@
         <div class="price-row" style="margin:8px 0 10px;">
           <span class="price-now" id="zoomPrice" style="font-size:1.3rem;"></span>
           <span class="price-old" id="zoomOrigPrice"></span>
+        </div>
+        <div class="zoom-action-row">
+          <button type="button" class="zoom-secondary-btn" id="zoomFavBtn" onclick="toggleZoomFavorite()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span id="zoomFavLabel">Favorite</span>
+          </button>
+          <button type="button" class="zoom-secondary-btn" id="zoomShareBtn" onclick="toggleZoomShare()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            <span>Share</span>
+          </button>
         </div>
         <div class="size-label-row" style="margin-bottom:6px;">
           <span>Select Size:</span>
@@ -2090,7 +2065,7 @@
       }
 
       const generalWa = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Hi PARUTHI! I would like to place an order from your cotton collection.")}`;
-      ["topWaLink", "heroWaBtn", "footerWa", "floatingWa"].forEach(id => {
+      ["topWaLink", "footerWa", "floatingWa"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = generalWa;
       });
@@ -2282,7 +2257,7 @@
           if (imgs.length <= 1) return;
           stepProductSlide(p.id, 1);
         });
-      }, 3500);
+      }, 6000);
     }
 
     function stepProductSlide(productId, delta) {
@@ -2344,8 +2319,32 @@
       }
       try { localStorage.setItem("paruthi_favs", JSON.stringify(favorites)); } catch (_) {}
       updateFavUI();
-      const btn = document.querySelector(`.product-card[data-pid="${productId}"] .fav-card-btn`);
-      if (btn) btn.classList.toggle("is-fav", favorites.includes(productId));
+      if (activeZoomProductId === productId) {
+        syncZoomFavButton(productId);
+      }
+    }
+
+    function syncZoomFavButton(productId) {
+      const favBtn = document.getElementById("zoomFavBtn");
+      const favLabel = document.getElementById("zoomFavLabel");
+      if (!favBtn || !favLabel) return;
+      const isFav = favorites.includes(productId);
+      favBtn.classList.toggle("is-fav", isFav);
+      favLabel.textContent = isFav ? "Favorited" : "Favorite";
+      const svgPath = favBtn.querySelector("svg path");
+      if (svgPath) {
+        svgPath.setAttribute("fill", isFav ? "#E11D48" : "none");
+      }
+    }
+
+    function toggleZoomFavorite() {
+      if (!activeZoomProductId) return;
+      toggleFavorite(activeZoomProductId);
+    }
+
+    function toggleZoomShare() {
+      if (!activeZoomProductId) return;
+      shareProduct(activeZoomProductId);
     }
 
     function updateFavUI() {
@@ -2357,7 +2356,7 @@
 
       const favProducts = products.filter(p => favorites.includes(p.id));
       if (favProducts.length === 0) {
-        listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:40px 10px;">No favorites saved yet. Tap the heart on any outfit to save it.</p>`;
+        listEl.innerHTML = `<p style="text-align:center;color:var(--text-muted);padding:40px 10px;">No favorites saved yet. Tap Favorite inside any item preview to save it.</p>`;
         return;
       }
 
@@ -2399,6 +2398,7 @@
       document.getElementById("zoomCategory").textContent = product.category;
       document.getElementById("zoomTitle").textContent = product.name;
       document.getElementById("zoomFabric").textContent = product.fabric;
+      syncZoomFavButton(productId);
 
       const mainImg = document.getElementById("zoomMainImg");
       mainImg.dataset.fb = "";
@@ -2524,7 +2524,6 @@
         const imgs = getProductImages(p);
         const slideIdx = Math.min(activeSlideIndex[p.id] || 0, imgs.length - 1);
         const hasMulti = imgs.length > 1;
-        const isFav = favorites.includes(p.id);
 
         const discount = priceInfo.original_price > priceInfo.price
           ? Math.round(((priceInfo.original_price - priceInfo.price) / priceInfo.original_price) * 100)
@@ -2539,27 +2538,12 @@
               ontouchend="handleTouchEnd('${p.id}', event)">
 
               <div class="style-badge-left">
-                <img class="style-badge-logo" src="${LOGO_IMAGE_SRC}" alt="PARUTHI"
-                  onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${FALLBACK_LOGO_SVG}';}" />
                 <span>${p.style_id}</span>
-              </div>
-
-              <div class="card-top-right-actions">
-                <button type="button" class="fav-card-btn ${isFav ? "is-fav" : ""}"
-                  aria-label="Save to favorites" title="Save to favorites"
-                  onclick="toggleFavorite('${p.id}', event)">
-                  <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                </button>
-                <button type="button" class="share-card-btn"
-                  aria-label="Share style" title="Share style"
-                  onclick="shareProduct('${p.id}', event)">
-                  <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                </button>
               </div>
 
               <div class="product-slide-track" style="transform: translateX(-${slideIdx * 100}%);">
                 ${imgs.map((imgSrc, i) => `
-                  <div class="product-slide-item" onclick="openZoomModal('${p.id}', ${i})" title="Click image to zoom">
+                  <div class="product-slide-item" onclick="openZoomModal('${p.id}', ${i})" title="Click image to open preview">
                     <img src="${imgSrc}" alt="${p.name}"
                       onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${FALLBACK_PRODUCT_IMG}';}" />
                   </div>
@@ -2576,8 +2560,6 @@
               }
 
               ${hasMulti ? `
-                <button type="button" class="slide-btn prev" aria-label="Previous image" onclick="event.stopPropagation();stepProductSlide('${p.id}', -1)">&lsaquo;</button>
-                <button type="button" class="slide-btn next" aria-label="Next image" onclick="event.stopPropagation();stepProductSlide('${p.id}', 1)">&rsaquo;</button>
                 <div class="slide-dots">
                   ${imgs.map((_, i) => `
                     <button type="button" class="slide-dot ${i === slideIdx ? "active" : ""}"
@@ -2870,6 +2852,7 @@ Address: ${address}`;
       if (favDrawer) favDrawer.classList.remove("open");
       if (zoomModal) zoomModal.classList.remove("open");
       if (backdrop) backdrop.classList.remove("open");
+      activeZoomProductId = null;
     }
 
     function showToast(msg) {
