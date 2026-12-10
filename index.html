@@ -26,6 +26,7 @@
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-pill: 999px;
+      --header-offset: 84px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,6 +35,22 @@
       max-width: 100%;
       overflow-x: clip;
       scroll-behavior: smooth;
+    }
+
+    /* Prevent sticky header & mobile jump bar from covering anchor targets */
+    section[id],
+    #top,
+    #collection,
+    #customised-collections,
+    #choose-us,
+    #shipping-info {
+      scroll-margin-top: var(--header-offset, 84px);
+    }
+
+    @media (max-width: 860px) {
+      :root {
+        --header-offset: 122px;
+      }
     }
 
     body {
@@ -333,7 +350,7 @@
       overflow: hidden;
       border: 1.5px solid var(--gold);
       box-shadow: 0 16px 38px rgba(158, 11, 75, 0.14);
-      background: #FDECEB;
+      background: linear-gradient(135deg, #FFF3F1 0%, #FAD4D0 100%);
       aspect-ratio: 16 / 6;
       min-height: 185px;
       max-height: 400px;
@@ -594,7 +611,7 @@
     .product-img-wrap {
       position: relative;
       aspect-ratio: 4 / 4.4;
-      background: #FDECEB;
+      background: #F6ECEA;
       overflow: hidden;
       touch-action: pan-y;
     }
@@ -620,6 +637,12 @@
       object-fit: cover;
       display: block;
       user-select: none;
+      opacity: 0;
+      transition: opacity 0.25s ease-in-out;
+    }
+
+    .product-slide-item img.is-loaded {
+      opacity: 1;
     }
 
     /* Compact Style ID right in the top-left corner */
@@ -1167,7 +1190,7 @@
 
     .cart-items { padding: 14px 20px; }
     .cart-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-soft); align-items: center; }
-    .cart-item img { width: 62px; height: 68px; object-fit: cover; border-radius: 10px; background: #FDECEB; }
+    .cart-item img { width: 62px; height: 68px; object-fit: cover; border-radius: 10px; background: #F6ECEA; }
     .cart-item-info { flex: 1; }
     .cart-item-title { font-weight: 700; font-size: 0.92rem; }
     .cart-item-sub { font-size: 0.8rem; color: var(--text-muted); }
@@ -1309,7 +1332,7 @@
       position: relative;
       border-radius: 16px;
       overflow: hidden;
-      background: #FDECEB;
+      background: #F6ECEA;
       border: 1px solid var(--border-soft);
       aspect-ratio: 4 / 4.4;
       width: 100%;
@@ -1338,7 +1361,7 @@
       overflow: hidden;
       cursor: pointer;
       padding: 0;
-      background: #FDECEB;
+      background: #F6ECEA;
     }
     .zoom-thumb.active { border-color: var(--magenta); }
     .zoom-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1454,11 +1477,11 @@
     </div>
   </div>
 
-  <header>
+  <header id="siteHeader">
     <div class="nav-wrap">
       <a href="#top" class="brand-link">
         <div class="brand-mini-badge" aria-hidden="true">
-          <img id="headerLogoImg" alt="PARUTHI Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <img id="headerLogoImg" src="Paruthilogo.webp" alt="PARUTHI Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
         <div class="brand-title-group">
           <span class="brand-name">PARUTHI</span>
@@ -1502,7 +1525,7 @@
       <div class="hero-banner-stage" id="heroBannerStage">
         <div class="hero-banner-track" id="heroBannerTrack">
           <div class="hero-banner-slide">
-            <img id="heroBannerFallbackImg" alt="PARUTHI Banner" />
+            <img id="heroBannerFallbackImg" src="Paruthilogo.webp" alt="PARUTHI Banner" fetchpriority="high" decoding="sync" />
           </div>
         </div>
         <div class="hero-banner-dots" id="heroBannerDots" style="display:none;"></div>
@@ -1647,7 +1670,7 @@
     <div class="footer-inner">
       <div class="footer-brand">
         <div class="footer-logo-badge" aria-hidden="true">
-          <img id="footerLogoImg" alt="PARUTHI Logo" />
+          <img id="footerLogoImg" src="Paruthilogo.webp" alt="PARUTHI Logo" />
         </div>
         <div>
           <h3>PARUTHI</h3>
@@ -1809,6 +1832,8 @@
       brandName: "PARUTHI",
       whatsappNumber: "917339478996",
       sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF74AI53C07B9YrPYiT_RkQeFndjemz6o2g_cL7jDfqfmY-k-hJuFtKjGRtvvvn31sSFri8NyByKRE/pub?output=csv",
+      // Paste your Google Apps Script Web App URL below to log orders into Google Sheets (Excel exportable)
+      orderWebhookUrl: "",
       githubImageBase: "images/",
       shippingFlatRate: 70,
       freeShippingAbove: 1499,
@@ -1881,6 +1906,16 @@
 
     try { cart = JSON.parse(localStorage.getItem("paruthi_cart") || "[]"); } catch (_) { cart = []; }
     try { favorites = JSON.parse(localStorage.getItem("paruthi_favs") || "[]"); } catch (_) { favorites = []; }
+
+    /* Dynamically sync sticky header + mobile jump bar height for smooth anchor scrolling */
+    function syncHeaderScrollOffset() {
+      const headerEl = document.getElementById("siteHeader");
+      if (!headerEl) return;
+      const offset = headerEl.offsetHeight + 12;
+      document.documentElement.style.setProperty("--header-offset", `${offset}px`);
+    }
+
+    window.addEventListener("resize", syncHeaderScrollOffset);
 
     function splitListValues(rawText) {
       return (rawText || "")
@@ -1960,18 +1995,30 @@
       return { price: currentPrice, original_price: currentOrig, size: sizeKey };
     }
 
-    function renderHeroBanners(bannerUrls) {
+    function preloadImageUrl(src) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(src);
+        img.onerror = () => resolve(FALLBACK_LOGO_SVG);
+        img.src = src;
+      });
+    }
+
+    async function renderHeroBanners(bannerUrls) {
       const track = document.getElementById("heroBannerTrack");
       const dots = document.getElementById("heroBannerDots");
       if (!track) return;
 
-      const resolved = (bannerUrls && bannerUrls.length > 0)
+      const rawResolved = (bannerUrls && bannerUrls.length > 0)
         ? bannerUrls.map(resolveProductImage)
         : [LOGO_IMAGE_SRC];
 
-      track.innerHTML = resolved.map((src, i) => `
+      // Preload all banner images before replacing the DOM so there is zero blank flash
+      const preloaded = await Promise.all(rawResolved.map(preloadImageUrl));
+
+      track.innerHTML = preloaded.map((src, i) => `
         <div class="hero-banner-slide">
-          <img src="${src}" alt="PARUTHI Banner ${i + 1}"
+          <img src="${src}" alt="PARUTHI Banner ${i + 1}" decoding="sync"
             onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${FALLBACK_LOGO_SVG}';}" />
         </div>
       `).join("");
@@ -1981,15 +2028,15 @@
       if (bannerTimer) clearInterval(bannerTimer);
 
       if (dots) {
-        if (resolved.length > 1) {
+        if (preloaded.length > 1) {
           dots.style.display = "flex";
-          dots.innerHTML = resolved.map((_, i) => `
+          dots.innerHTML = preloaded.map((_, i) => `
             <button type="button" class="hero-banner-dot ${i === 0 ? "active" : ""}"
               aria-label="Banner ${i + 1}" onclick="setHeroBannerSlide(${i})"></button>
           `).join("");
 
           bannerTimer = setInterval(() => {
-            setHeroBannerSlide((bannerIndex + 1) % resolved.length);
+            setHeroBannerSlide((bannerIndex + 1) % preloaded.length);
           }, 3800);
         } else {
           dots.style.display = "none";
@@ -2012,7 +2059,7 @@
     }
 
     function applyLogoImages() {
-      ["headerLogoImg", "footerLogoImg"].forEach(id => {
+      ["headerLogoImg", "footerLogoImg", "heroBannerFallbackImg"].forEach(id => {
         const logoEl = document.getElementById(id);
         if (logoEl) {
           logoEl.onerror = function () {
@@ -2020,10 +2067,11 @@
             this.dataset.fallbackApplied = "1";
             this.src = FALLBACK_LOGO_SVG;
           };
-          logoEl.src = LOGO_IMAGE_SRC;
+          if (!logoEl.getAttribute("src")) {
+            logoEl.src = LOGO_IMAGE_SRC;
+          }
         }
       });
-      renderHeroBanners([LOGO_IMAGE_SRC]);
     }
 
     function loadSavedCustomerInfo() {
@@ -2066,6 +2114,7 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
+      syncHeaderScrollOffset();
       applyLogoImages();
       loadSavedCustomerInfo();
 
@@ -2565,7 +2614,8 @@
                 ${imgs.map((imgSrc, i) => `
                   <div class="product-slide-item" onclick="openZoomModal('${p.id}', ${i})" title="Click image to open preview">
                     <img src="${imgSrc}" alt="${p.name}"
-                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${FALLBACK_PRODUCT_IMG}';}" />
+                      onload="this.classList.add('is-loaded')"
+                      onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${FALLBACK_PRODUCT_IMG}';}this.classList.add('is-loaded');" />
                   </div>
                 `).join("")}
               </div>
@@ -2802,6 +2852,20 @@
       return `PRT-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
     }
 
+    /* Fire-and-forget order log to Google Sheets Apps Script Web App */
+    function logOrderToGoogleSheet(orderData) {
+      const webhookUrl = (STORE_CONFIG.orderWebhookUrl || "").trim();
+      if (!webhookUrl) return;
+
+      fetch(webhookUrl, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(orderData)
+      }).catch(() => {});
+    }
+
     function checkoutWhatsApp() {
       if (cart.length === 0) {
         showToast("Your Paruthi Bag is empty. Add an item first!");
@@ -2827,6 +2891,20 @@
       const lines = cart.map((item, i) =>
         `${i + 1}. ${item.name}${item.style_id ? ` (${item.style_id})` : ""} [Size: ${item.size}] x${item.qty} = ₹${(item.price * item.qty).toLocaleString("en-IN")}`
       ).join("\n");
+
+      /* Log order row into Google Sheets (exportable as Excel .xlsx) */
+      logOrderToGoogleSheet({
+        orderId: orderRef,
+        customerName: name,
+        phone: phone,
+        address: address,
+        itemsSummary: cart.map(item =>
+          `${item.name}${item.style_id ? ` (${item.style_id})` : ""} [${item.size}] x${item.qty} = ₹${item.price * item.qty}`
+        ).join(" | "),
+        subtotal: subtotal,
+        shipping: shipping,
+        total: total
+      });
 
       const message =
 `Hello *PARUTHI*! Order Ref: *${orderRef}*
