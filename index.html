@@ -37,7 +37,6 @@
       scroll-behavior: smooth;
     }
 
-    /* Prevent sticky header & mobile jump bar from covering anchor targets */
     section[id],
     #top,
     #collection,
@@ -64,7 +63,6 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
-    /* Original Brand Social Icon Helpers */
     .brand-social-btn {
       width: 32px;
       height: 32px;
@@ -90,7 +88,6 @@
     .brand-social-btn.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
     .brand-social-btn.fb { background: #1877F2; }
 
-    /* Running Top Bar */
     .top-bar {
       background: linear-gradient(90deg, var(--magenta-dark), var(--magenta), var(--magenta-dark));
       color: var(--white);
@@ -226,7 +223,6 @@
     }
     .nav-links button:hover, .nav-links a:hover { color: var(--magenta); }
 
-    /* Mobile Section Quick-Jump Bar */
     .mobile-jump-bar {
       display: none;
       gap: 8px;
@@ -509,7 +505,6 @@
 
     .section-header h2 { font-size: 2.1rem; color: var(--magenta-dark); }
 
-    /* Categories wrap cleanly onto next line once filled (no horizontal swipe) */
     .filter-bar {
       width: 100%;
       display: flex;
@@ -645,7 +640,6 @@
       opacity: 1;
     }
 
-    /* Compact Style ID right in the top-left corner */
     .style-badge-left {
       position: absolute;
       top: 6px;
@@ -666,7 +660,6 @@
       pointer-events: none;
     }
 
-    /* Compact moving dots */
     .slide-dots {
       position: absolute;
       bottom: 7px;
@@ -784,7 +777,6 @@
     }
     .add-cart-btn:disabled { background: #B9A7AE; border-color: #B9A7AE; cursor: not-allowed; }
 
-    /* Customised Collections Section */
     .custom-highlight-section {
       max-width: 1220px;
       width: 100%;
@@ -912,7 +904,6 @@
       border-top: 1px dashed rgba(158, 11, 75, 0.25);
     }
 
-    /* Why Choose PARUTHI Section */
     .choose-section {
       max-width: 1220px;
       width: 100%;
@@ -1080,7 +1071,6 @@
     .footer-social-icons { display: inline-flex; align-items: center; gap: 10px; }
     .copyright { max-width: 1220px; margin: 18px auto 0; font-size: 0.8rem; color: rgba(255, 255, 255, 0.72); text-align: center; }
 
-    /* Vertical Floating Social Icons on Bottom-Right */
     .floating-social-stack {
       position: fixed;
       bottom: 18px;
@@ -1261,7 +1251,57 @@
       z-index: 5;
     }
 
-    /* Full-Cover Stock Image Zoom Modal (Preview Pane) */
+    /* Stock Update Enquiry Modal */
+    .enquiry-modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 94%;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--white);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      z-index: 140;
+      padding: 20px;
+      display: none;
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.32);
+    }
+    .enquiry-modal.open { display: block; }
+    .enquiry-modal h3 {
+      font-size: 1.5rem;
+      color: var(--magenta-dark);
+      margin-bottom: 4px;
+    }
+    .enquiry-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .enquiry-fields {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .enquiry-fields label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 3px;
+    }
+    .enquiry-fields input,
+    .enquiry-fields textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+
     .zoom-modal {
       position: fixed;
       top: 50%;
@@ -1373,7 +1413,6 @@
       margin: 4px 0;
     }
 
-    /* Slightly larger Add to Paruthi Bag CTA in preview pane */
     .zoom-add-btn {
       padding: 15px 22px;
       font-size: 1.04rem;
@@ -1414,7 +1453,6 @@
       .search-box { flex: 1 1 auto; width: auto; }
       .search-box input { padding: 7px 12px; font-size: 0.82rem; }
 
-      /* Two stock items per row on mobile */
       .catalog-section { padding: 28px 12px; }
       .product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1702,7 +1740,6 @@
     </div>
   </footer>
 
-  <!-- Vertical Floating Social Stack (Bottom-Right, Icon Only) -->
   <div class="floating-social-stack" aria-label="Quick Social Links">
     <a id="floatingWa" class="brand-social-btn wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Us" title="WhatsApp Us">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
@@ -1776,6 +1813,38 @@
     </div>
   </aside>
 
+  <!-- Stock Update Enquiry Modal (with Customer Name & Order Reference ID) -->
+  <div class="enquiry-modal" id="stockEnquiryModal" role="dialog" aria-modal="true" aria-labelledby="enquiryTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;">
+      <h3 id="enquiryTitle">Stock Update Enquiry</h3>
+      <button type="button" class="close-btn" onclick="closeEnquiryModal()" aria-label="Close enquiry">&times;</button>
+    </div>
+    <p class="enquiry-sub" id="enquiryItemMeta">Ask about restock availability for this item.</p>
+
+    <div class="enquiry-fields">
+      <div>
+        <label for="enqCustomerName">Customer Name *</label>
+        <input type="text" id="enqCustomerName" placeholder="Your Full Name" oninput="persistCustomerInfo()" />
+      </div>
+      <div>
+        <label for="enqOrderRefId">Order Reference ID</label>
+        <input type="text" id="enqOrderRefId" placeholder="e.g. PRT-20261210-2215 (if existing order)" />
+      </div>
+      <div>
+        <label for="enqPhone">WhatsApp / Mobile Number</label>
+        <input type="tel" id="enqPhone" placeholder="Optional contact number" oninput="persistCustomerInfo()" />
+      </div>
+      <div>
+        <label for="enqNotes">Size / Quantity / Note</label>
+        <textarea id="enqNotes" rows="2" placeholder="e.g. Need 2-3Y & 4-5Y when restocked"></textarea>
+      </div>
+    </div>
+
+    <button type="button" class="btn-whatsapp-hero" style="width:100%;" onclick="submitStockEnquiryWhatsApp()">
+      Send Stock Enquiry on WhatsApp
+    </button>
+  </div>
+
   <!-- Full-Cover Stock Image Zoom Modal (Preview Pane) -->
   <div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitle">
     <div class="zoom-top-bar">
@@ -1831,8 +1900,11 @@
     const STORE_CONFIG = {
       brandName: "PARUTHI",
       whatsappNumber: "917339478996",
+      // Published Catalog CSV (Products & Banners)
       sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF74AI53C07B9YrPYiT_RkQeFndjemz6o2g_cL7jDfqfmY-k-hJuFtKjGRtvvvn31sSFri8NyByKRE/pub?output=csv",
-      // Paste your Google Apps Script Web App URL below to log orders into Google Sheets (Excel exportable)
+      // Optional Published Orders CSV URL (if you publish an Orders sheet tab as CSV for live sync)
+      ordersCsvUrl: "",
+      // Google Apps Script Web App URL for logging orders into Google Sheets
       orderWebhookUrl: "https://script.google.com/macros/s/AKfycbwxFU27zcPK75raK8iISXLH8FpQw4brJw5Q0jnef7E/dev",
       githubImageBase: "images/",
       shippingFlatRate: 70,
@@ -1842,6 +1914,10 @@
         facebook: "https://www.facebook.com/profile.php?id=61596772737210"
       }
     };
+
+    const CATALOG_CACHE_KEY = "paruthi_catalog_cache_v1";
+    const ORDERS_CACHE_KEY = "paruthi_orders_cache_v1";
+    const LAST_ORDER_REF_KEY = "paruthi_last_order_ref";
 
     const DEMO_PRODUCTS = [
       {
@@ -1892,12 +1968,14 @@
     ];
 
     let products = [];
+    let syncedOrders = [];
     let selectedSizes = {};
     let activeSlideIndex = {};
     let pausedSlides = {};
     let touchStartX = {};
     let activeCategory = "All";
     let activeZoomProductId = null;
+    let enquiryTargetProduct = null;
     let cart = [];
     let favorites = [];
     let autoSwipeTimer = null;
@@ -1906,8 +1984,8 @@
 
     try { cart = JSON.parse(localStorage.getItem("paruthi_cart") || "[]"); } catch (_) { cart = []; }
     try { favorites = JSON.parse(localStorage.getItem("paruthi_favs") || "[]"); } catch (_) { favorites = []; }
+    try { syncedOrders = JSON.parse(localStorage.getItem(ORDERS_CACHE_KEY) || "[]"); } catch (_) { syncedOrders = []; }
 
-    /* Dynamically sync sticky header + mobile jump bar height for smooth anchor scrolling */
     function syncHeaderScrollOffset() {
       const headerEl = document.getElementById("siteHeader");
       if (!headerEl) return;
@@ -2013,7 +2091,6 @@
         ? bannerUrls.map(resolveProductImage)
         : [LOGO_IMAGE_SRC];
 
-      // Preload all banner images before replacing the DOM so there is zero blank flash
       const preloaded = await Promise.all(rawResolved.map(preloadImageUrl));
 
       track.innerHTML = preloaded.map((src, i) => `
@@ -2077,9 +2154,22 @@
     function loadSavedCustomerInfo() {
       try {
         const saved = JSON.parse(localStorage.getItem("paruthi_customer") || "{}");
-        if (saved.name) document.getElementById("custName").value = saved.name;
-        if (saved.phone) document.getElementById("custPhone").value = saved.phone;
-        if (saved.address) document.getElementById("custAddress").value = saved.address;
+        if (saved.name) {
+          const el = document.getElementById("custName");
+          if (el) el.value = saved.name;
+          const enqName = document.getElementById("enqCustomerName");
+          if (enqName && !enqName.value) enqName.value = saved.name;
+        }
+        if (saved.phone) {
+          const el = document.getElementById("custPhone");
+          if (el) el.value = saved.phone;
+          const enqPhone = document.getElementById("enqPhone");
+          if (enqPhone && !enqPhone.value) enqPhone.value = saved.phone;
+        }
+        if (saved.address) {
+          const el = document.getElementById("custAddress");
+          if (el) el.value = saved.address;
+        }
         const statusEl = document.getElementById("savedCustomerStatus");
         if (statusEl && (saved.name || saved.phone || saved.address)) {
           statusEl.textContent = "Saved details autofilled";
@@ -2089,15 +2179,27 @@
 
     function persistCustomerInfo() {
       try {
-        const payload = {
-          name: document.getElementById("custName").value.trim(),
-          phone: document.getElementById("custPhone").value.trim(),
-          address: document.getElementById("custAddress").value.trim()
-        };
+        const custNameEl = document.getElementById("custName");
+        const custPhoneEl = document.getElementById("custPhone");
+        const custAddrEl = document.getElementById("custAddress");
+        const enqNameEl = document.getElementById("enqCustomerName");
+        const enqPhoneEl = document.getElementById("enqPhone");
+
+        const nameVal = ((custNameEl && custNameEl.value) || (enqNameEl && enqNameEl.value) || "").trim();
+        const phoneVal = ((custPhoneEl && custPhoneEl.value) || (enqPhoneEl && enqPhoneEl.value) || "").trim();
+        const addrVal = (custAddrEl && custAddrEl.value || "").trim();
+
+        const payload = { name: nameVal, phone: phoneVal, address: addrVal };
         localStorage.setItem("paruthi_customer", JSON.stringify(payload));
+
+        if (custNameEl && !custNameEl.value && nameVal) custNameEl.value = nameVal;
+        if (custPhoneEl && !custPhoneEl.value && phoneVal) custPhoneEl.value = phoneVal;
+        if (enqNameEl && !enqNameEl.value && nameVal) enqNameEl.value = nameVal;
+        if (enqPhoneEl && !enqPhoneEl.value && phoneVal) enqPhoneEl.value = phoneVal;
+
         const statusEl = document.getElementById("savedCustomerStatus");
         if (statusEl) {
-          statusEl.textContent = (payload.name || payload.phone || payload.address)
+          statusEl.textContent = (nameVal || phoneVal || addrVal)
             ? "Saved details autofilled"
             : "Delivery Details";
         }
@@ -2106,9 +2208,10 @@
 
     function clearSavedCustomer() {
       try { localStorage.removeItem("paruthi_customer"); } catch (_) {}
-      document.getElementById("custName").value = "";
-      document.getElementById("custPhone").value = "";
-      document.getElementById("custAddress").value = "";
+      ["custName", "custPhone", "custAddress", "enqCustomerName", "enqPhone"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
       document.getElementById("savedCustomerStatus").textContent = "Delivery Details";
       showToast("Saved delivery details cleared");
     }
@@ -2157,21 +2260,106 @@
       });
 
       loadCatalog();
+      syncOrdersCsv();
       updateCartUI();
       updateFavUI();
       startAutoSwipeLoop();
     });
 
     function openCustomOrderWhatsApp() {
+      const custName = (document.getElementById("custName").value || "").trim();
+      const lastRef = (() => { try { return localStorage.getItem(LAST_ORDER_REF_KEY) || ""; } catch (_) { return ""; } })();
       const msg =
 `Hello *PARUTHI*! I would like a *Customised Order (Fab, Cut, Fit)*:
 
+• *Customer Name:* ${custName || "[Your Name]"}
+• *Order Ref ID:* ${lastRef || "[If applicable]"}
 • *Kiddo / Grown-Up:* [Kid / Mom / Dad / Family Set]
 • *Fab (Fabric preference):*
 • *Cut (Style / Collar / Sleeve / Silhouette):*
 • *Fit (Size / Age / Measurements):*
 • *Shipping Location:*`;
       window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    }
+
+    function openStockEnquiryModal(productId, e) {
+      if (e) e.stopPropagation();
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      enquiryTargetProduct = product;
+      loadSavedCustomerInfo();
+
+      const lastRef = (() => {
+        try { return localStorage.getItem(LAST_ORDER_REF_KEY) || ""; } catch (_) { return ""; }
+      })();
+      const matchingOrder = syncedOrders.find(ord =>
+        String(ord.items || "").toLowerCase().includes(String(product.style_id || "").toLowerCase()) ||
+        String(ord.items || "").toLowerCase().includes(String(product.name || "").toLowerCase())
+      );
+
+      const refInput = document.getElementById("enqOrderRefId");
+      if (refInput) {
+        refInput.value = (matchingOrder && matchingOrder.orderId) || lastRef || "";
+      }
+
+      const nameInput = document.getElementById("enqCustomerName");
+      if (nameInput && !nameInput.value && matchingOrder && matchingOrder.customerName) {
+        nameInput.value = matchingOrder.customerName;
+      }
+
+      document.getElementById("enquiryItemMeta").textContent =
+        `Stock update request for ${product.name} (${product.style_id}) — ${product.stock_status || "Out of Stock"}`;
+      document.getElementById("enqNotes").value = "";
+
+      closeAllOverlays();
+      document.getElementById("stockEnquiryModal").classList.add("open");
+      document.getElementById("backdrop").classList.add("open");
+    }
+
+    function closeEnquiryModal() {
+      const modal = document.getElementById("stockEnquiryModal");
+      if (modal) modal.classList.remove("open");
+      const hasOpenDrawer = document.getElementById("cartDrawer").classList.contains("open") ||
+        document.getElementById("favDrawer").classList.contains("open") ||
+        document.getElementById("zoomModal").classList.contains("open");
+      if (!hasOpenDrawer) {
+        document.getElementById("backdrop").classList.remove("open");
+      }
+      enquiryTargetProduct = null;
+    }
+
+    function submitStockEnquiryWhatsApp() {
+      if (!enquiryTargetProduct) return;
+
+      const customerName = (document.getElementById("enqCustomerName").value || "").trim();
+      const orderRefId = (document.getElementById("enqOrderRefId").value || "").trim();
+      const phone = (document.getElementById("enqPhone").value || "").trim();
+      const notes = (document.getElementById("enqNotes").value || "").trim();
+
+      if (!customerName) {
+        showToast("Please enter your Customer Name.");
+        return;
+      }
+
+      persistCustomerInfo();
+      if (orderRefId) {
+        try { localStorage.setItem(LAST_ORDER_REF_KEY, orderRefId); } catch (_) {}
+      }
+
+      const p = enquiryTargetProduct;
+      const msg =
+`Hello *PARUTHI*! *Stock Update Enquiry*
+
+• *Customer Name:* ${customerName}
+• *Order Reference ID:* ${orderRefId || "N/A"}
+• *Style:* ${p.name} (${p.style_id})
+• *Category:* ${p.category}
+• *Phone:* ${phone || "N/A"}
+• *Details / Sizes Needed:* ${notes || "Please update when back in stock"}`;
+
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      closeEnquiryModal();
     }
 
     function shareProduct(productId, e) {
@@ -2187,10 +2375,36 @@
       showToast(`Shared ${product.style_id}`);
     }
 
+    function readCachedCatalog() {
+      try {
+        const raw = localStorage.getItem(CATALOG_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+          return parsed;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function writeCachedCatalog(data) {
+      try {
+        localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify({
+          items: data.items,
+          bannerUrls: data.bannerUrls || [],
+          updatedAt: Date.now()
+        }));
+      } catch (_) {}
+    }
+
     async function loadCatalog() {
-      products = DEMO_PRODUCTS;
+      const cached = readCachedCatalog();
+      products = cached ? cached.items : DEMO_PRODUCTS;
       initCategories();
       renderProducts();
+      if (cached && Array.isArray(cached.bannerUrls) && cached.bannerUrls.length > 0) {
+        renderHeroBanners(cached.bannerUrls);
+      }
 
       if (!STORE_CONFIG.sheetCsvUrl) return;
 
@@ -2205,20 +2419,90 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const csvText = await res.text();
         const result = parseCsv(csvText);
-        if (result.bannerUrls.length > 0) {
-          renderHeroBanners(result.bannerUrls);
-        }
         if (result.items.length > 0) {
+          writeCachedCatalog(result);
+          const catalogChanged = JSON.stringify(result.items) !== JSON.stringify(products);
           products = result.items;
-          initCategories();
-          renderProducts();
-          updateFavUI();
+          if (result.bannerUrls.length > 0) {
+            renderHeroBanners(result.bannerUrls);
+          }
+          if (catalogChanged) {
+            initCategories();
+            renderProducts();
+            updateFavUI();
+          }
         }
       } catch (_) {
-        // Keeps DEMO_PRODUCTS silently if offline or local file mode
+        // Keeps cached or DEMO_PRODUCTS silently if offline or local file mode
       } finally {
         if (timer) clearTimeout(timer);
       }
+    }
+
+    /* Live sync with Orders CSV tab if STORE_CONFIG.ordersCsvUrl is configured */
+    async function syncOrdersCsv() {
+      const ordersUrl = (STORE_CONFIG.ordersCsvUrl || "").trim();
+      if (!ordersUrl || typeof fetch !== "function") return;
+
+      const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
+
+      try {
+        const res = await fetch(ordersUrl, {
+          cache: "no-store",
+          signal: controller ? controller.signal : undefined
+        });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const csvText = await res.text();
+        const parsedOrders = parseOrdersCsv(csvText);
+        if (parsedOrders.length > 0) {
+          syncedOrders = parsedOrders;
+          try { localStorage.setItem(ORDERS_CACHE_KEY, JSON.stringify(parsedOrders)); } catch (_) {}
+          const latestOrder = parsedOrders[parsedOrders.length - 1];
+          if (latestOrder && latestOrder.orderId) {
+            try { localStorage.setItem(LAST_ORDER_REF_KEY, latestOrder.orderId); } catch (_) {}
+          }
+        }
+      } catch (_) {
+        // Keeps cached orders silently
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    }
+
+    function parseOrdersCsv(text) {
+      const rows = [];
+      let cur = "", inQuotes = false, row = [];
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cur += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === ',' && !inQuotes) { row.push(cur.trim()); cur = ""; }
+        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (cur !== "" || row.length > 0) { row.push(cur.trim()); rows.push(row); }
+          cur = ""; row = [];
+          if (ch === '\r' && next === '\n') i++;
+        } else { cur += ch; }
+      }
+      if (cur !== "" || row.length > 0) { row.push(cur.trim()); rows.push(row); }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.toLowerCase().replace(/[^a-z0-9]+/g, "_"));
+      const orders = [];
+
+      rows.slice(1).filter(r => r.some(cell => cell && cell.trim())).forEach(r => {
+        const obj = {};
+        headers.forEach((h, i) => obj[h] = (r[i] || "").trim());
+        const orderId = obj.order_id || obj.order_ref || obj.order_reference_id || obj.ref_id || "";
+        const customerName = obj.customer_name || obj.name || obj.customer || "";
+        const items = obj.items_summary || obj.items || obj.order_details || obj.product || "";
+        const status = obj.status || obj.order_status || "";
+        if (orderId || customerName || items) {
+          orders.push({ orderId, customerName, items, status });
+        }
+      });
+
+      return orders;
     }
 
     function parseCsv(text) {
@@ -2496,11 +2780,19 @@
       }).join("");
 
       const addBtn = document.getElementById("zoomAddBtn");
-      addBtn.disabled = isAllSoldOut;
-      addBtn.textContent = isAllSoldOut ? "Out of Stock" : "Add to Paruthi Bag";
-      addBtn.onclick = function () {
-        addToCart(product.id, this, true);
-      };
+      if (isAllSoldOut) {
+        addBtn.disabled = false;
+        addBtn.textContent = "Stock Update Enquiry";
+        addBtn.onclick = function (ev) {
+          openStockEnquiryModal(product.id, ev);
+        };
+      } else {
+        addBtn.disabled = false;
+        addBtn.textContent = "Add to Paruthi Bag";
+        addBtn.onclick = function () {
+          addToCart(product.id, this, true);
+        };
+      }
 
       syncZoomPriceDisplay(product);
       document.getElementById("zoomModal").classList.add("open");
@@ -2666,10 +2958,10 @@
                 }).join("")}
               </div>
 
-              <button type="button" class="add-cart-btn" ${isAllSoldOut ? "disabled" : ""}
-                onclick="addToCart('${p.id}', this)">
-                ${isAllSoldOut ? "Out of Stock" : "Add to Paruthi Bag"}
-              </button>
+              ${isAllSoldOut
+                ? `<button type="button" class="add-cart-btn" onclick="openStockEnquiryModal('${p.id}', event)">Stock Update Enquiry</button>`
+                : `<button type="button" class="add-cart-btn" onclick="addToCart('${p.id}', this)">Add to Paruthi Bag</button>`
+              }
             </div>
           </article>
         `;
@@ -2852,7 +3144,6 @@
       return `PRT-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
     }
 
-    /* Fire-and-forget order log to Google Sheets Apps Script Web App */
     function logOrderToGoogleSheet(orderData) {
       const webhookUrl = (STORE_CONFIG.orderWebhookUrl || "").trim();
       if (!webhookUrl) return;
@@ -2884,6 +3175,8 @@
       persistCustomerInfo();
 
       const orderRef = buildOrderRefId();
+      try { localStorage.setItem(LAST_ORDER_REF_KEY, orderRef); } catch (_) {}
+
       const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
       const shipping = subtotal >= STORE_CONFIG.freeShippingAbove ? 0 : STORE_CONFIG.shippingFlatRate;
       const total = subtotal + shipping;
@@ -2892,15 +3185,24 @@
         `${i + 1}. ${item.name}${item.style_id ? ` (${item.style_id})` : ""} [Size: ${item.size}] x${item.qty} = ₹${(item.price * item.qty).toLocaleString("en-IN")}`
       ).join("\n");
 
-      /* Log order row into Google Sheets (exportable as Excel .xlsx) */
+      const itemsSummary = cart.map(item =>
+        `${item.name}${item.style_id ? ` (${item.style_id})` : ""} [${item.size}] x${item.qty} = ₹${item.price * item.qty}`
+      ).join(" | ");
+
+      syncedOrders.push({
+        orderId: orderRef,
+        customerName: name,
+        items: itemsSummary,
+        status: "Pending WhatsApp"
+      });
+      try { localStorage.setItem(ORDERS_CACHE_KEY, JSON.stringify(syncedOrders)); } catch (_) {}
+
       logOrderToGoogleSheet({
         orderId: orderRef,
         customerName: name,
         phone: phone,
         address: address,
-        itemsSummary: cart.map(item =>
-          `${item.name}${item.style_id ? ` (${item.style_id})` : ""} [${item.size}] x${item.qty} = ₹${item.price * item.qty}`
-        ).join(" | "),
+        itemsSummary: itemsSummary,
         subtotal: subtotal,
         shipping: shipping,
         total: total
@@ -2945,12 +3247,15 @@ Address: ${address}`;
       const drawer = document.getElementById("cartDrawer");
       const favDrawer = document.getElementById("favDrawer");
       const zoomModal = document.getElementById("zoomModal");
+      const enquiryModal = document.getElementById("stockEnquiryModal");
       const backdrop = document.getElementById("backdrop");
       if (drawer) drawer.classList.remove("open");
       if (favDrawer) favDrawer.classList.remove("open");
       if (zoomModal) zoomModal.classList.remove("open");
+      if (enquiryModal) enquiryModal.classList.remove("open");
       if (backdrop) backdrop.classList.remove("open");
       activeZoomProductId = null;
+      enquiryTargetProduct = null;
     }
 
     function showToast(msg) {
