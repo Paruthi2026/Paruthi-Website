@@ -379,7 +379,7 @@
       box-shadow: 0 8px 20px rgba(37, 211, 102, 0.26);
     }
 
-    .btn-razorpay {
+    .btn-pay-online {
       background: linear-gradient(135deg, #1D4ED8, #1E3A8A);
       color: var(--white);
       border: 1.5px solid var(--gold);
@@ -395,7 +395,7 @@
       box-shadow: 0 8px 20px rgba(29, 78, 216, 0.22);
       transition: transform 0.2s ease;
     }
-    .btn-razorpay:hover { transform: translateY(-1px); }
+    .btn-pay-online:hover { transform: translateY(-1px); }
 
     .trust-strip {
       width: 100%;
@@ -629,7 +629,6 @@
     }
 
     .badge-soldout { background: #4A3B41; border-color: #CCC; }
-    .badge-lowstock { background: #B45309; border-color: var(--gold-light); }
 
     .product-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
     .product-meta-row {
@@ -640,7 +639,7 @@
       margin-bottom: 4px;
     }
     .product-meta { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
-    .low-stock-note { font-size: 0.72rem; font-weight: 700; color: #B45309; }
+    .product-color-tag { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; }
     .product-title { font-family: 'Cormorant Garamond', serif; font-size: 1.38rem; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; line-height: 1.2; }
     .product-fabric { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px; }
 
@@ -719,12 +718,14 @@
       transform: scale(1.03);
       box-shadow: 0 8px 20px rgba(30, 142, 90, 0.28);
     }
-    .add-cart-btn.out-of-stock-btn {
+    .add-cart-btn.out-of-stock-btn,
+    .add-cart-btn.out-of-stock-btn:disabled {
       background: #6B7280;
       border-color: #9CA3AF;
       color: var(--white);
+      cursor: not-allowed;
     }
-    .add-cart-btn:disabled { background: #B9A7AE; border-color: #B9A7AE; cursor: not-allowed; }
+    .add-cart-btn:disabled { background: #6B7280; border-color: #9CA3AF; cursor: not-allowed; }
 
     .custom-highlight-section {
       max-width: 1220px;
@@ -950,67 +951,16 @@
       flex-shrink: 0;
     }
 
-    .info-section {
-      background: linear-gradient(180deg, var(--bg-cream), #FCE9E7);
-      border-top: 1px solid var(--border-soft);
-      border-bottom: 1px solid var(--border-soft);
-      padding: 42px 16px;
-      width: 100%;
-    }
-
-    .info-grid {
-      max-width: 1220px;
-      width: 100%;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .info-card {
-      background: var(--white);
-      border: 1px solid var(--gold);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-soft);
-      min-width: 0;
-    }
-
-    .info-card h3 { font-size: 1.4rem; color: var(--magenta); margin-bottom: 8px; }
-    .info-card p, .info-card li { font-size: 0.88rem; color: var(--text-muted); }
-    .info-card ul { padding-left: 18px; margin-top: 6px; }
-    .info-card ul li + li { margin-top: 6px; }
-    .info-card a { color: var(--magenta-dark); font-weight: 700; text-decoration: underline; word-break: break-word; }
-
-    .contact-channels-box {
-      display: grid;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .contact-channel-chip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      background: var(--bg-cream);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.86rem;
-    }
-
-    footer { background: var(--magenta-dark); color: #FCE8F0; padding: 36px 16px 26px; width: 100%; }
+    footer { background: var(--magenta-dark); color: #FCE8F0; padding: 36px 16px 26px; width: 100%; border-top: 2px solid var(--gold); }
     .footer-inner {
       max-width: 1220px;
       width: 100%;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 24px;
       padding-bottom: 22px;
       border-bottom: 1px solid rgba(243, 229, 171, 0.22);
     }
@@ -1035,20 +985,146 @@
       display: block;
     }
     .footer-brand h3 { font-size: 1.7rem; color: var(--gold-light); letter-spacing: 0.06em; line-height: 1.1; }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
-    .footer-links a, .footer-links button.footer-link-btn {
+
+    .footer-vertical-menu {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .footer-vertical-menu a,
+    .footer-vertical-menu button.footer-link-btn {
       background: none;
       border: none;
       padding: 0;
       font-family: inherit;
       color: var(--white);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.92rem;
+      font-weight: 600;
       cursor: pointer;
+      text-align: left;
     }
-    .footer-links a:hover, .footer-links button.footer-link-btn:hover { color: var(--gold-light); text-decoration: underline; }
-    .footer-social-icons { display: inline-flex; align-items: center; gap: 10px; }
+    .footer-vertical-menu a:hover,
+    .footer-vertical-menu button.footer-link-btn:hover {
+      color: var(--gold-light);
+      text-decoration: underline;
+    }
+    .footer-social-icons { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; }
     .copyright { max-width: 1220px; margin: 18px auto 0; font-size: 0.8rem; color: rgba(255, 255, 255, 0.72); text-align: center; }
+
+    /* Dedicated Full-Page View for Policies / T&C / Contact */
+    .policy-page-view {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: var(--bg-cream);
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+    }
+    .policy-page-view.open { display: flex; }
+
+    .policy-page-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 249, 248, 0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1.5px solid var(--gold);
+      padding: 12px 16px;
+    }
+
+    .policy-page-header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .policy-back-btn {
+      background: var(--magenta);
+      color: var(--white);
+      border: 1.5px solid var(--gold);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .policy-back-btn:hover { background: var(--magenta-dark); }
+
+    .policy-page-content {
+      max-width: 860px;
+      width: 100%;
+      margin: 28px auto 48px;
+      padding: 0 16px;
+    }
+
+    .policy-page-card {
+      background: var(--white);
+      border: 1.5px solid var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .policy-page-card h1 {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      color: var(--magenta-dark);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border-soft);
+    }
+
+    .policy-page-card h3 {
+      font-size: 1.32rem;
+      color: var(--magenta);
+      margin: 18px 0 8px;
+    }
+
+    .policy-page-card p,
+    .policy-page-card li {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .policy-page-card ul {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .policy-page-card li + li { margin-top: 8px; }
+    .policy-page-card a { color: var(--magenta-dark); font-weight: 700; text-decoration: underline; word-break: break-word; }
+
+    .contact-channels-box {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .contact-channel-chip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.92rem;
+    }
 
     .floating-social-stack {
       position: fixed;
@@ -1210,19 +1286,6 @@
       text-decoration: underline;
     }
 
-    .razorpay-box {
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
-      border-radius: 12px;
-      padding: 9px 11px;
-      margin-bottom: 10px;
-      font-size: 0.76rem;
-      color: #1E3A8A;
-    }
-    .razorpay-box strong { display: block; margin-bottom: 3px; font-size: 0.8rem; }
-    .razorpay-box ul { padding-left: 16px; margin: 4px 0 0; }
-    .razorpay-box li + li { margin-top: 2px; }
-
     .policy-agree-row {
       display: flex;
       align-items: flex-start;
@@ -1236,6 +1299,17 @@
       margin-top: 2px;
       accent-color: var(--magenta);
       flex-shrink: 0;
+    }
+    .policy-agree-row button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--magenta-dark);
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
     }
 
     .summary-row { display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 4px; }
@@ -1278,30 +1352,6 @@
       box-shadow: 0 26px 64px rgba(0, 0, 0, 0.32);
     }
     .zoom-modal.open { display: block; }
-
-    .policy-modal {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 94%;
-      max-width: 680px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--white);
-      border: 2px solid var(--gold);
-      border-radius: 20px;
-      z-index: 140;
-      padding: 20px;
-      display: none;
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.32);
-    }
-    .policy-modal.open { display: block; }
-    .policy-modal h3 { font-size: 1.65rem; color: var(--magenta-dark); margin-bottom: 10px; }
-    .policy-modal h4 { font-size: 1rem; color: var(--magenta); margin: 12px 0 5px; }
-    .policy-modal p, .policy-modal li { font-size: 0.88rem; color: var(--text-muted); }
-    .policy-modal ul { padding-left: 18px; }
-    .policy-modal li + li { margin-top: 4px; }
 
     .zoom-top-bar {
       display: flex;
@@ -1411,7 +1461,7 @@
       padding: 10px 16px;
       border-radius: 12px;
       font-size: 0.85rem;
-      z-index: 145;
+      z-index: 165;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s;
@@ -1423,7 +1473,6 @@
       .mobile-jump-bar { display: flex; }
       .hero-banner-stage { aspect-ratio: 16 / 9; }
       .fcf-grid { grid-template-columns: 1fr; }
-      .info-grid { grid-template-columns: 1fr; }
       .trust-strip { grid-template-columns: repeat(3, 1fr); gap: 6px; padding-top: 12px; }
       .trust-item { font-size: 0.72rem; line-height: 1.25; }
       .trust-item span { font-size: 0.64rem; }
@@ -1453,7 +1502,7 @@
       .badge-tag { bottom: 6px; left: 6px; font-size: 0.6rem; padding: 2px 7px; }
       .product-body { padding: 10px; }
       .product-meta { font-size: 0.64rem; }
-      .low-stock-note { font-size: 0.62rem; }
+      .product-color-tag { font-size: 0.62rem; }
       .product-title { font-size: 1.05rem; margin-bottom: 4px; }
       .product-fabric { font-size: 0.72rem; margin-bottom: 8px; }
       .price-now { font-size: 0.96rem; }
@@ -1500,7 +1549,7 @@
 
   <header id="siteHeader">
     <div class="nav-wrap">
-      <a href="#top" class="brand-link">
+      <a href="#top" class="brand-link" onclick="closePolicyPage()">
         <div class="brand-mini-badge" aria-hidden="true">
           <img id="headerLogoImg" src="Paruthilogo.webp" alt="PARUTHI Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
@@ -1514,7 +1563,7 @@
         <a href="#collection">Collection</a>
         <a href="#customised-collections">Customised (Fab, Cut, Fit)</a>
         <a href="#choose-us">Choose Us</a>
-        <a href="#policies-contact">Policies &amp; Contact</a>
+        <a href="#footer-policies">Policies &amp; Contact</a>
       </nav>
 
       <div class="nav-actions">
@@ -1537,7 +1586,7 @@
       <a href="#collection">Collection</a>
       <a href="#customised-collections">Fab, Cut, Fit</a>
       <a href="#choose-us">Choose Us</a>
-      <a href="#policies-contact">Policies &amp; Contact</a>
+      <a href="#footer-policies">Policies &amp; Contact</a>
     </nav>
   </header>
 
@@ -1672,53 +1721,7 @@
     </div>
   </section>
 
-  <section class="info-section" id="policies-contact">
-    <div class="info-grid">
-      <div class="info-card" id="shipping-info">
-        <h3>Shipping &amp; Dispatch Policy</h3>
-        <ul>
-          <li><strong>Dispatch Time:</strong> Ready-to-ship orders dispatch within 3–5 business days; customized ("Fab, Cut, Fit") orders may take additional tailoring time.</li>
-          <li><strong id="infoFreeShipText">Free Shipping above ₹1,499</strong> (standard shipping applies below threshold).</li>
-          <li><strong>Tracking &amp; Delivery:</strong> Tracking details are shared once dispatched; transit times depend on courier serviceability and destination.</li>
-        </ul>
-      </div>
-
-      <div class="info-card" id="razorpay-terms">
-        <h3>Terms &amp; Razorpay Payment Conditions</h3>
-        <ul>
-          <li><strong>Order &amp; Stock Confirmation:</strong> Orders are confirmed subject to real-time per-size stock availability at order processing.</li>
-          <li><strong>Razorpay Payments:</strong> Online payments processed via Razorpay are subject to Razorpay's terms, bank/UPI/card authorizations, and applicable gateway conditions.</li>
-          <li><strong>Pending, Failed or Sold-Out Payments:</strong> No dispatch occurs on failed/pending payments; if a size sells out right as an order is placed, we notify you for a size swap or refund to the original payment method.</li>
-        </ul>
-      </div>
-
-      <div class="info-card" id="return-exchange">
-        <h3>Return &amp; Exchange Policy</h3>
-        <ul>
-          <li><strong>Eligibility:</strong> Exchange or return requests for eligible standard items must be raised promptly upon delivery with an uncut unboxing video showing any defect or wrong item.</li>
-          <li><strong>Condition Requirements:</strong> Items must be unused, unwashed, unaltered, and returned in original packaging with all tags intact.</li>
-          <li><strong>Non-Returnable Items:</strong> Customized ("Fab, Cut, Fit") pieces, bulk/tailored orders, and clearance/final-sale items are non-returnable unless damaged or incorrect upon arrival.</li>
-        </ul>
-      </div>
-
-      <div class="info-card" id="contact-us">
-        <h3>Contact PARUTHI</h3>
-        <p>Reach us directly on <strong>WhatsApp</strong> or <strong>Email</strong> with your Order Ref ID, style code, or size query:</p>
-        <div class="contact-channels-box">
-          <div class="contact-channel-chip">
-            <span><strong>WhatsApp:</strong> <span id="contactWaDisplay">+91 73394 78996</span></span>
-            <a id="contactWaAction" href="#" target="_blank" rel="noopener">Chat on WhatsApp &rarr;</a>
-          </div>
-          <div class="contact-channel-chip">
-            <span><strong>Email:</strong> <span id="contactEmailDisplay">houseofparuthi@gmail.com</span></span>
-            <a id="contactEmailAction" href="mailto:houseofparuthi@gmail.com">Send Email &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
+  <footer id="footer-policies">
     <div class="footer-inner">
       <div class="footer-brand">
         <div class="footer-logo-badge" aria-hidden="true">
@@ -1729,32 +1732,56 @@
           <p style="font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;">
             Simple Edition, Tiny Tradition
           </p>
+          <div class="footer-social-icons">
+            <a id="footerIg" class="brand-social-btn ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a id="footerFb" class="brand-social-btn fb" href="#" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a id="footerWa" class="brand-social-btn wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
+            </a>
+          </div>
         </div>
       </div>
-      <div class="footer-links">
-        <a href="#collection">Collection</a>
-        <a href="#customised-collections">Customised (Fab, Cut, Fit)</a>
-        <button type="button" class="footer-link-btn" onclick="openPolicyModal('terms')">Terms &amp; Razorpay</button>
-        <button type="button" class="footer-link-btn" onclick="openPolicyModal('shipping')">Shipping Policy</button>
-        <button type="button" class="footer-link-btn" onclick="openPolicyModal('returns')">Return &amp; Exchange</button>
-        <button type="button" class="footer-link-btn" onclick="openPolicyModal('contact')">Contact</button>
-        <div class="footer-social-icons">
-          <a id="footerIg" class="brand-social-btn ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-          </a>
-          <a id="footerFb" class="brand-social-btn fb" href="#" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
-          </a>
-          <a id="footerWa" class="brand-social-btn wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
-          </a>
-        </div>
-      </div>
+
+      <nav class="footer-vertical-menu" aria-label="Policies and Information">
+        <button type="button" class="footer-link-btn" onclick="openPolicyPage('shipping')">Shipping &amp; Dispatch Policy</button>
+        <button type="button" class="footer-link-btn" onclick="openPolicyPage('terms')">Terms &amp; Payment Conditions</button>
+        <button type="button" class="footer-link-btn" onclick="openPolicyPage('returns')">Return &amp; Exchange Policy</button>
+        <button type="button" class="footer-link-btn" onclick="openPolicyPage('contact')">Contact PARUTHI</button>
+      </nav>
     </div>
     <div class="copyright">
       &copy; <span id="yearNow"></span> PARUTHI Clothing. All rights reserved.
     </div>
   </footer>
+
+  <!-- Dedicated Individual Full-Page View for Policies & T&C -->
+  <div class="policy-page-view" id="policyPageView" role="dialog" aria-modal="true" aria-labelledby="policyPageHeading">
+    <div class="policy-page-header">
+      <div class="policy-page-header-inner">
+        <div class="brand-link" style="cursor:pointer;" onclick="closePolicyPage()">
+          <div class="brand-mini-badge" aria-hidden="true">
+            <img id="policyHeaderLogoImg" src="Paruthilogo.webp" alt="PARUTHI Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </div>
+          <div class="brand-title-group">
+            <span class="brand-name">PARUTHI</span>
+            <span class="brand-tagline">Simple Edition, Tiny Tradition</span>
+          </div>
+        </div>
+        <button type="button" class="policy-back-btn" onclick="closePolicyPage()">&larr; Back to Store</button>
+      </div>
+    </div>
+
+    <main class="policy-page-content">
+      <article class="policy-page-card">
+        <h1 id="policyPageHeading">Policy</h1>
+        <div id="policyPageBody"></div>
+      </article>
+    </main>
+  </div>
 
   <div class="floating-social-stack" aria-label="Quick Social Links">
     <a id="floatingWa" class="brand-social-btn wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Us" title="WhatsApp Us">
@@ -1799,37 +1826,31 @@
           <button type="button" class="clear-saved-btn" onclick="clearSavedCustomer()">Clear Saved</button>
         </div>
         <div class="checkout-fields">
-          <input type="text" id="custName" placeholder="Your Full Name *" oninput="persistCustomerInfo()" />
-          <input type="tel" id="custPhone" placeholder="Mobile / WhatsApp Number *" oninput="persistCustomerInfo()" />
-          <input type="email" id="custEmail" placeholder="Email Address (for Razorpay / updates)" oninput="persistCustomerInfo()" />
-          <textarea id="custAddress" rows="2" placeholder="Delivery Address & Pincode *" oninput="persistCustomerInfo()"></textarea>
+          <input type="text" id="custName" placeholder="Your Full Name *" required oninput="persistCustomerInfo()" />
+          <input type="tel" id="custPhone" placeholder="Mobile / WhatsApp Number *" required oninput="persistCustomerInfo()" />
+          <input type="email" id="custEmail" placeholder="Email Address *" required oninput="persistCustomerInfo()" />
+          <textarea id="custAddress" rows="2" placeholder="Delivery Address & Pincode *" required oninput="persistCustomerInfo()"></textarea>
         </div>
 
         <div class="summary-row"><span>Subtotal</span><span id="subtotalText">₹0</span></div>
         <div class="summary-row"><span>Shipping</span><span id="shippingText">₹0</span></div>
         <div class="summary-total"><span>Total Payable</span><span id="totalText">₹0</span></div>
 
-        <div class="razorpay-box" id="razorpayConditionsBox">
-          <strong>Razorpay Payment Conditions</strong>
-          <ul>
-            <li>Paid via Razorpay (UPI / Card / Netbanking) with Order Ref ID logged automatically.</li>
-            <li>If a size runs out during checkout or payment does not settle, we assist via WhatsApp/Email and refund eligible payments to the original method.</li>
-            <li>Keep your Order Ref ID &amp; Razorpay Payment ID handy for any support query.</li>
-          </ul>
-        </div>
-
         <label class="policy-agree-row">
           <input type="checkbox" id="policyAgreeCheck" checked />
           <span>
-            I agree to the <a href="#policies-contact" onclick="closeAllOverlays()">Terms &amp; Razorpay Conditions, Shipping Policy, and Return &amp; Exchange Policy</a>.
+            I agree to the
+            <button type="button" onclick="openPolicyPage('terms')">Terms &amp; Payment Conditions</button>,
+            <button type="button" onclick="openPolicyPage('shipping')">Shipping Policy</button>, and
+            <button type="button" onclick="openPolicyPage('returns')">Return &amp; Exchange Policy</button>.
           </span>
         </label>
       </div>
     </div>
 
     <div class="drawer-sticky-cta">
-      <button type="button" class="btn-razorpay" id="razorpayPayBtn" onclick="payWithRazorpay()">
-        Pay Online with Razorpay
+      <button type="button" class="btn-pay-online" id="onlinePayBtn" onclick="payOnlineCheckout()">
+        Pay Online
       </button>
       <button type="button" class="btn-whatsapp-hero" style="width: 100%; justify-content: center;" onclick="checkoutWhatsApp()">
         Order via WhatsApp
@@ -1846,14 +1867,6 @@
       <div class="cart-items" id="favItems"></div>
     </div>
   </aside>
-
-  <div class="policy-modal" id="policyModal" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-      <h3 id="policyModalTitle">Store Policies &amp; Contact</h3>
-      <button type="button" class="close-btn" onclick="closeAllOverlays()" aria-label="Close modal">&times;</button>
-    </div>
-    <div id="policyModalBody"></div>
-  </div>
 
   <div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitle">
     <div class="zoom-top-bar">
@@ -1878,7 +1891,8 @@
       <div class="zoom-details">
         <div class="product-meta" id="zoomCategory"></div>
         <h3 id="zoomTitle"></h3>
-        <p class="product-fabric" id="zoomFabric" style="font-size:0.84rem;margin-bottom:8px;"></p>
+        <p class="product-fabric" id="zoomFabric" style="font-size:0.84rem;margin-bottom:4px;"></p>
+        <p class="product-color-tag" id="zoomColors" style="margin-bottom:8px;"></p>
         <div class="price-row" style="margin:8px 0 8px;">
           <span class="price-now" id="zoomPrice" style="font-size:1.3rem;"></span>
           <span class="price-old" id="zoomOrigPrice"></span>
@@ -1914,8 +1928,8 @@
       supportEmail: "houseofparuthi@gmail.com",
       sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF74AI53C07B9YrPYiT_RkQeFndjemz6o2g_cL7jDfqfmY-k-hJuFtKjGRtvvvn31sSFri8NyByKRE/pub?output=csv",
       orderWebhookUrl: "https://script.google.com/macros/s/AKfycbwxFU27zcPK75raK8iISXLH8FpQw4brJw5Q0jnef7E/dev",
-      razorpayKeyId: "",
-      razorpayCurrency: "INR",
+      paymentGatewayKeyId: "",
+      paymentCurrency: "INR",
       githubImageBase: "images/",
       shippingFlatRate: 70,
       freeShippingAbove: 1499,
@@ -1934,11 +1948,10 @@
         price: 399,
         original_price: 499,
         sizes: ["6-12M", "1-2Y", "2-3Y", "4-5Y", "6-7Y"],
+        colors: "White",
         size_prices: { "6-12M": 399, "1-2Y": 449, "2-3Y": 499, "4-5Y": 519, "6-7Y": 549 },
         size_orig_prices: { "6-12M": 499, "1-2Y": 549, "2-3Y": 599, "4-5Y": 629, "6-7Y": 659 },
         size_stocks: { "6-12M": 4, "1-2Y": 0, "2-3Y": 3, "4-5Y": 2, "6-7Y": 0 },
-        out_of_stock_sizes: ["1-2Y", "6-7Y"],
-        stock_status: "In Stock",
         fabric: "HAKOBA FAB • Breathable Weave",
         images: [FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG]
       },
@@ -1950,11 +1963,10 @@
         price: 449,
         original_price: 449,
         sizes: ["6-12M", "1-2Y", "2-3Y", "4-5Y", "6-7Y"],
+        colors: "Royal Blue",
         size_prices: { "6-12M": 449, "1-2Y": 449, "2-3Y": 499, "4-5Y": 519, "6-7Y": 549 },
         size_orig_prices: { "6-12M": 449, "1-2Y": 449, "2-3Y": 499, "4-5Y": 519, "6-7Y": 549 },
         size_stocks: { "6-12M": 2, "1-2Y": 5, "2-3Y": 1, "4-5Y": 0, "6-7Y": 3 },
-        out_of_stock_sizes: ["4-5Y"],
-        stock_status: "Low Stock",
         fabric: "HAKOBA FAB • Soft Comfort",
         images: [FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG]
       },
@@ -1966,11 +1978,10 @@
         price: 399,
         original_price: 549,
         sizes: ["6-12M", "1-2Y", "2-3Y", "4-5Y", "6-7Y"],
+        colors: "Blush Cream",
         size_prices: { "6-12M": 399, "1-2Y": 449, "2-3Y": 499, "4-5Y": 519, "6-7Y": 549 },
         size_orig_prices: { "6-12M": 549, "1-2Y": 599, "2-3Y": 649, "4-5Y": 679, "6-7Y": 699 },
         size_stocks: { "6-12M": 0, "1-2Y": 0, "2-3Y": 0, "4-5Y": 0, "6-7Y": 0 },
-        out_of_stock_sizes: ["6-12M", "1-2Y", "2-3Y", "4-5Y", "6-7Y"],
-        stock_status: "Out of Stock",
         fabric: "FAB Cotton • Airy Layers",
         images: [FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG, FALLBACK_PRODUCT_IMG]
       }
@@ -1985,12 +1996,14 @@
     let activeZoomProductId = null;
     let cart = [];
     let favorites = [];
+    let orderHistory = [];
     let autoSwipeTimer = null;
     let bannerTimer = null;
     let bannerIndex = 0;
 
     try { cart = JSON.parse(localStorage.getItem("paruthi_cart") || "[]"); } catch (_) { cart = []; }
     try { favorites = JSON.parse(localStorage.getItem("paruthi_favs") || "[]"); } catch (_) { favorites = []; }
+    try { orderHistory = JSON.parse(localStorage.getItem("paruthi_orders") || "[]"); } catch (_) { orderHistory = []; }
 
     function syncHeaderScrollOffset() {
       const headerEl = document.getElementById("siteHeader");
@@ -2066,44 +2079,75 @@
       return map;
     }
 
-    function buildSizeStockMap(sizes, rawStocks, outSizes, stockStatus) {
-      const statusLower = (stockStatus || "").toLowerCase();
-      const isGlobalOos = statusLower === "out of stock" || statusLower === "sold out";
-      const outLower = (outSizes || []).map(x => x.toLowerCase());
-      const rawParts = (rawStocks || "").trim() ? splitListValues(rawStocks) : [];
+    function buildSizeStockMap(sizes, rawStockCol) {
+      const rawText = String(rawStockCol || "").trim();
+      const rawParts = rawText ? splitListValues(rawText) : [];
       const map = {};
 
       sizes.forEach((sz, idx) => {
-        if (isGlobalOos || outLower.includes(sz.toLowerCase())) {
+        if (rawParts.length === 0) {
           map[sz] = 0;
           return;
         }
-        if (rawParts.length > 0) {
-          const valStr = idx < rawParts.length ? rawParts[idx] : rawParts[rawParts.length - 1];
-          const num = Number(String(valStr).replace(/[^0-9.-]/g, ""));
-          map[sz] = Number.isFinite(num) ? Math.max(0, Math.floor(num)) : 1;
-        } else {
-          map[sz] = 5;
-        }
+        const valStr = idx < rawParts.length ? rawParts[idx] : rawParts[rawParts.length - 1];
+        const parsed = Number(String(valStr).replace(/[^0-9.-]/g, ""));
+        map[sz] = Number.isFinite(parsed) ? Math.max(0, Math.floor(parsed)) : 0;
       });
 
       return map;
     }
 
+    function getLocalStockAdjustments() {
+      try { return JSON.parse(localStorage.getItem("paruthi_stock_adj") || "{}"); } catch (_) { return {}; }
+    }
+
+    function saveLocalStockAdjustments(adj) {
+      try { localStorage.setItem("paruthi_stock_adj", JSON.stringify(adj)); } catch (_) {}
+    }
+
+    function applyLocalStockAdjustments(items) {
+      const adj = getLocalStockAdjustments();
+      items.forEach(p => {
+        if (!p.size_stocks) return;
+        Object.keys(p.size_stocks).forEach(sz => {
+          const key = `${p.style_id}__${sz}`;
+          const deducted = Number(adj[key] || 0);
+          if (deducted > 0) {
+            p.size_stocks[sz] = Math.max(0, p.size_stocks[sz] - deducted);
+          }
+        });
+      });
+    }
+
+    function decrementStockAfterOrder(orderedItems) {
+      const adj = getLocalStockAdjustments();
+      orderedItems.forEach(item => {
+        const styleKey = `${item.style_id || item.id}__${item.size}`;
+        adj[styleKey] = (Number(adj[styleKey]) || 0) + Number(item.qty || 0);
+
+        const product = products.find(p => p.id === item.id || p.style_id === item.style_id);
+        if (product && product.size_stocks && Object.prototype.hasOwnProperty.call(product.size_stocks, item.size)) {
+          product.size_stocks[item.size] = Math.max(0, Number(product.size_stocks[item.size]) - Number(item.qty || 0));
+          if (product.size_stocks[item.size] <= 0 && selectedSizes[product.id] === item.size) {
+            delete selectedSizes[product.id];
+          }
+        }
+      });
+      saveLocalStockAdjustments(adj);
+      renderProducts();
+      if (activeZoomProductId) {
+        openZoomModal(activeZoomProductId);
+      }
+    }
+
     function isSizeOutOfStock(product, size) {
-      const statusLower = (product.stock_status || "").toLowerCase();
-      if (statusLower === "out of stock" || statusLower === "sold out") return true;
-      const outLower = (product.out_of_stock_sizes || []).map(x => x.toLowerCase());
-      if (outLower.includes(String(size || "").toLowerCase())) return true;
       if (product.size_stocks && Object.prototype.hasOwnProperty.call(product.size_stocks, size)) {
         return Number(product.size_stocks[size]) <= 0;
       }
-      return false;
+      return true;
     }
 
     function isProductAllOutOfStock(product) {
-      const statusLower = (product.stock_status || "").toLowerCase();
-      if (statusLower === "out of stock" || statusLower === "sold out") return true;
       if (!Array.isArray(product.sizes) || product.sizes.length === 0) return true;
       return product.sizes.every(sz => isSizeOutOfStock(product, sz));
     }
@@ -2113,7 +2157,7 @@
       if (product.size_stocks && Object.prototype.hasOwnProperty.call(product.size_stocks, size)) {
         return Math.max(0, Math.floor(Number(product.size_stocks[size]) || 0));
       }
-      return 99;
+      return 0;
     }
 
     function getProductPriceInfo(product, chosenSize) {
@@ -2193,7 +2237,7 @@
     }
 
     function applyLogoImages() {
-      ["headerLogoImg", "footerLogoImg", "heroBannerFallbackImg"].forEach(id => {
+      ["headerLogoImg", "footerLogoImg", "heroBannerFallbackImg", "policyHeaderLogoImg"].forEach(id => {
         const logoEl = document.getElementById(id);
         if (logoEl) {
           logoEl.onerror = function () {
@@ -2266,29 +2310,14 @@
       const yearEl = document.getElementById("yearNow");
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      const shipFormatted = `₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}`;
       const tickerMsg = "SIMPLE EDITION - TINY TRADITION  •  HAKOBA FAB";
       const tickerA = document.getElementById("tickerTextA");
       const tickerB = document.getElementById("tickerTextB");
       if (tickerA) tickerA.textContent = tickerMsg;
       if (tickerB) tickerB.textContent = tickerMsg;
 
-      const infoFreeShipEl = document.getElementById("infoFreeShipText");
-      if (infoFreeShipEl) {
-        infoFreeShipEl.textContent = `Free Shipping above ${shipFormatted}`;
-      }
-
-      const emailVal = (STORE_CONFIG.supportEmail || "houseofparuthi@gmail.com").trim();
-      const waDisplayEl = document.getElementById("contactWaDisplay");
-      const emailDisplayEl = document.getElementById("contactEmailDisplay");
-      const contactWaActionEl = document.getElementById("contactWaAction");
-      const contactEmailActionEl = document.getElementById("contactEmailAction");
-      if (waDisplayEl) waDisplayEl.textContent = formatWaDisplay(STORE_CONFIG.whatsappNumber);
-      if (emailDisplayEl) emailDisplayEl.textContent = emailVal;
-      if (contactEmailActionEl) contactEmailActionEl.href = `mailto:${emailVal}?subject=${encodeURIComponent("PARUTHI Support / Order Enquiry")}`;
-
       const generalWa = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Hi PARUTHI! I would like to place an order from your cotton collection.")}`;
-      ["topWaLink", "footerWa", "floatingWa", "contactWaAction"].forEach(id => {
+      ["topWaLink", "footerWa", "floatingWa"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = generalWa;
       });
@@ -2328,39 +2357,40 @@
       window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     }
 
-    function openPolicyModal(tab) {
-      const titleEl = document.getElementById("policyModalTitle");
-      const bodyEl = document.getElementById("policyModalBody");
-      if (!titleEl || !bodyEl) return;
+    function openPolicyPage(tab) {
+      const headingEl = document.getElementById("policyPageHeading");
+      const bodyEl = document.getElementById("policyPageBody");
+      const viewEl = document.getElementById("policyPageView");
+      if (!headingEl || !bodyEl || !viewEl) return;
 
       const emailVal = (STORE_CONFIG.supportEmail || "houseofparuthi@gmail.com").trim();
       const waHref = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Hi PARUTHI! I need assistance regarding an order / policy.")}`;
 
-      const templates = {
-        terms: {
-          title: "Terms & Razorpay Conditions",
+      const pages = {
+        shipping: {
+          title: "Shipping & Dispatch Policy",
           html: `
-            <h4>General Store Terms</h4>
             <ul>
-              <li>All prices are listed in Indian Rupees (INR, ₹) and may vary by size or active promotional pricing.</li>
-              <li>Per-size stock is subject to live availability; sizes with 0 stock cannot be added to the bag.</li>
-              <li>Minor shade or weave variations are natural to breathable cotton and Hakoba fabrics.</li>
-            </ul>
-            <h4>Razorpay Payment Conditions</h4>
-            <ul>
-              <li>Online payments through Razorpay are processed securely under Razorpay's terms and your bank/UPI/card issuer rules.</li>
-              <li>An Order Ref ID is generated at checkout; please share your Order Ref ID and Razorpay Payment ID if you need payment verification.</li>
-              <li>If an order cannot be fulfilled due to stock depletion or payment settlement issues, refunds for eligible paid amounts are initiated to the original payment source.</li>
+              <li><strong>Dispatch Time:</strong> Ready-to-ship orders dispatch within 3–5 business days; customized ("Fab, Cut, Fit") orders may take additional tailoring time.</li>
+              <li><strong>Shipping Charges:</strong> Free shipping above ₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}; ₹${STORE_CONFIG.shippingFlatRate} standard shipping applies below threshold.</li>
+              <li><strong>Tracking &amp; Delivery:</strong> Tracking details are shared once dispatched; transit times depend on courier serviceability and destination.</li>
             </ul>
           `
         },
-        shipping: {
-          title: "Shipping Policy",
+        terms: {
+          title: "Terms & Payment Conditions",
           html: `
+            <h3>General Store Terms</h3>
             <ul>
-              <li><strong>Dispatch Timeline:</strong> Ready stock orders typically dispatch within 3–5 business days. Customized ("Fab, Cut, Fit") orders take extra time as tailored.</li>
-              <li><strong>Shipping Charges:</strong> Free shipping above ₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}; ₹${STORE_CONFIG.shippingFlatRate} standard shipping below that threshold.</li>
-              <li><strong>Tracking:</strong> Tracking details are shared once dispatched; delivery timelines depend on courier transit and pincode serviceability.</li>
+              <li>All prices are listed in Indian Rupees (INR, ₹) and may vary by size or active discounted pricing.</li>
+              <li>Per-size stock is subject to live availability; sizes with 0 stock cannot be selected or added to the bag.</li>
+              <li>Minor weave or shade variations are natural to breathable cotton and Hakoba fabrics.</li>
+            </ul>
+            <h3>Online Payment Conditions</h3>
+            <ul>
+              <li>Online payments are processed via authorized UPI, Card, and Netbanking channels with your Order Ref ID recorded at checkout.</li>
+              <li>If an order cannot be fulfilled due to stock depletion or payment settlement issues, refunds for eligible paid amounts are initiated to the original payment source.</li>
+              <li>Keep your Order Ref ID and payment transaction reference handy for any support query.</li>
             </ul>
           `
         },
@@ -2368,31 +2398,44 @@
           title: "Return & Exchange Policy",
           html: `
             <ul>
-              <li><strong>Exchange / Return Window:</strong> Contact us promptly upon delivery with an uncut unboxing video if you receive a damaged, defective, or incorrect item.</li>
-              <li><strong>Item Condition:</strong> Returned/exchanged items must be unwashed, unworn, and in original condition with tags attached.</li>
-              <li><strong>Exclusions:</strong> Customized ("Fab, Cut, Fit") garments and special/clearance items are not eligible for routine return unless defective or wrongly sent.</li>
+              <li><strong>Eligibility:</strong> Exchange or return requests for eligible standard items must be raised promptly upon delivery with an uncut unboxing video showing any defect or wrong item.</li>
+              <li><strong>Condition Requirements:</strong> Items must be unused, unwashed, unaltered, and returned in original packaging with all tags intact.</li>
+              <li><strong>Non-Returnable Items:</strong> Customized ("Fab, Cut, Fit") pieces, bulk/tailored orders, and clearance/final-sale items are non-returnable unless damaged or incorrect upon arrival.</li>
             </ul>
           `
         },
         contact: {
           title: "Contact PARUTHI",
           html: `
-            <p style="margin-bottom:10px;">We are happy to help via <strong>WhatsApp</strong> or <strong>Email</strong>:</p>
-            <ul>
-              <li><strong>WhatsApp:</strong> <a href="${waHref}" target="_blank" rel="noopener">${formatWaDisplay(STORE_CONFIG.whatsappNumber)}</a></li>
-              <li><strong>Email:</strong> <a href="mailto:${emailVal}">${emailVal}</a></li>
-            </ul>
+            <p>Reach us directly on <strong>WhatsApp</strong> or <strong>Email</strong> with your Order Ref ID, style code, or size query:</p>
+            <div class="contact-channels-box">
+              <div class="contact-channel-chip">
+                <span><strong>WhatsApp:</strong> ${formatWaDisplay(STORE_CONFIG.whatsappNumber)}</span>
+                <a href="${waHref}" target="_blank" rel="noopener">Chat on WhatsApp &rarr;</a>
+              </div>
+              <div class="contact-channel-chip">
+                <span><strong>Email:</strong> ${emailVal}</span>
+                <a href="mailto:${emailVal}?subject=${encodeURIComponent("PARUTHI Support / Order Enquiry")}">Send Email &rarr;</a>
+              </div>
+            </div>
           `
         }
       };
 
-      const chosen = templates[tab] || templates.terms;
-      titleEl.textContent = chosen.title;
+      const chosen = pages[tab] || pages.terms;
+      headingEl.textContent = chosen.title;
       bodyEl.innerHTML = chosen.html;
 
       closeAllOverlays();
-      document.getElementById("policyModal").classList.add("open");
-      document.getElementById("backdrop").classList.add("open");
+      viewEl.scrollTop = 0;
+      viewEl.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePolicyPage() {
+      const viewEl = document.getElementById("policyPageView");
+      if (viewEl) viewEl.classList.remove("open");
+      document.body.style.overflow = "";
     }
 
     function shareProduct(productId, e) {
@@ -2409,7 +2452,8 @@
     }
 
     async function loadCatalog() {
-      products = DEMO_PRODUCTS;
+      products = DEMO_PRODUCTS.map(p => ({ ...p, size_stocks: { ...p.size_stocks } }));
+      applyLocalStockAdjustments(products);
       initCategories();
       renderProducts();
 
@@ -2419,7 +2463,8 @@
       const timer = controller ? setTimeout(() => controller.abort(), 5000) : null;
 
       try {
-        const res = await fetch(STORE_CONFIG.sheetCsvUrl, {
+        const cacheBustUrl = STORE_CONFIG.sheetCsvUrl + (STORE_CONFIG.sheetCsvUrl.includes("?") ? "&" : "?") + "t=" + Date.now();
+        const res = await fetch(cacheBustUrl, {
           cache: "no-store",
           signal: controller ? controller.signal : undefined
         });
@@ -2430,6 +2475,7 @@
           renderHeroBanners(result.bannerUrls);
         }
         if (result.items.length > 0) {
+          applyLocalStockAdjustments(result.items);
           products = result.items;
           initCategories();
           renderProducts();
@@ -2476,23 +2522,23 @@
 
         const itemName = (obj.name || obj.product_name || obj.title || "").trim();
         const rawPrice = (obj.price || obj.product_price || obj.rate || "").trim();
+        const rawOrigPrice = (obj.originalprice || obj.original_price || obj.mrp || "0").trim();
 
         if (!itemName && !rawPrice) return;
 
         const sizes = splitListValues(obj.sizes || "6-12M|1-2Y|2-3Y|4-5Y|6-7Y");
         const sizePrices = buildSizePriceMap(sizes, rawPrice || "0");
-        const sizeOrigPrices = buildSizePriceMap(sizes, obj.original_price || obj.mrp || "0");
+        const sizeOrigPrices = buildSizePriceMap(sizes, rawOrigPrice || "0");
         const firstPrice = sizePrices[sizes[0]] || 0;
         const firstOrig = sizeOrigPrices[sizes[0]] || 0;
 
-        const outSizes = splitListValues(obj.out_of_stock_sizes || obj.sold_out_sizes || "");
-        const rawStatus = (obj.stock_status || obj.status || obj.stock || obj.availability || "In Stock").trim();
-        const rawStocks = obj.size_stocks || obj.stock_by_size || obj.stocks || "";
-        const sizeStocks = buildSizeStockMap(sizes, rawStocks, outSizes, rawStatus);
+        const rawStockCol = obj.stock ?? obj.size_stocks ?? obj.stocks ?? "0";
+        const sizeStocks = buildSizeStockMap(sizes, rawStockCol);
 
         const imgs = buildImageList(obj);
         const rawStyleId = (obj.id || obj.style_id || obj.sku || "").trim() || `PRT-${idx + 1}`;
         const pid = `${rawStyleId}-${idx}`;
+        const colorsText = splitListValues(obj.colors || obj.color || "").join(", ");
 
         items.push({
           id: pid,
@@ -2502,11 +2548,10 @@
           price: firstPrice,
           original_price: firstOrig,
           sizes,
+          colors: colorsText,
           size_prices: sizePrices,
           size_orig_prices: sizeOrigPrices,
           size_stocks: sizeStocks,
-          out_of_stock_sizes: outSizes,
-          stock_status: rawStatus,
           fabric: (obj.fabric || "HAKOBA FAB").trim(),
           images: imgs,
           image: imgs[0]
@@ -2729,6 +2774,11 @@
       document.getElementById("zoomCategory").textContent = product.category;
       document.getElementById("zoomTitle").textContent = product.name;
       document.getElementById("zoomFabric").textContent = product.fabric;
+      const zoomColorsEl = document.getElementById("zoomColors");
+      if (zoomColorsEl) {
+        zoomColorsEl.textContent = product.colors ? `Color: ${product.colors}` : "";
+        zoomColorsEl.style.display = product.colors ? "block" : "none";
+      }
       syncZoomFavButton(productId);
       clearSizeStockMessage(productId, true);
 
@@ -2765,7 +2815,7 @@
       addBtn.textContent = isAllSoldOut ? "Out of Stock" : "Add to Paruthi Bag";
       addBtn.onclick = function () {
         if (isAllSoldOut) {
-          showSizeStockMessage(product.id, "Out of Stock across all sizes.", true);
+          showSizeStockMessage(product.id, "Out of Stock", true);
           return;
         }
         addToCart(product.id, this, true);
@@ -2842,6 +2892,7 @@
         const matchQ = !q ||
           p.name.toLowerCase().includes(q) ||
           p.fabric.toLowerCase().includes(q) ||
+          (p.colors && p.colors.toLowerCase().includes(q)) ||
           p.style_id.toLowerCase().includes(q);
         return matchCat && matchQ;
       });
@@ -2861,8 +2912,6 @@
 
       grid.innerHTML = filtered.map(p => {
         const isAllSoldOut = isProductAllOutOfStock(p);
-        const statusLower = (p.stock_status || "").toLowerCase();
-        const isLowStock = !isAllSoldOut && statusLower.includes("low");
 
         const currentSelected = selectedSizes[p.id];
         const activeSize = (currentSelected && !isSizeOutOfStock(p, currentSelected)) ? currentSelected : null;
@@ -2904,11 +2953,9 @@
 
               ${isAllSoldOut
                 ? `<span class="badge-tag badge-soldout">Out of Stock</span>`
-                : isLowStock
-                  ? `<span class="badge-tag badge-lowstock">Few Left</span>`
-                  : discount > 0
-                    ? `<span class="badge-tag">${discount}% Off</span>`
-                    : ``
+                : discount > 0
+                  ? `<span class="badge-tag">${discount}% Off</span>`
+                  : ``
               }
 
               ${hasMulti ? `
@@ -2924,7 +2971,7 @@
             <div class="product-body">
               <div class="product-meta-row">
                 <span class="product-meta">${p.category}</span>
-                ${isLowStock ? `<span class="low-stock-note">Low Stock</span>` : ``}
+                ${p.colors ? `<span class="product-color-tag">${p.colors}</span>` : ``}
               </div>
               <h3 class="product-title">${p.name}</h3>
               <p class="product-fabric">${p.fabric}</p>
@@ -2980,7 +3027,7 @@
       const discount = hasDiscount
         ? Math.round(((info.original_price - info.price) / info.original_price) * 100)
         : 0;
-      const badge = card.querySelector(".badge-tag:not(.badge-soldout):not(.badge-lowstock)");
+      const badge = card.querySelector(".badge-tag:not(.badge-soldout)");
       if (badge && discount > 0) {
         badge.textContent = `${discount}% Off`;
       }
@@ -3018,7 +3065,7 @@
       if (!product) return;
 
       if (isProductAllOutOfStock(product)) {
-        showSizeStockMessage(productId, "This style is currently Out of Stock.", closeZoomAfter);
+        showSizeStockMessage(productId, "Out of Stock", closeZoomAfter);
         return;
       }
 
@@ -3042,7 +3089,7 @@
       const currentInCart = existing ? existing.qty : 0;
 
       if (currentInCart + 1 > availableQty) {
-        showSizeStockMessage(productId, `Only ${availableQty} left in size ${size}.`, closeZoomAfter);
+        showSizeStockMessage(productId, `Only ${availableQty} available in size ${size}.`, closeZoomAfter);
         return;
       }
 
@@ -3059,6 +3106,7 @@
           style_id: product.style_id,
           name: product.name,
           size,
+          colors: product.colors || "",
           price: priceInfo.price,
           maxQty: availableQty,
           image: imgs[0] || FALLBACK_PRODUCT_IMG,
@@ -3134,7 +3182,7 @@
                 onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='${FALLBACK_PRODUCT_IMG}';}" />
               <div class="cart-item-info">
                 <div class="cart-item-title">${item.name}</div>
-                <div class="cart-item-sub">${item.style_id ? item.style_id + " • " : ""}Size: <strong>${item.size}</strong> • ₹${item.price.toLocaleString("en-IN")}</div>
+                <div class="cart-item-sub">${item.style_id ? item.style_id + " • " : ""}Size: <strong>${item.size}</strong>${item.colors ? " • " + item.colors : ""} • ₹${item.price.toLocaleString("en-IN")}</div>
                 <div class="qty-controls">
                   <button type="button" class="qty-btn" onclick="changeQty('${item.key}', -1)">-</button>
                   <span>${item.qty}</span>
@@ -3172,10 +3220,19 @@
       if (totEl) totEl.textContent = `₹${total.toLocaleString("en-IN")}`;
     }
 
-    function buildOrderRefId() {
+    function getNextOrderCount() {
+      let count = 0;
+      try { count = Number(localStorage.getItem("paruthi_order_count") || "0"); } catch (_) { count = 0; }
+      count += 1;
+      try { localStorage.setItem("paruthi_order_count", String(count)); } catch (_) {}
+      return count;
+    }
+
+    function buildOrderRefId(orderCount) {
       const d = new Date();
       const pad = n => String(n).padStart(2, "0");
-      return `PRT-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
+      const seq = String(orderCount).padStart(3, "0");
+      return `PRT-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${seq}`;
     }
 
     function logOrderToGoogleSheet(orderData) {
@@ -3191,6 +3248,20 @@
       }).catch(() => {});
     }
 
+    function recordCompletedOrder(orderPayload) {
+      orderHistory.push({
+        orderId: orderPayload.orderId,
+        orderCount: orderPayload.orderCount,
+        total: orderPayload.total,
+        createdAt: new Date().toISOString()
+      });
+      try { localStorage.setItem("paruthi_orders", JSON.stringify(orderHistory)); } catch (_) {}
+      decrementStockAfterOrder(orderPayload.items);
+      cart = [];
+      saveCart();
+      updateCartUI();
+    }
+
     function validateCheckoutForm() {
       if (cart.length === 0) {
         showToast("Your Paruthi Bag is empty. Add an item first!");
@@ -3199,7 +3270,7 @@
 
       const agreeEl = document.getElementById("policyAgreeCheck");
       if (agreeEl && !agreeEl.checked) {
-        showToast("Please accept the Terms, Razorpay & Store Policies to proceed.");
+        showToast("Please accept the Terms & Store Policies to proceed.");
         return null;
       }
 
@@ -3208,8 +3279,14 @@
       const email = document.getElementById("custEmail").value.trim();
       const address = document.getElementById("custAddress").value.trim();
 
-      if (!name || !phone || !address) {
-        showToast("Please fill in your Name, Phone, and Delivery Address.");
+      if (!name || !phone || !email || !address) {
+        showToast("Please fill in your Name, Phone, Email Address, and Delivery Address.");
+        return null;
+      }
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!emailValid) {
+        showToast("Please enter a valid Email Address.");
         return null;
       }
 
@@ -3218,26 +3295,29 @@
       const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
       const shipping = subtotal >= STORE_CONFIG.freeShippingAbove ? 0 : STORE_CONFIG.shippingFlatRate;
       const total = subtotal + shipping;
+      const orderCount = getNextOrderCount();
 
       const itemsList = cart.map(item => ({
         id: item.id,
         style_id: item.style_id || item.id,
         name: item.name,
         size: item.size,
+        colors: item.colors || "",
         qty: item.qty,
         price: item.price
       }));
 
       const itemsSummary = cart.map(item =>
-        `${item.name}${item.style_id ? ` (${item.style_id})` : ""} [${item.size}] x${item.qty} = ₹${item.price * item.qty}`
+        `${item.name}${item.style_id ? ` (${item.style_id})` : ""} [${item.size}]${item.colors ? ` (${item.colors})` : ""} x${item.qty} = ₹${item.price * item.qty}`
       ).join(" | ");
 
       const lines = cart.map((item, i) =>
-        `${i + 1}. ${item.name}${item.style_id ? ` (${item.style_id})` : ""} [Size: ${item.size}] x${item.qty} = ₹${(item.price * item.qty).toLocaleString("en-IN")}`
+        `${i + 1}. ${item.name}${item.style_id ? ` (${item.style_id})` : ""} [Size: ${item.size}]${item.colors ? ` (${item.colors})` : ""} x${item.qty} = ₹${(item.price * item.qty).toLocaleString("en-IN")}`
       ).join("\n");
 
       return {
-        orderRef: buildOrderRefId(),
+        orderCount,
+        orderRef: buildOrderRefId(orderCount),
         name,
         phone,
         email,
@@ -3251,20 +3331,20 @@
       };
     }
 
-    function payWithRazorpay() {
+    function payOnlineCheckout() {
       const ctx = validateCheckoutForm();
       if (!ctx) return;
 
-      const keyId = (STORE_CONFIG.razorpayKeyId || "").trim();
+      const keyId = (STORE_CONFIG.paymentGatewayKeyId || "").trim();
       if (!keyId || typeof window.Razorpay !== "function") {
-        showToast("Razorpay checkout is not active yet. Use Order via WhatsApp or add razorpayKeyId.");
+        showToast("Online payment is not active yet. Please use Order via WhatsApp.");
         return;
       }
 
       const options = {
         key: keyId,
         amount: Math.round(ctx.total * 100),
-        currency: STORE_CONFIG.razorpayCurrency || "INR",
+        currency: STORE_CONFIG.paymentCurrency || "INR",
         name: STORE_CONFIG.brandName,
         description: `Order Ref ${ctx.orderRef}`,
         prefill: {
@@ -3274,12 +3354,16 @@
         },
         notes: {
           order_ref: ctx.orderRef,
+          order_count: String(ctx.orderCount),
           address: ctx.address
         },
         theme: { color: "#9E0B4B" },
         handler: function (response) {
-          const paymentId = response && response.razorpay_payment_id ? response.razorpay_payment_id : "PAID_RAZORPAY";
-          logOrderToGoogleSheet({
+          const paymentId = response && response.razorpay_payment_id ? response.razorpay_payment_id : "PAID_ONLINE";
+          const orderPayload = {
+            action: "createOrder",
+            decrementStock: true,
+            orderCount: ctx.orderCount,
             orderId: ctx.orderRef,
             customerName: ctx.name,
             phone: ctx.phone,
@@ -3290,13 +3374,16 @@
             subtotal: ctx.subtotal,
             shipping: ctx.shipping,
             total: ctx.total,
-            paymentMethod: "Razorpay",
+            paymentMethod: "Online",
             paymentId: paymentId,
             paymentStatus: "Paid"
-          });
+          };
+
+          logOrderToGoogleSheet(orderPayload);
+          recordCompletedOrder(orderPayload);
 
           const msg =
-`Hello *PARUTHI*! *Razorpay Paid Order* — Ref: *${ctx.orderRef}*
+`Hello *PARUTHI*! *Paid Order* — Ref: *${ctx.orderRef}*
 *Payment ID:* ${paymentId}
 
 *Order Details:*
@@ -3309,27 +3396,28 @@ ${ctx.lines}
 *Customer Details:*
 Name: ${ctx.name}
 Phone: ${ctx.phone}
-${ctx.email ? "Email: " + ctx.email + "\n" : ""}Address: ${ctx.address}`;
+Email: ${ctx.email}
+Address: ${ctx.address}`;
 
           window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-          showToast(`Payment confirmed (${paymentId})`);
+          showToast(`Order placed (${ctx.orderRef})`);
         },
         modal: {
           ondismiss: function () {
-            showToast("Razorpay payment cancelled. Your bag is still saved.");
+            showToast("Online payment cancelled. Your bag is still saved.");
           }
         }
       };
 
       try {
-        const rzp = new window.Razorpay(options);
-        rzp.on("payment.failed", function (resp) {
+        const gateway = new window.Razorpay(options);
+        gateway.on("payment.failed", function (resp) {
           const reason = (resp && resp.error && resp.error.description) || "Payment failed";
-          showToast(`Razorpay: ${reason}`);
+          showToast(`Payment error: ${reason}`);
         });
-        rzp.open();
+        gateway.open();
       } catch (_) {
-        showToast("Unable to launch Razorpay right now. Please try WhatsApp order.");
+        showToast("Unable to launch online payment right now. Please try WhatsApp order.");
       }
     }
 
@@ -3337,7 +3425,10 @@ ${ctx.email ? "Email: " + ctx.email + "\n" : ""}Address: ${ctx.address}`;
       const ctx = validateCheckoutForm();
       if (!ctx) return;
 
-      logOrderToGoogleSheet({
+      const orderPayload = {
+        action: "createOrder",
+        decrementStock: true,
+        orderCount: ctx.orderCount,
         orderId: ctx.orderRef,
         customerName: ctx.name,
         phone: ctx.phone,
@@ -3350,7 +3441,10 @@ ${ctx.email ? "Email: " + ctx.email + "\n" : ""}Address: ${ctx.address}`;
         total: ctx.total,
         paymentMethod: "WhatsApp / Pending",
         paymentStatus: "Pending"
-      });
+      };
+
+      logOrderToGoogleSheet(orderPayload);
+      recordCompletedOrder(orderPayload);
 
       const message =
 `Hello *PARUTHI*! Order Ref: *${ctx.orderRef}*
@@ -3365,10 +3459,12 @@ ${ctx.lines}
 *Customer Details:*
 Name: ${ctx.name}
 Phone: ${ctx.phone}
-${ctx.email ? "Email: " + ctx.email + "\n" : ""}Address: ${ctx.address}`;
+Email: ${ctx.email}
+Address: ${ctx.address}`;
 
       const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
       window.open(url, "_blank", "noopener,noreferrer");
+      showToast(`Order placed (${ctx.orderRef})`);
     }
 
     function toggleCart(open) {
@@ -3391,12 +3487,10 @@ ${ctx.email ? "Email: " + ctx.email + "\n" : ""}Address: ${ctx.address}`;
       const drawer = document.getElementById("cartDrawer");
       const favDrawer = document.getElementById("favDrawer");
       const zoomModal = document.getElementById("zoomModal");
-      const policyModal = document.getElementById("policyModal");
       const backdrop = document.getElementById("backdrop");
       if (drawer) drawer.classList.remove("open");
       if (favDrawer) favDrawer.classList.remove("open");
       if (zoomModal) zoomModal.classList.remove("open");
-      if (policyModal) policyModal.classList.remove("open");
       if (backdrop) backdrop.classList.remove("open");
       activeZoomProductId = null;
     }
