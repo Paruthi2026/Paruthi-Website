@@ -1710,8 +1710,8 @@
             <a id="contactWaAction" href="#" target="_blank" rel="noopener">Chat on WhatsApp &rarr;</a>
           </div>
           <div class="contact-channel-chip">
-            <span><strong>Email:</strong> <span id="contactEmailDisplay">hello@paruthi.co</span></span>
-            <a id="contactEmailAction" href="mailto:hello@paruthi.co">Send Email &rarr;</a>
+            <span><strong>Email:</strong> <span id="contactEmailDisplay">houseofparuthi@gmail.com</span></span>
+            <a id="contactEmailAction" href="mailto:houseofparuthi@gmail.com">Send Email &rarr;</a>
           </div>
         </div>
       </div>
@@ -1911,7 +1911,7 @@
     const STORE_CONFIG = {
       brandName: "PARUTHI",
       whatsappNumber: "917339478996",
-      supportEmail: "hello@paruthi.co",
+      supportEmail: "houseofparuthi@gmail.com",
       sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF74AI53C07B9YrPYiT_RkQeFndjemz6o2g_cL7jDfqfmY-k-hJuFtKjGRtvvvn31sSFri8NyByKRE/pub?output=csv",
       orderWebhookUrl: "https://script.google.com/macros/s/AKfycbwxFU27zcPK75raK8iISXLH8FpQw4brJw5Q0jnef7E/dev",
       razorpayKeyId: "",
@@ -2278,7 +2278,7 @@
         infoFreeShipEl.textContent = `Free Shipping above ${shipFormatted}`;
       }
 
-      const emailVal = (STORE_CONFIG.supportEmail || "hello@paruthi.co").trim();
+      const emailVal = (STORE_CONFIG.supportEmail || "houseofparuthi@gmail.com").trim();
       const waDisplayEl = document.getElementById("contactWaDisplay");
       const emailDisplayEl = document.getElementById("contactEmailDisplay");
       const contactWaActionEl = document.getElementById("contactWaAction");
@@ -2333,7 +2333,7 @@
       const bodyEl = document.getElementById("policyModalBody");
       if (!titleEl || !bodyEl) return;
 
-      const emailVal = (STORE_CONFIG.supportEmail || "hello@paruthi.co").trim();
+      const emailVal = (STORE_CONFIG.supportEmail || "houseofparuthi@gmail.com").trim();
       const waHref = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Hi PARUTHI! I need assistance regarding an order / policy.")}`;
 
       const templates = {
