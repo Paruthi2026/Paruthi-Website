@@ -1956,8 +1956,7 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(shareText).catch(() => {});
         }
-        window.open(`https://wa.me/?text=${encodeURIComponent(shareText)}`, "_blank", "noopener,noreferrer");
-        showToast(`Shared ${product.style_id} details & link`);
+        showToast(`Copied ${product.style_id} details & link`);
       }
     }
 
@@ -3023,3 +3022,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
