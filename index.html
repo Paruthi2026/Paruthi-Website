@@ -443,31 +443,14 @@
       color: var(--magenta-dark);
       border: 1px solid var(--gold);
       border-radius: var(--radius-pill);
-      padding: 3px 8px;
-      font-size: 0.66rem;
+      padding: 2px 6px;
+      font-size: 0.56rem;
       font-weight: 700;
       z-index: 4;
       pointer-events: none;
     }
 
-    .card-fav-btn {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid var(--gold);
-      background: rgba(255, 255, 255, 0.94);
-      display: inline-grid;
-      place-items: center;
-      cursor: pointer;
-      z-index: 4;
-      box-shadow: 0 3px 10px rgba(43, 23, 32, 0.14);
-    }
-    .card-fav-btn svg { width: 16px; height: 16px; stroke: #E11D48; stroke-width: 2; }
-
-    .slide-dots {
+        .slide-dots {
       position: absolute;
       bottom: 7px;
       left: 50%;
@@ -535,7 +518,17 @@
       cursor: pointer;
     }
 
-    .size-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .size-pills {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+      padding-bottom: 3px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+    .size-pills .size-btn { flex: 0 0 auto; min-width: 44px; text-align: center; }
     .size-btn {
       padding: 5px 10px;
       border-radius: 8px;
@@ -673,7 +666,7 @@
     .policy-page-view.open { display: flex; }
     .policy-page-header { position: sticky; top: 0; z-index: 10; background: rgba(255, 249, 248, 0.98); backdrop-filter: blur(10px); border-bottom: 1.5px solid var(--gold); padding: 12px 16px; }
     .policy-page-header-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .policy-back-btn { background: var(--magenta); color: var(--white); border: 1.5px solid var(--gold); padding: 8px 16px; border-radius: var(--radius-pill); font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .policy-back-btn { background: var(--magenta); color: var(--white); border: 1.5px solid var(--gold); padding: 8px 16px; border-radius: var(--radius-pill); font-family: inherit; font-size: 0.84rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
     .policy-page-content { max-width: 860px; width: 100%; margin: 28px auto 48px; padding: 0 16px; }
     .policy-page-card { background: var(--white); border: 1.5px solid var(--gold); border-radius: var(--radius-lg); padding: 26px 22px; box-shadow: var(--shadow-soft); }
     .policy-page-card h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--magenta-dark); margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--border-soft); }
@@ -703,6 +696,8 @@
     .drawer-head, .shipping-progress-box, .drawer-sticky-cta { flex-shrink: 0; }
     .drawer-head { padding: 18px 20px; background: var(--bg-blush); border-bottom: 1px solid var(--gold); display: flex; justify-content: space-between; align-items: center; }
     .drawer-head h3 { font-size: 1.5rem; color: var(--magenta-dark); }
+    .drawer-title { display: inline-flex; align-items: center; gap: 10px; }
+    .drawer-title svg { width: 23px; height: 23px; color: var(--magenta); flex-shrink: 0; }
     .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--magenta-dark); line-height: 1; }
 
     .shipping-progress-box { background: var(--bg-cream); border-bottom: 1px solid var(--border-soft); padding: 10px 20px; font-size: 0.8rem; color: var(--magenta-dark); font-weight: 600; }
@@ -748,6 +743,14 @@
     }
     .zoom-modal.open { display: block; }
     .zoom-top-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .zoom-top-actions { display: inline-flex; align-items: center; gap: 8px; }
+    .zoom-icon-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--gold);
+      background: var(--magenta-soft); color: var(--magenta); display: inline-grid;
+      place-items: center; cursor: pointer; box-shadow: var(--shadow-soft);
+    }
+    .zoom-icon-btn svg { width: 18px; height: 18px; }
+    .zoom-icon-btn.active svg { fill: #E11D48; stroke: #E11D48; }
     .zoom-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: center; }
     .zoom-media { position: relative; border-radius: 16px; overflow: hidden; background: #F6ECEA; border: 1px solid var(--border-soft); aspect-ratio: 4 / 4.4; width: 100%; }
     .zoom-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -871,7 +874,7 @@
       <div class="hero-copy">
         <span class="hero-pill">HAKOBA FAB</span>
         <h1>Simple Edition, Tiny Tradition</h1>
-        <p>Breathable, skin-friendly cotton wear designed for comfort and charm. Pick your size, check the fit, and order online in India.</p>
+        <p>Breathable, skin-friendly cotton wear designed for comfort and charm. Pick your size, check the fit, and order online.</p>
         <div class="hero-cta-row">
           <a href="#collection" class="btn-primary">Explore Collection</a>
           <button type="button" class="btn-secondary-outline" onclick="openPolicyPage('sizechart')">View Size Chart</button>
@@ -880,7 +883,7 @@
         <div class="trust-strip">
           <div class="trust-item">HAKOBA FAB<span>Gentle, breathable weave</span></div>
           <div class="trust-item">Kiddos to Grown-Up<span>Custom &amp; everyday wear</span></div>
-          <div class="trust-item">Crafted in Tiruppur<span>5-day return window</span></div>
+          <div class="trust-item">Crafted in Tiruppur<span>Delivering to the Globe</span></div>
         </div>
       </div>
     </div>
@@ -924,7 +927,7 @@
           <div class="custom-badge-pill"><span>HAKOBA FAB • Customized Collections</span></div>
           <h2>Tailored Your Way — Fab, Cut, Fit</h2>
           <p class="custom-lead">
-            Our signature edge is bespoke <strong>HAKOBA FAB</strong> wear made for <strong>kiddos to grown-up</strong>—matching siblings, mom-and-me sets, or custom measurements crafted in <strong>affordable premium cotton</strong>.
+            Our signature edge is bespoke <strong>HAKOBA FAB</strong> wear, thoughtfully crafted with custom measurements and <strong>affordable premium cotton</strong>.
           </p>
         </div>
 
@@ -938,7 +941,7 @@
           </div>
           <div>
             <div style="font-size:0.86rem;font-weight:700;color:var(--magenta-dark);">Tiruppur to the Globe</div>
-            <div style="font-size:0.78rem;color:var(--text-muted);">Affordable premium cotton • Online checkout for India</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);">Affordable premium cotton • Delivering across the globe</div>
           </div>
         </div>
       </div>
@@ -994,7 +997,7 @@
         <div>
           <h3>PARUTHI</h3>
           <p style="font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;">Simple Edition, Tiny Tradition</p>
-          <p style="font-size: 0.8rem; opacity: 0.9;">Tiruppur, Tamil Nadu, India • Return Window: 5 Days</p>
+          <p style="font-size: 0.8rem; opacity: 0.9;">Tiruppur, Tamil Nadu, India • Delivering to the Globe</p>
           <div class="footer-social-icons">
             <a id="footerIg" class="brand-social-btn ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
@@ -1012,7 +1015,7 @@
       <nav class="footer-vertical-menu" aria-label="Policies and Information">
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('sizechart')">Size Chart</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('shipping')">Shipping &amp; Dispatch Policy</button>
-        <button type="button" class="footer-link-btn" onclick="openPolicyPage('returns')">Return &amp; Exchange Policy (5 Days)</button>
+        <button type="button" class="footer-link-btn" onclick="openPolicyPage('returns')">Return &amp; Exchange Policy</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('cancellation')">Cancellation &amp; Refund Policy</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('privacy')">Privacy Policy</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('contact')">Contact PARUTHI (Tiruppur)</button>
@@ -1035,7 +1038,7 @@
             <span class="brand-tagline">Simple Edition, Tiny Tradition</span>
           </div>
         </div>
-        <button type="button" class="policy-back-btn" onclick="closePolicyPage()">&larr; Back to Store</button>
+        <button type="button" class="policy-back-btn" onclick="closePolicyPage()" aria-label="Back to Store"><span aria-hidden="true">←</span><span>Back to Store</span></button>
       </div>
     </div>
     <main class="policy-page-content">
@@ -1056,7 +1059,13 @@
 
   <aside class="cart-drawer" id="cartDrawer" aria-label="Paruthi Bag">
     <div class="drawer-head">
-      <h3>Paruthi Bag</h3>
+      <div class="drawer-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <path d="M3 6h18"></path><path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <h3>Paruthi Bag</h3>
+      </div>
       <button type="button" class="close-btn" onclick="toggleCart(false)">&times;</button>
     </div>
 
@@ -1072,18 +1081,10 @@
 
       <div class="drawer-footer">
         <div class="checkout-fields">
-          <select id="custCountry" onchange="handleCountryChange()">
-            <option value="IN" selected>India (Online Payment Available)</option>
-            <option value="INTL">Outside India (WhatsApp Enquiry)</option>
-          </select>
           <input type="text" id="custName" placeholder="Your Full Name *" required />
           <input type="tel" id="custPhone" placeholder="Mobile / WhatsApp Number *" required />
           <input type="email" id="custEmail" placeholder="Email Address *" required />
           <textarea id="custAddress" rows="2" placeholder="Delivery Address, City & Pincode *" required></textarea>
-        </div>
-
-        <div class="intl-notice" id="intlNotice">
-          <strong>International Orders:</strong> Online checkout is currently enabled for <strong>India</strong> only. Please contact us on WhatsApp with your items and country for international shipping assistance.
         </div>
 
         <div class="summary-row"><span>Subtotal</span><span id="subtotalText">₹0</span></div>
@@ -1094,7 +1095,7 @@
           <input type="checkbox" id="policyAgreeCheck" />
           <span>
             I agree to the
-            <button type="button" onclick="openPolicyPage('returns')">5-Day Return Policy</button>,
+            <button type="button" onclick="openPolicyPage('returns')">Return &amp; Exchange Policy</button>,
             <button type="button" onclick="openPolicyPage('cancellation')">Cancellation &amp; Refund</button>, and
             <button type="button" onclick="openPolicyPage('privacy')">Privacy Policy</button>.
           </span>
@@ -1122,7 +1123,15 @@
   <div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitle">
     <div class="zoom-top-bar">
       <span id="zoomStyleCode" style="font-size:0.78rem;font-weight:700;color:var(--magenta);background:var(--magenta-soft);padding:3px 11px;border-radius:999px;border:1px solid var(--gold);"></span>
-      <button type="button" class="close-btn" onclick="closeAllOverlays()" aria-label="Close preview">&times;</button>
+      <div class="zoom-top-actions">
+        <button type="button" class="zoom-icon-btn" id="zoomFavBtn" onclick="toggleZoomFavorite()" aria-label="Add to favorites" title="Add to favorites">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8z"/></svg>
+        </button>
+        <button type="button" class="zoom-icon-btn" onclick="shareZoomProduct()" aria-label="Share product" title="Share product">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.7 6.8-4.4M8.6 13.3l6.8 4.4"/></svg>
+        </button>
+        <button type="button" class="close-btn" onclick="closeAllOverlays()" aria-label="Close preview">&times;</button>
+      </div>
     </div>
     <div class="zoom-grid">
       <div>
@@ -1178,7 +1187,6 @@
     const STORE_CONFIG = {
       brandName: "PARUTHI",
       businessAddress: "Tiruppur, Tamil Nadu, India",
-      returnWindowDays: 5,
       whatsappNumber: "917339478996",
       supportEmail: "houseofparuthi@gmail.com",
       sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF74AI53C07B9YrPYiT_RkQeFndjemz6o2g_cL7jDfqfmY-k-hJuFtKjGRtvvvn31sSFri8NyByKRE/pub?output=csv",
@@ -1246,7 +1254,6 @@
         }
       });
 
-      handleCountryChange();
       updateCartUI();
       updateFavUI();
       loadCatalog();
@@ -1497,8 +1504,6 @@
         const slideIdx = Math.min(activeSlideIndex[p.id] || 0, imgs.length - 1);
         const hasDisc = info.original_price > info.price;
         const discPct = hasDisc ? Math.round(((info.original_price - info.price) / info.original_price) * 100) : 0;
-        const isFav = favorites.includes(p.id);
-
         return `
           <article class="product-card" data-pid="${p.id}">
             <div class="product-img-wrap"
@@ -1507,9 +1512,6 @@
               ontouchstart="onTouchStart('${p.id}', event)"
               ontouchend="onTouchEnd('${p.id}', event)">
               <div class="style-badge-left">${p.style_id}</div>
-              <button type="button" class="card-fav-btn" aria-label="Favourite ${p.name}" onclick="toggleFavorite('${p.id}', event)">
-                <svg viewBox="0 0 24 24" fill="${isFav ? "#E11D48" : "none"}"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-              </button>
               <div class="product-slide-track" style="transform:translateX(-${slideIdx * 100}%);">
                 ${imgs.map((src, i) => `
                   <div class="product-slide-item" onclick="openZoomModal('${p.id}', ${i})">
@@ -1632,6 +1634,7 @@
       clearSizeMsg(pid, true);
 
       document.getElementById("zoomStyleCode").textContent = `Style: ${p.style_id}`;
+      updateZoomFavoriteButton();
       document.getElementById("zoomCategory").textContent = p.category;
       document.getElementById("zoomTitle").textContent = p.name;
       document.getElementById("zoomFabric").textContent = p.fabric;
@@ -1699,6 +1702,7 @@
       try { localStorage.setItem("paruthi_favs", JSON.stringify(favorites)); } catch (_) {}
       updateFavUI();
       renderProducts();
+      updateZoomFavoriteButton();
     }
 
     function updateFavUI() {
@@ -1722,6 +1726,44 @@
           <button type="button" class="close-btn" onclick="toggleFavorite('${p.id}')">&times;</button>
         </div>
       `).join("");
+    }
+
+    function updateZoomFavoriteButton() {
+      const btn = document.getElementById("zoomFavBtn");
+      if (!btn || !activeZoomProductId) return;
+      const saved = favorites.includes(activeZoomProductId);
+      btn.classList.toggle("active", saved);
+      btn.setAttribute("aria-pressed", String(saved));
+      btn.setAttribute("aria-label", saved ? "Remove from favorites" : "Add to favorites");
+      btn.title = saved ? "Remove from favorites" : "Add to favorites";
+    }
+
+    function toggleZoomFavorite() {
+      if (!activeZoomProductId) return;
+      toggleFavorite(activeZoomProductId);
+      updateZoomFavoriteButton();
+    }
+
+    async function shareZoomProduct() {
+      const p = products.find(x => x.id === activeZoomProductId);
+      if (!p) return;
+      const shareData = {
+        title: `${p.name} | PARUTHI`,
+        text: `Discover ${p.name} at PARUTHI. Style: ${p.style_id}.`,
+        url: window.location.href
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
+          showToast("Product details copied to share.");
+        } else {
+          window.prompt("Copy this product link:", `${shareData.text} ${shareData.url}`);
+        }
+      } catch (err) {
+        if (err && err.name !== "AbortError") showToast("Unable to share this product right now.");
+      }
     }
 
     function addToCart(pid, btnEl, closeZoom = false) {
@@ -1838,14 +1880,6 @@
       document.getElementById("totalText").textContent = `₹${total.toLocaleString("en-IN")}`;
     }
 
-    function handleCountryChange() {
-      const isIndia = (document.getElementById("custCountry")?.value || "IN") === "IN";
-      const notice = document.getElementById("intlNotice");
-      const payBtn = document.getElementById("onlinePayBtn");
-      if (notice) notice.classList.toggle("show", !isIndia);
-      if (payBtn) payBtn.style.display = isIndia ? "inline-flex" : "none";
-    }
-
     function generateOrderId() {
       const d = new Date();
       const pad = n => String(n).padStart(2, "0");
@@ -1854,8 +1888,6 @@
     }
 
     async function payOnlineCheckout() {
-      const isIndia = (document.getElementById("custCountry")?.value || "IN") === "IN";
-      if (!isIndia) { showToast("International orders: please contact us on WhatsApp."); return; }
       if (!cart.length) { showToast("Your Paruthi Bag is empty."); return; }
       if (!document.getElementById("policyAgreeCheck")?.checked) {
         showToast("Please tick the policy agreement checkbox first.");
@@ -2045,15 +2077,15 @@
             <ul>
               <li><strong>Origin:</strong> Dispatched from ${STORE_CONFIG.businessAddress}.</li>
               <li><strong>Shipping Charges:</strong> Free shipping above ₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}; ₹${STORE_CONFIG.shippingFlatRate} below ₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}.</li>
-              <li><strong>Online Checkout Region:</strong> Online card/UPI checkout is available for deliveries within India.</li>
+              <li><strong>Delivery Coverage:</strong> Deliveries are available within India and across the globe. International shipping charges and delivery timelines are confirmed based on the destination.</li>
             </ul>
           `
         },
         returns: {
-          title: "Return & Exchange Policy (5 Days)",
+          title: "Return & Exchange Policy",
           html: `
             <ul>
-              <li><strong>Return Window:</strong> Eligible return or exchange requests are accepted within <strong>${STORE_CONFIG.returnWindowDays} days</strong> of delivery.</li>
+              <li><strong>Requests:</strong> Please contact PARUTHI to discuss return or exchange requests.</li>
               <li><strong>Condition:</strong> Items must be unwashed, unused, unaltered, and returned with original tags intact.</li>
               <li><strong>Exclusions:</strong> Customized ("Fab, Cut, Fit") items are tailored to order unless received damaged or incorrect.</li>
             </ul>
