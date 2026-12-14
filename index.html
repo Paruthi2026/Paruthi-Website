@@ -1078,7 +1078,7 @@
           </select>
           <input type="text" id="custName" placeholder="Your Full Name *" required />
           <input type="tel" id="custPhone" placeholder="Mobile / WhatsApp Number *" required />
-          <input type="email" id="custEmail" placeholder="Email Address (for order confirmation) *" required />
+          <input type="email" id="custEmail" placeholder="Email Address *" required />
           <textarea id="custAddress" rows="2" placeholder="Delivery Address, City & Pincode *" required></textarea>
         </div>
 
@@ -1104,7 +1104,7 @@
 
     <div class="drawer-sticky-cta">
       <button type="button" class="btn-pay-online" id="onlinePayBtn" onclick="payOnlineCheckout()">
-        Pay Online (Razorpay)
+        Pay Online
       </button>
     </div>
   </aside>
@@ -1991,7 +1991,7 @@
         showToast(err.message || "Unable to start payment right now.");
       } finally {
         payBtn.disabled = false;
-        payBtn.textContent = "Pay Online (Razorpay)";
+        payBtn.textContent = "Pay Online";
       }
     }
 
