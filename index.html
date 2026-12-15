@@ -1243,7 +1243,7 @@
       razorpayKeyId: "rzp_live_UBQlrwSFPt32OH",
       paymentCurrency: "INR",
       githubImageBase: "images/",
-      shippingFlatRate: 70,
+      shippingFlatRate: 10,
       freeShippingAbove: 1499,
       socialLinks: {
         instagram: "https://www.instagram.com/paruthi_house/",
@@ -2068,6 +2068,7 @@
           throw new Error(serverOrder?.error || "Could not validate stock or create Razorpay order.");
         }
 
+        let paymentFailureLogged = false;
         const options = {
           key: STORE_CONFIG.razorpayKeyId,
           amount: serverOrder.amountPaise,
@@ -2138,12 +2139,19 @@
           },
           modal: {
             ondismiss: function () {
+              if (!paymentFailureLogged) logCartActivity("Payment Cancelled / Returned");
               showToast("Payment cancelled. Bag items kept.");
             }
           }
         };
 
-        new window.Razorpay(options).open();
+        const razorpayCheckout = new window.Razorpay(options);
+        razorpayCheckout.on("payment.failed", function (response) {
+          paymentFailureLogged = true;
+          logCartActivity("Payment Failed");
+          showToast("Payment failed. Your bag items are still saved.");
+        });
+        razorpayCheckout.open();
       } catch (err) {
         showToast(err.message || "Unable to start payment right now.");
       } finally {
