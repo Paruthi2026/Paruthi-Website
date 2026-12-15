@@ -568,7 +568,7 @@
       padding: 10px;
       border-radius: var(--radius-pill);
       border: 1.5px solid var(--gold);
-      background: #9E0B4B;
+      background: #A66B83;
       border-color: #C8A6B3;
       color: var(--white);
       font-weight: 700;
@@ -1415,7 +1415,7 @@
       }
     }
 
-    function parseCsv(text) {
+    function parseCsv(text, preserveAllRows = false) {
       const rows = [];
       let cur = "", inQuotes = false, row = [];
       for (let i = 0; i < text.length; i++) {
@@ -1445,7 +1445,7 @@
         }
 
         const name = obj.name || "";
-        if (!name && !obj.price) return;
+        if (!preserveAllRows && !name && !obj.price) return;
 
         const sizes = splitList(obj.sizes || "6-12M|1-2Y|2-3Y|4-5Y|6-7Y");
         const sizePrices = buildSizeMap(sizes, obj.price || "0");
@@ -2155,7 +2155,7 @@
       try {
         const response = await fetch(csvUrl + (csvUrl.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
         if (!response.ok) throw new Error("FAB CSV request failed");
-        const parsed = parseCsv(await response.text());
+        const parsed = parseCsv(await response.text(), true);
         customFabOptions = parsed.items.filter(row => String(row.type || "").trim().toUpperCase() === "FAB" && String(row.active || "TRUE").trim().toUpperCase() !== "FALSE" && String(row.image_url || row.image || "").trim()).map(row => ({ name: row.option_name || row.name || "Fabric", image: resolveImage(row.image_url || row.image) }));
         renderCustomFabOptions();
       } catch (error) {
