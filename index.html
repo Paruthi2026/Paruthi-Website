@@ -415,7 +415,7 @@
     }
     .catalog-status-box h3 { color: var(--magenta-dark); font-size: 1.5rem; margin-bottom: 8px; }
 
-    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 20px; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 16px; }
 
     .product-card {
       background: var(--white);
@@ -782,12 +782,26 @@
       .mobile-jump-bar { display: flex; }
       .hero-banner-stage { aspect-ratio: 16 / 9; }
       .fcf-grid { grid-template-columns: 1fr; }
-      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .card-action-group { grid-template-columns: 1fr; gap: 5px; }
     }
     @media (max-width: 680px) {
       .zoom-grid { grid-template-columns: 1fr; gap: 12px; }
       .zoom-action-group { grid-template-columns: 1fr; gap: 8px; }
+
+      .size-pills {
+        flex-wrap: nowrap;
+        overflow-x: hidden;
+        gap: 4px;
+        padding-bottom: 0;
+      }
+      .size-pills .size-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 5px 3px;
+        font-size: 0.68rem;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -2168,4 +2182,4 @@
     }
   </script>
 </body>
-</html>
+</html>F
