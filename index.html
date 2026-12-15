@@ -184,23 +184,24 @@
       background: var(--white);
       color: var(--magenta);
       border: 1.5px solid var(--gold);
-      width: 40px;
-      height: 40px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       cursor: pointer;
       display: inline-grid;
       place-items: center;
       box-shadow: var(--shadow-soft);
     }
-    .fav-header-btn svg { width: 18px; height: 18px; fill: #E11D48; stroke: #E11D48; stroke-width: 1.6; }
+    .fav-header-btn svg { width: 15px; height: 15px; fill: #E11D48; stroke: #E11D48; stroke-width: 1.6; }
+    .fav-header-btn.share-header-btn svg { fill: none; stroke: var(--magenta); stroke-width: 1.9; }
 
     .cart-trigger {
       position: relative;
       background: var(--magenta);
       color: var(--white);
       border: 1.5px solid var(--gold);
-      width: 42px;
-      height: 42px;
+      width: 34px;
+      height: 34px;
       padding: 0;
       border-radius: 50%;
       cursor: pointer;
@@ -208,7 +209,7 @@
       place-items: center;
       box-shadow: var(--shadow-soft);
     }
-    .cart-trigger svg { width: 19px; height: 19px; }
+    .cart-trigger svg { width: 16px; height: 16px; }
 
     .cart-badge {
       position: absolute;
@@ -239,16 +240,17 @@
       width: 100%;
       max-width: none;
       margin: 0;
-      aspect-ratio: 1920 / 620;
+      aspect-ratio: auto;
+      height: auto;
       border-radius: 0;
       overflow: hidden;
       border: 0;
       background: var(--bg-blush);
       box-shadow: none;
     }
-    .hero-banner-track { display: flex; width: 100%; height: 100%; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-    .hero-banner-slide { flex: 0 0 100%; width: 100%; height: 100%; }
-    .hero-banner-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-banner-track { display: flex; width: 100%; height: auto; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .hero-banner-slide { flex: 0 0 100%; width: 100%; height: auto; }
+    .hero-banner-slide img { width: 100%; height: auto; max-height: none; object-fit: contain; object-position: center; display: block; }
     .hero-banner-dots {
       position: absolute;
       bottom: 10px;
@@ -566,12 +568,14 @@
       padding: 10px;
       border-radius: var(--radius-pill);
       border: 1.5px solid var(--gold);
-      background: var(--magenta);
+      background: #A66B83;
+      border-color: #C8A6B3;
       color: var(--white);
       font-weight: 700;
       font-size: 0.78rem;
       cursor: pointer;
     }
+    .buy-now-btn:hover { background: #92546E; }
     .add-cart-btn.out-of-stock-btn, .add-cart-btn.out-of-stock-btn:disabled {
       grid-column: 1 / -1;
       background: #6B7280;
@@ -580,10 +584,10 @@
       cursor: not-allowed;
     }
 
-    .custom-highlight-section, .choose-section { max-width: 1220px; width: 100%; margin: 0 auto 36px; padding: 0 16px; }
+    .custom-highlight-section, .choose-section { max-width: 1220px; width: 100%; margin: 0 auto 42px; padding: 0 16px; }
     .custom-highlight-box {
-      background: linear-gradient(135deg, #FFF3F1 0%, #FDE2DF 50%, #FFF9F8 100%);
-      border: 2px solid var(--gold);
+      background: #FFFAF8;
+      border: 1px solid rgba(212, 175, 55, 0.55);
       border-radius: 22px;
       padding: 26px 20px;
       box-shadow: 0 18px 42px rgba(158, 11, 75, 0.12);
@@ -633,9 +637,25 @@
     .fcf-card h3 { font-size: 1.32rem; color: var(--magenta-dark); margin-bottom: 6px; }
     .fcf-card p { font-size: 0.86rem; color: var(--text-muted); }
     .custom-bottom-bar { display: flex; justify-content: center; gap: 14px; padding-top: 16px; border-top: 1px dashed rgba(158, 11, 75, 0.25); }
+    .custom-choice-panel { background:#fff; border:1px solid var(--border-soft); border-radius:16px; padding:18px; }
+    .custom-choice-heading { color:var(--magenta-dark); font-size:1.25rem; margin-bottom:5px; }
+    .custom-option-group { margin-top:18px; }
+    .custom-option-title { color:var(--magenta-dark); font-size:1rem; font-weight:800; margin-bottom:8px; }
+    .custom-reference-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:13px; margin:12px 0 18px; }
+    .custom-reference-option { border:2px solid var(--border-soft); border-radius:14px; padding:8px 5px; background:#fff; cursor:pointer; text-align:center; min-width:0; }
+    .custom-reference-option.selected { border-color:var(--magenta); box-shadow:0 0 0 3px rgba(158,11,75,.13); }
+    .custom-reference-option img { width:78px; height:78px; aspect-ratio:1; object-fit:cover; border-radius:50%; display:block; margin:0 auto; }
+    .custom-reference-option span { display:block; font-size:.73rem; font-weight:700; color:var(--text-dark); padding:7px 2px 1px; overflow-wrap:anywhere; }
+    .custom-fit-options { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 4px; }
+    .custom-fit-option { width:76px; height:76px; border:2px solid var(--border-soft); border-radius:50%; background:#fff; color:var(--magenta-dark); font:700 .78rem 'Plus Jakarta Sans',sans-serif; cursor:pointer; }
+    .custom-fit-option.selected { border-color:var(--magenta); background:var(--magenta-soft); box-shadow:0 0 0 3px rgba(158,11,75,.13); }
+    .custom-empty-note { color:var(--text-muted); font-size:.84rem; padding:8px 0; }
+    @media(max-width:640px){ .custom-reference-grid{grid-template-columns:repeat(3,minmax(0,1fr));} .custom-reference-option img{width:68px;height:68px;} }
+
 
     .choose-box {
-      background: linear-gradient(145deg, #6A0633 0%, #B80E58 55%, #84073E 100%);
+      background: linear-gradient(145deg, #4D0828 0%, #8E174D 55%, #5E0B35 100%);
+      transform: translateY(-2px);
       color: var(--white);
       border: 2px solid var(--gold);
       border-radius: 22px;
@@ -785,7 +805,7 @@
     @media (max-width: 860px) {
       .nav-links { display: none; }
       .mobile-jump-bar { display: flex; }
-      .hero-banner-stage { aspect-ratio: 3 / 2; }
+      .hero-banner-stage { aspect-ratio: auto; }
       .fcf-grid { grid-template-columns: 1fr; }
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .card-action-group { grid-template-columns: 1fr; gap: 5px; }
@@ -855,6 +875,9 @@
       </nav>
 
       <div class="nav-actions">
+        <button type="button" class="fav-header-btn share-header-btn" onclick="shareParuthiPage()" aria-label="Share PARUTHI" title="Share PARUTHI">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>
+        </button>
         <button type="button" class="fav-header-btn" id="headerFavBtn" onclick="toggleFavDrawer(true)" aria-label="Saved Favorites" title="Saved Favorites">
           <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
           <span class="cart-badge" id="favCount">0</span>
@@ -896,7 +919,6 @@
         <div class="hero-cta-row">
           <a href="#collection" class="btn-primary">Explore Collection</a>
           <button type="button" class="btn-secondary-outline" onclick="openPolicyPage('sizechart')">View Size Chart</button>
-          <button type="button" class="btn-secondary-outline" onclick="shareParuthiPage()">Share PARUTHI</button>
         </div>
 
         <div class="trust-strip">
@@ -939,6 +961,24 @@
     </div>
   </section>
 
+  <section class="choose-section" id="choose-us">
+    <div class="choose-box">
+      <div class="choose-header">
+        <h2>Why Choose PARUTHI</h2>
+        <span class="choose-tagline">Single to Bulk Customized</span>
+      </div>
+      <div class="choose-list-grid">
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Soft, breathable cotton for everyday comfort</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Gentle feel against the skin</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Natural cotton fibre that is biodegradable under suitable conditions</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>A more nature-conscious fibre choice when responsibly grown and processed</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Direct manufacturer pricing and consistent quality</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Custom sizing, flexible quantities and worldwide shipping</span></div>
+      </div>
+    </div>
+  </section>
+
+
   <section class="custom-highlight-section" id="customised-collections">
     <div class="custom-highlight-box">
       <div class="custom-highlight-top">
@@ -965,21 +1005,18 @@
         </div>
       </div>
 
-      <div class="fcf-grid">
-        <div class="fcf-card">
-          <div class="fcf-card-tag">Step 01 • Fab</div>
-          <h3>Pick Your FAB</h3>
-          <p>Choose HAKOBA FAB, soft cambric, breathable weave, stripes, or printed cottons suited for delicate skin and warm days.</p>
-        </div>
-        <div class="fcf-card">
-          <div class="fcf-card-tag">Step 02 • Cut</div>
-          <h3>Pick Your Cut</h3>
-          <p>Select silhouettes, collars, ruffles, sleeves, or jumpsuits crafted for kiddos to grown-up at honest pricing.</p>
-        </div>
-        <div class="fcf-card">
-          <div class="fcf-card-tag">Step 03 • Fit</div>
-          <h3>Pick Your Fit</h3>
-          <p>Customize length, ease, or family sizing so every piece feels comfortable from first wear onward.</p>
+      <div class="custom-choice-panel">
+        <h3 class="custom-choice-heading">Choose Your Custom Style</h3>
+        <p class="custom-lead">Choose one fabric, one available stock design and one size. Your selections and saved contact details will be sent together to PARUTHI on WhatsApp.</p>
+        <div class="custom-option-group"><div class="custom-option-title">FAB — Select Fabric</div><div class="custom-reference-grid" id="customFabGrid"><p class="custom-empty-note">Loading fabric options…</p></div></div>
+        <div class="custom-option-group"><div class="custom-option-title">CUT — Select Stock Design</div><div class="custom-reference-grid" id="customCutGrid"><p class="custom-empty-note">Loading in-stock designs…</p></div></div>
+        <div class="custom-option-group"><div class="custom-option-title">FIT — Select Size</div>
+          <div class="custom-fit-options" id="customFitOptions">
+            <button type="button" class="custom-fit-option" data-fit="1–2Y" aria-pressed="false" onclick="selectCustomFit('1–2Y')">1–2Y</button>
+            <button type="button" class="custom-fit-option" data-fit="2–3Y" aria-pressed="false" onclick="selectCustomFit('2–3Y')">2–3Y</button>
+            <button type="button" class="custom-fit-option" data-fit="4–5Y" aria-pressed="false" onclick="selectCustomFit('4–5Y')">4–5Y</button>
+            <button type="button" class="custom-fit-option" data-fit="6–7Y" aria-pressed="false" onclick="selectCustomFit('6–7Y')">6–7Y</button>
+          </div>
         </div>
       </div>
 
@@ -987,23 +1024,6 @@
         <button type="button" class="btn-whatsapp-hero" onclick="openCustomOrderWhatsApp()">
           Request Custom Order (Fab, Cut, Fit)
         </button>
-      </div>
-    </div>
-  </section>
-
-  <section class="choose-section" id="choose-us">
-    <div class="choose-box">
-      <div class="choose-header">
-        <h2>Why Choose PARUTHI</h2>
-        <span class="choose-tagline">Single to Bulk Customized</span>
-      </div>
-      <div class="choose-list-grid">
-        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Soft, breathable cotton for everyday comfort</span></div>
-        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Gentle feel against the skin</span></div>
-        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Natural cotton fibre that is biodegradable under suitable conditions</span></div>
-        <div class="choose-pill-card"><span class="choose-check">✓</span><span>A more nature-conscious fibre choice when responsibly grown and processed</span></div>
-        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Direct manufacturer pricing and consistent quality</span></div>
-        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Custom sizing, flexible quantities and worldwide shipping</span></div>
       </div>
     </div>
   </section>
@@ -1211,11 +1231,13 @@
       whatsappNumber: "917339478996",
       supportEmail: "houseofparuthi@gmail.com",
       sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF74AI53C07B9YrPYiT_RkQeFndjemz6o2g_cL7jDfqfmY-k-hJuFtKjGRtvvvn31sSFri8NyByKRE/pub?output=csv",
+      // Publish the Custom Options tab as CSV and paste its URL here.
+      customOptionsCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF74AI53C07B9YrPYiT_RkQeFndjemz6o2g_cL7jDfqfmY-k-hJuFtKjGRtvvvn31sSFri8NyByKRE/pub?output=csv",
       appsScriptUrl: "https://script.google.com/macros/s/AKfycbxfyFbLnPdAoAMDNJGKdHi8SqUeLllC7p0ZZfNMTWDyobZTjpKzC-ZFUSOpppU6CwnP/exec",
       razorpayKeyId: "rzp_live_UBQlrwSFPt32OH",
       paymentCurrency: "INR",
       githubImageBase: "images/",
-      shippingFlatRate: 70,
+      shippingFlatRate: 10,
       freeShippingAbove: 1499,
       socialLinks: {
         instagram: "https://www.instagram.com/paruthi_house/",
@@ -1239,6 +1261,10 @@
     let activeZoomProductId = null;
     let cart = [];
     let favorites = [];
+    let selectedCustomFab = null;
+    let selectedCustomCut = null;
+    let selectedCustomFit = "";
+    let customFabOptions = [];
     let bannerTimer = null;
     let bannerIndex = 0;
 
@@ -1276,6 +1302,8 @@
       });
 
       updateCartUI();
+      restoreDeliveryDetails();
+      ["custName","custPhone","custEmail","custAddress"].forEach(id => document.getElementById(id)?.addEventListener("input", saveDeliveryDetails));
       updateFavUI();
       loadCatalog();
     });
@@ -1379,6 +1407,8 @@
         products = parsed.items;
         initCategories();
         renderProducts();
+        renderCustomCutOptions();
+        loadCustomFabOptions();
         updateFavUI();
       } catch (_) {
         setCatalogState("Please retry", "Unable to load products right now. Please check your connection and retry.", true);
@@ -1786,6 +1816,34 @@
       }
     }
 
+    function getSavedDeliveryDetails() {
+      try { return JSON.parse(localStorage.getItem("paruthi_delivery_details") || "{}"); } catch (_) { return {}; }
+    }
+    function saveDeliveryDetails() {
+      const details = {
+        customerName: document.getElementById("custName")?.value.trim() || "",
+        phone: document.getElementById("custPhone")?.value.trim() || "",
+        email: document.getElementById("custEmail")?.value.trim() || "",
+        address: document.getElementById("custAddress")?.value.trim() || ""
+      };
+      try { localStorage.setItem("paruthi_delivery_details", JSON.stringify(details)); } catch (_) {}
+      return details;
+    }
+    function restoreDeliveryDetails() {
+      const d = getSavedDeliveryDetails();
+      [["custName",d.customerName],["custPhone",d.phone],["custEmail",d.email],["custAddress",d.address]].forEach(([id,v]) => { const el=document.getElementById(id); if(el && !el.value && v) el.value=v; });
+    }
+    function logCartActivity(eventType) {
+      const details = saveDeliveryDetails();
+      if (!STORE_CONFIG.appsScriptUrl || STORE_CONFIG.appsScriptUrl.includes("REPLACE_WITH")) return;
+      const payload = {
+        action:"recordCartActivity", eventType, customerName:details.customerName, phone:details.phone,
+        email:details.email, address:details.address,
+        items:cart.map(i=>({style_id:i.style_id,name:i.name,size:i.size,qty:i.qty,price:i.price}))
+      };
+      fetch(STORE_CONFIG.appsScriptUrl,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)}).catch(()=>{});
+    }
+
     function addToCart(pid, btnEl, closeZoom = false) {
       const p = products.find(x => x.id === pid);
       if (!p) return false;
@@ -1811,6 +1869,7 @@
       }
       saveCart();
       updateCartUI();
+      logCartActivity("Added to Cart");
       if (btnEl) {
         btnEl.classList.remove("cotton-burst");
         void btnEl.offsetWidth;
@@ -1835,6 +1894,7 @@
       if (!cart.some(i => i.key === key)) {
         if (!addToCart(pid, null, false)) return;
       }
+      logCartActivity("Buy Now Clicked");
       toggleCart(true);
     }
 
@@ -2078,9 +2138,54 @@
       } catch (err) { if (err && err.name !== "AbortError") showToast("Unable to share this page right now."); }
     }
 
+    function escapeHtml(value) {
+      return String(value == null ? "" : value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+      }[character]));
+    }
+
+    async function loadCustomFabOptions() {
+      const el = document.getElementById("customFabGrid");
+      if (!el) return;
+      const csvUrl = String(STORE_CONFIG.customOptionsCsvUrl || "").trim();
+      if (!csvUrl || csvUrl === "PASTE_CUSTOM_OPTIONS_CSV_URL_HERE") {
+        el.innerHTML = '<p class="custom-empty-note">Add the published Custom Options CSV URL in STORE_CONFIG to display FAB images.</p>';
+        return;
+      }
+      try {
+        const response = await fetch(csvUrl + (csvUrl.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+        if (!response.ok) throw new Error("FAB CSV request failed");
+        const parsed = parseCsv(await response.text());
+        customFabOptions = parsed.items.filter(row => String(row.type || "").trim().toUpperCase() === "FAB" && String(row.active || "TRUE").trim().toUpperCase() !== "FALSE" && String(row.image_url || row.image || "").trim()).map(row => ({ name: row.option_name || row.name || "Fabric", image: resolveImage(row.image_url || row.image) }));
+        renderCustomFabOptions();
+      } catch (error) {
+        el.innerHTML = '<p class="custom-empty-note">Unable to load FAB images. Check the published Custom Options CSV URL.</p>';
+      }
+    }
+    function renderCustomFabOptions() {
+      const el = document.getElementById("customFabGrid"); if (!el) return;
+      if (!customFabOptions.length) { el.innerHTML = '<p class="custom-empty-note">No active FAB images found in Custom Options CSV.</p>'; return; }
+      el.innerHTML = customFabOptions.map((option, index) => `<button type="button" class="custom-reference-option ${selectedCustomFab === option ? "selected" : ""}" aria-pressed="${selectedCustomFab === option}" onclick="selectCustomFab(${index})"><img src="${escapeHtml(option.image)}" alt="${escapeHtml(option.name)}" loading="lazy"><span>${escapeHtml(option.name)}</span></button>`).join("");
+    }
+    function selectCustomFab(index) { selectedCustomFab = customFabOptions[index] || null; renderCustomFabOptions(); }
+    function renderCustomCutOptions() {
+      const el = document.getElementById("customCutGrid"); if (!el) return;
+      const available = products.filter(product => !isAllOos(product) && product.image && product.image !== LOGO_IMAGE_SRC);
+      window.customCutProducts = available;
+      if (!available.length) { el.innerHTML = '<p class="custom-empty-note">No in-stock product designs with a primary image are currently available.</p>'; return; }
+      el.innerHTML = available.map((product, index) => `<button type="button" class="custom-reference-option ${selectedCustomCut === product.style_id ? "selected" : ""}" aria-pressed="${selectedCustomCut === product.style_id}" onclick="selectCustomCut(${index})"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy"><span>${escapeHtml(product.style_id)} • ${escapeHtml(product.name)}</span></button>`).join("");
+    }
+    function selectCustomCut(index) { const list = window.customCutProducts || []; selectedCustomCut = list[index] ? list[index].style_id : null; renderCustomCutOptions(); }
+    function selectCustomFit(size) {
+      selectedCustomFit = ["1–2Y", "2–3Y", "4–5Y", "6–7Y"].includes(size) ? size : "";
+      document.querySelectorAll(".custom-fit-option").forEach(button => { const active = button.dataset.fit === selectedCustomFit; button.classList.toggle("selected", active); button.setAttribute("aria-pressed", String(active)); });
+    }
     function openCustomOrderWhatsApp() {
-      const msg = `Hello *PARUTHI*! I would like a *Customised Order (Fab, Cut, Fit)*:\n• *Fab:* \n• *Cut:* \n• *Fit:* \n• *City / Country:* `;
-      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+      if (!selectedCustomFab || !selectedCustomCut || !selectedCustomFit) { showToast("Please select one FAB, one CUT design and one FIT size."); return; }
+      const details = getSavedDeliveryDetails();
+      const cutProduct = (window.customCutProducts || []).find(product => product.style_id === selectedCustomCut);
+      const message = `Hello *PARUTHI*! I would like a *Customised FAB, CUT & FIT Order*.\n\n*Customer Details*\nName: ${details.customerName || "Not provided"}\nWhatsApp: ${details.phone || "Not provided"}\nEmail: ${details.email || "Not provided"}\nAddress: ${details.address || "Not provided"}\n\n*My Selections*\nFAB: ${selectedCustomFab.name}\nFAB Image: ${selectedCustomFab.image}\nCUT: ${cutProduct ? cutProduct.name : selectedCustomCut}\nProduct ID: ${selectedCustomCut}\nCUT Image: ${cutProduct ? cutProduct.image : ""}\nFIT: ${selectedCustomFit}\n\nPlease contact me to confirm availability and pricing.`;
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
     }
 
     function openPolicyPage(tab) {
