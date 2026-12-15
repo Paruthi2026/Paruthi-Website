@@ -228,22 +228,23 @@
     }
 
     .hero {
-      background: radial-gradient(circle at 85% 20%, var(--bg-blush) 0%, var(--bg-cream) 62%);
-      padding: 28px 16px 36px;
+      background: var(--bg-cream);
+      padding: 0;
       border-bottom: 1px solid var(--border-soft);
+      overflow: hidden;
     }
-    .hero-inner { max-width: 1220px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+    .hero-inner { width: 100%; max-width: none; margin: 0; display: grid; grid-template-columns: 1fr; gap: 0; align-items: center; }
     .hero-banner-stage {
       position: relative;
       width: 100%;
-      max-width: 980px;
-      margin: 0 auto;
-      aspect-ratio: 21 / 9;
-      border-radius: var(--radius-lg);
+      max-width: none;
+      margin: 0;
+      aspect-ratio: 1920 / 620;
+      border-radius: 0;
       overflow: hidden;
-      border: 2px solid var(--gold);
+      border: 0;
       background: var(--bg-blush);
-      box-shadow: 0 18px 42px rgba(158, 11, 75, 0.14);
+      box-shadow: none;
     }
     .hero-banner-track { display: flex; width: 100%; height: 100%; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
     .hero-banner-slide { flex: 0 0 100%; width: 100%; height: 100%; }
@@ -548,14 +549,18 @@
       width: 100%;
       padding: 10px;
       border-radius: var(--radius-pill);
-      border: 1.5px solid var(--magenta);
-      background: var(--white);
+      border: 1.5px solid #E7A9C2;
+      background: #FCE8F0;
       color: var(--magenta-dark);
       font-weight: 700;
       font-size: 0.78rem;
       cursor: pointer;
     }
     .add-cart-btn.added-state { background: #1E8E5A; border-color: var(--gold-light); color: var(--white); }
+    .add-cart-btn.cotton-burst { position: relative; animation: cottonPop .42s ease-out; }
+    .add-cart-btn.cotton-burst::after { content: "✿  ✧  ✿"; position: absolute; left: 50%; top: -17px; transform: translateX(-50%); color: #B87991; font-size: 15px; white-space: nowrap; pointer-events: none; animation: cottonFloat .75s ease-out forwards; }
+    @keyframes cottonPop { 0% { transform: scale(1); } 45% { transform: scale(1.07); } 100% { transform: scale(1); } }
+    @keyframes cottonFloat { 0% { opacity: 0; translate: 0 8px; } 25% { opacity: 1; } 100% { opacity: 0; translate: 0 -23px; } }
     .buy-now-btn {
       width: 100%;
       padding: 10px;
@@ -780,7 +785,7 @@
     @media (max-width: 860px) {
       .nav-links { display: none; }
       .mobile-jump-bar { display: flex; }
-      .hero-banner-stage { aspect-ratio: 16 / 9; }
+      .hero-banner-stage { aspect-ratio: 3 / 2; }
       .fcf-grid { grid-template-columns: 1fr; }
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .card-action-group { grid-template-columns: 1fr; gap: 5px; }
@@ -879,10 +884,9 @@
       <div class="hero-banner-stage" id="heroBannerStage">
         <div class="hero-banner-track" id="heroBannerTrack">
           <div class="hero-banner-slide">
-            <img id="heroBannerFallbackImg" src="Paruthilogo.webp" alt="PARUTHI Banner" fetchpriority="high" decoding="sync" />
+            <img id="heroBannerFallbackImg" src="Paruthi-Website/Herobanner.webp" alt="PARUTHI full-width cotton clothing collection banner" fetchpriority="high" decoding="async" />
           </div>
         </div>
-        <div class="hero-banner-dots" id="heroBannerDots" style="display:none;"></div>
       </div>
 
       <div class="hero-copy">
@@ -892,6 +896,7 @@
         <div class="hero-cta-row">
           <a href="#collection" class="btn-primary">Explore Collection</a>
           <button type="button" class="btn-secondary-outline" onclick="openPolicyPage('sizechart')">View Size Chart</button>
+          <button type="button" class="btn-secondary-outline" onclick="shareParuthiPage()">Share PARUTHI</button>
         </div>
 
         <div class="trust-strip">
@@ -993,11 +998,12 @@
         <span class="choose-tagline">Single to Bulk Customized</span>
       </div>
       <div class="choose-list-grid">
-        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Direct Manufacturer Pricing</span></div>
-        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Flexible Quantities</span></div>
-        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Consistent Quality &amp; Finish</span></div>
-        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Custom Sizing &amp; Styling</span></div>
-        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Pan-India &amp; Worldwide Shipping</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Soft, breathable cotton for everyday comfort</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Gentle feel against the skin</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Natural cotton fibre that is biodegradable under suitable conditions</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>A more nature-conscious fibre choice when responsibly grown and processed</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Direct manufacturer pricing and consistent quality</span></div>
+        <div class="choose-pill-card"><span class="choose-check">✓</span><span>Custom sizing, flexible quantities and worldwide shipping</span></div>
       </div>
     </div>
   </section>
@@ -1157,6 +1163,7 @@
         <h3 id="zoomTitle"></h3>
         <p class="product-fabric" id="zoomFabric"></p>
         <p class="product-desc" id="zoomDesc"></p>
+        <p class="product-desc" id="zoomWashCare" style="display:none;"></p>
         <p class="product-color-tag" id="zoomColors" style="margin-bottom:8px;"></p>
         <div class="price-row" style="margin:8px 0;">
           <span class="price-now" id="zoomPrice" style="font-size:1.3rem;"></span>
@@ -1365,7 +1372,6 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const csvText = await res.text();
         const parsed = parseCsv(csvText);
-        if (parsed.bannerUrls.length > 0) renderHeroBanners(parsed.bannerUrls);
         if (parsed.items.length === 0) {
           setCatalogState("No products found", "No items were found in the sheet.", true);
           return;
@@ -1431,6 +1437,7 @@
           size_orig_prices: sizeOrig,
           size_stocks: sizeStocks,
           fabric: obj.fabric || "HAKOBA FAB",
+          wash_care: obj.wash_care || obj.washcare || "",
           description: obj.description || "",
           images: imgs,
           image: imgs[0]
@@ -1554,10 +1561,6 @@
                 ${hasDisc ? `<span class="price-old">₹${info.original_price.toLocaleString("en-IN")}</span>` : ""}
               </div>
               <div class="size-feedback-msg" role="status"></div>
-              <div class="size-label-row">
-                <span>Choose Size:</span>
-                <button type="button" class="size-chart-inline-btn" onclick="openPolicyPage('sizechart')">Size Chart</button>
-              </div>
               <div class="size-pills">
                 ${p.sizes.map(sz => {
                   const oos = isSizeOos(p, sz);
@@ -1652,6 +1655,9 @@
       document.getElementById("zoomCategory").textContent = p.category;
       document.getElementById("zoomTitle").textContent = p.name;
       document.getElementById("zoomFabric").textContent = p.fabric;
+      const washEl = document.getElementById("zoomWashCare");
+      washEl.textContent = p.wash_care ? `Wash Care: ${p.wash_care}` : "";
+      washEl.style.display = p.wash_care ? "block" : "none";
       const descEl = document.getElementById("zoomDesc");
       descEl.textContent = p.description || "";
       descEl.style.display = p.description ? "block" : "none";
@@ -1806,10 +1812,12 @@
       saveCart();
       updateCartUI();
       if (btnEl) {
-        btnEl.classList.add("added-state");
+        btnEl.classList.remove("cotton-burst");
+        void btnEl.offsetWidth;
+        btnEl.classList.add("cotton-burst", "added-state");
         btnEl.textContent = `✓ Added (${sz})`;
         setTimeout(() => {
-          btnEl.classList.remove("added-state");
+          btnEl.classList.remove("added-state", "cotton-burst");
           btnEl.textContent = "Add to Bag";
           if (closeZoom) closeAllOverlays();
         }, 650);
@@ -2061,6 +2069,15 @@
       document.getElementById("backdrop").classList.remove("open");
     }
 
+    async function shareParuthiPage() {
+      const shareData = { title: "PARUTHI — Simple Edition, Tiny Tradition", text: "Explore PARUTHI cotton clothing.", url: window.location.href };
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(shareData.url); showToast("PARUTHI page link copied."); }
+        else window.prompt("Copy the PARUTHI page link:", shareData.url);
+      } catch (err) { if (err && err.name !== "AbortError") showToast("Unable to share this page right now."); }
+    }
+
     function openCustomOrderWhatsApp() {
       const msg = `Hello *PARUTHI*! I would like a *Customised Order (Fab, Cut, Fit)*:\n• *Fab:* \n• *Cut:* \n• *Fit:* \n• *City / Country:* `;
       window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
@@ -2182,4 +2199,4 @@
     }
   </script>
 </body>
-</html>F
+</html>
