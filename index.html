@@ -567,15 +567,14 @@
       width: 100%;
       padding: 10px;
       border-radius: var(--radius-pill);
-      border: 1.5px solid var(--gold);
-      background: #A66B83;
-      border-color: #C8A6B3;
+      border: 1.5px solid #9E0B4B;
+      background: #9E0B4B;
       color: var(--white);
       font-weight: 700;
       font-size: 0.78rem;
       cursor: pointer;
     }
-    .buy-now-btn:hover { background: #92546E; }
+    .buy-now-btn:hover { background: #740535; border-color: #740535; }
     .add-cart-btn.out-of-stock-btn, .add-cart-btn.out-of-stock-btn:disabled {
       grid-column: 1 / -1;
       background: #6B7280;
@@ -1310,7 +1309,15 @@
 
       updateCartUI();
       restoreDeliveryDetails();
-      ["custName","custPhone","custEmail","custAddress"].forEach(id => document.getElementById(id)?.addEventListener("input", saveDeliveryDetails));
+      ["custName","custPhone","custEmail","custAddress"].forEach(id => {
+        const field = document.getElementById(id);
+        if (field) {
+          field.addEventListener("input", saveDeliveryDetails);
+          field.addEventListener("change", saveDeliveryDetails);
+          field.addEventListener("blur", saveDeliveryDetails);
+        }
+      });
+      window.addEventListener("pagehide", saveDeliveryDetails);
       updateSavedDetailsButton();
       updateFavUI();
       loadCatalog();
@@ -1825,7 +1832,10 @@
     }
 
     function getSavedDeliveryDetails() {
-      try { return JSON.parse(localStorage.getItem("paruthi_delivery_details") || "{}"); } catch (_) { return {}; }
+      try {
+        const stored = JSON.parse(localStorage.getItem("paruthi_delivery_details") || "{}");
+        return stored && typeof stored === "object" ? (stored.lastComplete || stored) : {};
+      } catch (_) { return {}; }
     }
     function saveDeliveryDetails() {
       const details = {
@@ -1834,7 +1844,16 @@
         email: document.getElementById("custEmail")?.value.trim() || "",
         address: document.getElementById("custAddress")?.value.trim() || ""
       };
-      try { localStorage.setItem("paruthi_delivery_details", JSON.stringify(details)); } catch (_) {}
+      try {
+        const previous = JSON.parse(localStorage.getItem("paruthi_delivery_details") || "{}");
+        const lastComplete = previous.lastComplete || (previous.customerName && previous.phone && previous.email && previous.address ? previous : null);
+        const complete = !!(details.customerName && details.phone && details.email && details.address);
+        localStorage.setItem("paruthi_delivery_details", JSON.stringify({
+          draft: details,
+          lastComplete: complete ? details : lastComplete,
+          updatedAt: new Date().toISOString()
+        }));
+      } catch (_) {}
       updateSavedDetailsButton();
       return details;
     }
@@ -1842,13 +1861,17 @@
       const btn = document.getElementById("useSavedDetailsBtn");
       if (!btn) return;
       const d = getSavedDeliveryDetails();
-      btn.hidden = ![d.customerName, d.phone, d.email, d.address].some(v => String(v || "").trim());
+      btn.hidden = !(d.customerName && d.phone && d.email && d.address);
     }
     function restoreDeliveryDetails(force = false) {
       const d = getSavedDeliveryDetails();
+      if (!(d.customerName && d.phone && d.email && d.address)) {
+        showToast("No complete saved delivery details found on this browser yet.");
+        return;
+      }
       [["custName",d.customerName],["custPhone",d.phone],["custEmail",d.email],["custAddress",d.address]].forEach(([id,v]) => {
         const el = document.getElementById(id);
-        if (el && v && (force || !el.value)) el.value = v;
+        if (el && (force || !el.value)) el.value = v;
       });
       updateSavedDetailsButton();
       if (force) showToast("Last saved delivery details restored.");
@@ -2164,6 +2187,30 @@
       }[character]));
     }
 
+    function parseCustomOptionsCsv(csvText) {
+      const rows = [];
+      let cell = "", row = [], quoted = false;
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i], next = csvText[i + 1];
+        if (ch === '"' && quoted && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') quoted = !quoted;
+        else if (ch === "," && !quoted) { row.push(cell.trim()); cell = ""; }
+        else if ((ch === "\n" || ch === "\r") && !quoted) {
+          if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); }
+          cell = ""; row = [];
+          if (ch === "\r" && next === "\n") i++;
+        } else cell += ch;
+      }
+      if (cell.length || row.length) { row.push(cell.trim()); rows.push(row); }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map((h, i) => (i === 0 ? h.replace(/^\uFEFF/, "") : h).trim().toLowerCase().replace(/\s+/g, "_").replace(/[^a-z0-9_]/g, ""));
+      return rows.slice(1).filter(r => r.some(v => String(v || "").trim())).map(r => {
+        const obj = {};
+        headers.forEach((h, i) => { if (h) obj[h] = String(r[i] || "").trim(); });
+        return obj;
+      });
+    }
+
     async function loadCustomFabOptions() {
       const el = document.getElementById("customFabGrid");
       if (!el) return;
@@ -2172,14 +2219,26 @@
         el.innerHTML = '<p class="custom-empty-note">Add the published Custom Options CSV URL in STORE_CONFIG to display FAB images.</p>';
         return;
       }
+      el.innerHTML = '<p class="custom-empty-note">Loading FAB options...</p>';
       try {
         const response = await fetch(csvUrl + (csvUrl.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
-        if (!response.ok) throw new Error("FAB CSV request failed");
-        const parsed = parseCsv(await response.text(), true);
-        customFabOptions = parsed.items.filter(row => String(row.type || "").trim().toUpperCase() === "FAB" && String(row.active || "TRUE").trim().toUpperCase() !== "FALSE" && String(row.image_url || row.image || "").trim()).map(row => ({ name: row.option_name || row.name || "Fabric", image: resolveImage(row.image_url || row.image) }));
+        if (!response.ok) throw new Error("FAB CSV request failed: HTTP " + response.status);
+        const csvText = await response.text();
+        if (!csvText || /<html[\s>]/i.test(csvText)) throw new Error("Custom Options URL did not return CSV data");
+        const rows = parseCustomOptionsCsv(csvText);
+        customFabOptions = rows.filter(row =>
+          String(row.type || "").trim().toUpperCase() === "FAB" &&
+          !["FALSE", "NO", "0", "INACTIVE"].includes(String(row.active || "TRUE").trim().toUpperCase()) &&
+          String(row.image_url || row.image || "").trim()
+        ).map(row => ({
+          name: row.option_name || row.name || "Fabric",
+          image: resolveImage(row.image_url || row.image)
+        }));
         renderCustomFabOptions();
+        if (!customFabOptions.length) console.warn("PARUTHI: Custom Options CSV loaded, but no active FAB rows with image URLs were found. Headers:", Object.keys(rows[0] || {}));
       } catch (error) {
-        el.innerHTML = '<p class="custom-empty-note">Unable to load FAB images. Check the published Custom Options CSV URL.</p>';
+        console.error("PARUTHI FAB CSV error:", error);
+        el.innerHTML = '<p class="custom-empty-note">Unable to load FAB images. Check that the Custom Options tab is published as CSV and its image links are public.</p>';
       }
     }
     function renderCustomFabOptions() {
