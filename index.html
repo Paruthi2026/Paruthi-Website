@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-5S93B5L6GM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-5S93B5L6GM');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PARUTHI — Simple Edition, Tiny Tradition</title>
@@ -1126,7 +1134,7 @@
 
       <div class="drawer-footer">
         <div class="checkout-fields">
-          <div class="saved-details-row"><button type="button" id="useSavedDetailsBtn" class="use-saved-details-btn" onclick="restoreDeliveryDetails(true)" hidden>Use last saved details</button></div>
+          <div class="saved-details-row"><button type="button" id="useSavedDetailsBtn" class="use-saved-details-btn" onclick="restoreDeliveryDetails(true)" hidden>Last saved</button></div>
           <input type="text" id="custName" placeholder="Your Full Name *" required />
           <input type="tel" id="custPhone" placeholder="Mobile / WhatsApp Number *" required />
           <input type="email" id="custEmail" placeholder="Email Address *" required />
@@ -1243,7 +1251,7 @@
       razorpayKeyId: "rzp_live_UBQlrwSFPt32OH",
       paymentCurrency: "INR",
       githubImageBase: "images/",
-      shippingFlatRate: 70,
+      shippingFlatRate: 10,
       freeShippingAbove: 1499,
       socialLinks: {
         instagram: "https://www.instagram.com/paruthi_house/",
@@ -1866,7 +1874,8 @@
     function restoreDeliveryDetails(force = false) {
       const d = getSavedDeliveryDetails();
       if (!(d.customerName && d.phone && d.email && d.address)) {
-        showToast("No complete saved delivery details found on this browser yet.");
+        // On first visit, there may not be saved details yet. Keep startup quiet.
+        updateSavedDetailsButton();
         return;
       }
       [["custName",d.customerName],["custPhone",d.phone],["custEmail",d.email],["custAddress",d.address]].forEach(([id,v]) => {
@@ -1874,7 +1883,7 @@
         if (el && (force || !el.value)) el.value = v;
       });
       updateSavedDetailsButton();
-      if (force) showToast("Last saved delivery details restored.");
+      if (force) showToast("Last saved delivery details applied.");
     }
     function logCartActivity(eventType) {
       const details = saveDeliveryDetails();
