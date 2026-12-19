@@ -249,7 +249,7 @@
       max-width: none;
       margin: 0;
       aspect-ratio: auto;
-      height: auto;
+      height: clamp(300px, 34vw, 500px);
       border-radius: 0;
       overflow: hidden;
       border: 0;
@@ -257,8 +257,8 @@
       box-shadow: none;
     }
     .hero-banner-track { display: flex; width: 100%; height: auto; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-    .hero-banner-slide { flex: 0 0 100%; width: 100%; height: auto; }
-    .hero-banner-slide img { width: 100%; height: auto; max-height: none; object-fit: contain; object-position: center; display: block; }
+    .hero-banner-slide { flex: 0 0 100%; width: 100%; height: 100%; }
+    .hero-banner-slide img { width: 100%; height: 100%; max-height: 100%; object-fit: cover; object-position: center; display: block; }
     .hero-banner-dots {
       position: absolute;
       bottom: 10px;
@@ -657,6 +657,18 @@
     .custom-fit-option { width:76px; height:76px; border:2px solid var(--border-soft); border-radius:50%; background:#fff; color:var(--magenta-dark); font:700 .78rem 'Plus Jakarta Sans',sans-serif; cursor:pointer; }
     .custom-fit-option.selected { border-color:var(--magenta); background:var(--magenta-soft); box-shadow:0 0 0 3px rgba(158,11,75,.13); }
     .custom-empty-note { color:var(--text-muted); font-size:.84rem; padding:8px 0; }
+    .custom-modal-backdrop { position:fixed; inset:0; z-index:220; background:rgba(25,10,18,.62); display:none; align-items:center; justify-content:center; padding:16px; }
+    .custom-modal-backdrop.open { display:flex; }
+    .custom-modal { width:min(680px,100%); max-height: min(88vh,820px); overflow:auto; background:#fff; border-radius:18px; padding:20px; box-shadow:0 20px 70px rgba(0,0,0,.28); }
+    .custom-modal-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+    .custom-modal-close { border:0; background:#f7edf1; color:var(--magenta-dark); border-radius:50%; width:36px; height:36px; font-size:1.35rem; cursor:pointer; }
+    .custom-progress { font-size:.8rem; color:var(--text-muted); font-weight:700; margin:4px 0 14px; }
+    .custom-step { display:none; }
+    .custom-step.active { display:block; }
+    .custom-step-actions { display:flex; justify-content:space-between; gap:10px; margin-top:18px; }
+    .custom-step-actions button { border:1px solid var(--magenta); border-radius:999px; padding:10px 20px; background:#fff; color:var(--magenta); font-weight:700; cursor:pointer; }
+    .custom-step-actions .primary { background:var(--magenta); color:#fff; }
+    .custom-cut-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,auto); grid-auto-flow:column; grid-auto-columns:calc((100% - 24px)/3); gap:12px; overflow-x:auto; overflow-y:hidden; padding-bottom:8px; }
     @media(max-width:640px){ .custom-reference-grid{grid-template-columns:repeat(3,minmax(0,1fr));} .custom-reference-option img{width:68px;height:68px;} }
 
 
@@ -818,7 +830,9 @@
     @media (max-width: 860px) {
       .nav-links { display: none; }
       .mobile-jump-bar { display: flex; }
-      .hero-banner-stage { aspect-ratio: auto; }
+      .hero-banner-stage { aspect-ratio: auto; height: auto; }
+      .hero-banner-slide { height: auto; }
+      .hero-banner-slide img { height: auto; max-height: none; object-fit: contain; }
       .fcf-grid { grid-template-columns: 1fr; }
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .card-action-group { grid-template-columns: 1fr; gap: 5px; }
@@ -1020,23 +1034,22 @@
 
       <div class="custom-choice-panel">
         <h3 class="custom-choice-heading">Choose Your Custom Style</h3>
-        <p class="custom-lead">Choose one fabric, one available stock design and one size. Your selections and saved contact details will be sent together to PARUTHI on WhatsApp.</p>
-        <div class="custom-option-group"><div class="custom-option-title">FAB — Select Fabric</div><div class="custom-reference-grid" id="customFabGrid"><p class="custom-empty-note">Loading fabric options…</p></div></div>
-        <div class="custom-option-group"><div class="custom-option-title">CUT — Select Stock Design</div><div class="custom-reference-grid" id="customCutGrid"><p class="custom-empty-note">Loading in-stock designs…</p></div></div>
-        <div class="custom-option-group"><div class="custom-option-title">FIT — Select Size</div>
-          <div class="custom-fit-options" id="customFitOptions">
+        <p class="custom-lead">Select your fabric, style ID and size in three simple steps.</p>
+        <div class="custom-bottom-bar"><button type="button" class="btn-whatsapp-hero" onclick="openCustomSelection()">Start Custom Selection</button></div>
+      </div>
+      <div class="custom-modal-backdrop" id="customSelectionModal" role="dialog" aria-modal="true" aria-label="Custom order selections" onclick="if(event.target===this)closeCustomSelection()">
+        <div class="custom-modal">
+          <div class="custom-modal-head"><h3 class="custom-choice-heading">Your Custom Order</h3><button type="button" class="custom-modal-close" onclick="closeCustomSelection()" aria-label="Close">&times;</button></div>
+          <div class="custom-progress" id="customProgress">Step 1 of 3 — FAB</div>
+          <section class="custom-step active" id="customStep1"><div class="custom-option-title">FAB — Select Fabric</div><div class="custom-reference-grid" id="customFabGrid"><p class="custom-empty-note">Loading fabric options…</p></div><div class="custom-step-actions"><span></span><button type="button" class="primary" onclick="goCustomStep(2)">Next</button></div></section>
+          <section class="custom-step" id="customStep2"><div class="custom-option-title">CUT — Select Style ID</div><div class="custom-reference-grid custom-cut-grid" id="customCutGrid"><p class="custom-empty-note">Loading in-stock designs…</p></div><div class="custom-step-actions"><button type="button" onclick="goCustomStep(1)">Back</button><button type="button" class="primary" onclick="goCustomStep(3)">Next</button></div></section>
+          <section class="custom-step" id="customStep3"><div class="custom-option-title">FIT — Select Size</div><div class="custom-fit-options" id="customFitOptions">
             <button type="button" class="custom-fit-option" data-fit="1–2Y" aria-pressed="false" onclick="selectCustomFit('1–2Y')">1–2Y</button>
             <button type="button" class="custom-fit-option" data-fit="2–3Y" aria-pressed="false" onclick="selectCustomFit('2–3Y')">2–3Y</button>
             <button type="button" class="custom-fit-option" data-fit="4–5Y" aria-pressed="false" onclick="selectCustomFit('4–5Y')">4–5Y</button>
             <button type="button" class="custom-fit-option" data-fit="6–7Y" aria-pressed="false" onclick="selectCustomFit('6–7Y')">6–7Y</button>
-          </div>
+          </div><div id="customSelectionSummary" class="custom-empty-note"></div><div class="custom-step-actions"><button type="button" onclick="goCustomStep(2)">Back</button><button type="button" class="primary" onclick="openCustomOrderWhatsApp()">WhatsApp Order</button></div></section>
         </div>
-      </div>
-
-      <div class="custom-bottom-bar">
-        <button type="button" class="btn-whatsapp-hero" onclick="openCustomOrderWhatsApp()">
-          Request Custom Order (Fab, Cut, Fit)
-        </button>
       </div>
     </div>
   </section>
@@ -1135,10 +1148,13 @@
       <div class="drawer-footer">
         <div class="checkout-fields">
           <div class="saved-details-row"><button type="button" id="useSavedDetailsBtn" class="use-saved-details-btn" onclick="restoreDeliveryDetails(true)" hidden>Last saved</button></div>
-          <input type="text" id="custName" placeholder="Your Full Name *" required />
-          <input type="tel" id="custPhone" placeholder="Mobile / WhatsApp Number *" required />
-          <input type="email" id="custEmail" placeholder="Email Address *" required />
-          <textarea id="custAddress" rows="2" placeholder="Delivery Address, City & Pincode *" required></textarea>
+          <input type="text" id="custName" placeholder="Your Full Name *" autocomplete="name" required />
+          <input type="tel" id="custPhone" placeholder="10-digit Mobile / WhatsApp Number *" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" autocomplete="tel-national" required />
+          <input type="email" id="custEmail" placeholder="Email Address *" autocomplete="email" required />
+          <input type="text" id="custDoorNo" placeholder="Door No. / House No. *" autocomplete="address-line1" required />
+          <input type="text" id="custStreet" placeholder="Street / Area *" autocomplete="address-line2" required />
+          <input type="text" id="custCity" placeholder="City *" autocomplete="address-level2" required />
+          <input type="text" id="custPincode" placeholder="6-digit Pincode *" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)" autocomplete="postal-code" required />
         </div>
 
         <div class="summary-row"><span>Subtotal</span><span id="subtotalText">₹0</span></div>
@@ -1317,7 +1333,7 @@
 
       updateCartUI();
       restoreDeliveryDetails();
-      ["custName","custPhone","custEmail","custAddress"].forEach(id => {
+      ["custName","custPhone","custEmail","custDoorNo","custStreet","custCity","custPincode"].forEach(id => {
         const field = document.getElementById(id);
         if (field) {
           field.addEventListener("input", saveDeliveryDetails);
@@ -1850,12 +1866,16 @@
         customerName: document.getElementById("custName")?.value.trim() || "",
         phone: document.getElementById("custPhone")?.value.trim() || "",
         email: document.getElementById("custEmail")?.value.trim() || "",
-        address: document.getElementById("custAddress")?.value.trim() || ""
+        doorNo: document.getElementById("custDoorNo")?.value.trim() || "",
+        street: document.getElementById("custStreet")?.value.trim() || "",
+        city: document.getElementById("custCity")?.value.trim() || "",
+        pincode: document.getElementById("custPincode")?.value.trim() || "",
+        address: [document.getElementById("custDoorNo")?.value.trim(), document.getElementById("custStreet")?.value.trim(), document.getElementById("custCity")?.value.trim(), document.getElementById("custPincode")?.value.trim()].filter(Boolean).join(", ")
       };
       try {
         const previous = JSON.parse(localStorage.getItem("paruthi_delivery_details") || "{}");
         const lastComplete = previous.lastComplete || (previous.customerName && previous.phone && previous.email && previous.address ? previous : null);
-        const complete = !!(details.customerName && details.phone && details.email && details.address);
+        const complete = !!(details.customerName && /^[0-9]{10}$/.test(details.phone) && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(details.email) && details.doorNo && details.street && details.city && /^[0-9]{6}$/.test(details.pincode));
         localStorage.setItem("paruthi_delivery_details", JSON.stringify({
           draft: details,
           lastComplete: complete ? details : lastComplete,
@@ -1869,16 +1889,17 @@
       const btn = document.getElementById("useSavedDetailsBtn");
       if (!btn) return;
       const d = getSavedDeliveryDetails();
-      btn.hidden = !(d.customerName && d.phone && d.email && d.address);
+      btn.hidden = !(d.customerName && d.phone && d.email && (d.doorNo || d.address) && (d.pincode || d.address));
     }
     function restoreDeliveryDetails(force = false) {
       const d = getSavedDeliveryDetails();
-      if (!(d.customerName && d.phone && d.email && d.address)) {
+      if (!(d.customerName && d.phone && d.email && (d.doorNo || d.address))) {
         // On first visit, there may not be saved details yet. Keep startup quiet.
         updateSavedDetailsButton();
         return;
       }
-      [["custName",d.customerName],["custPhone",d.phone],["custEmail",d.email],["custAddress",d.address]].forEach(([id,v]) => {
+      const legacyParts = String(d.address || "").split(",").map(x => x.trim());
+      [["custName",d.customerName],["custPhone",d.phone],["custEmail",d.email],["custDoorNo",d.doorNo || legacyParts[0] || ""],["custStreet",d.street || legacyParts[1] || ""],["custCity",d.city || legacyParts[2] || ""],["custPincode",d.pincode || legacyParts[3] || "" ]].forEach(([id,v]) => {
         const el = document.getElementById(id);
         if (el && (force || !el.value)) el.value = v;
       });
@@ -2031,10 +2052,24 @@
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const email = document.getElementById("custEmail").value.trim();
-      const address = document.getElementById("custAddress").value.trim();
+      const doorNo = document.getElementById("custDoorNo").value.trim();
+      const street = document.getElementById("custStreet").value.trim();
+      const city = document.getElementById("custCity").value.trim();
+      const pincode = document.getElementById("custPincode").value.trim();
+      const address = [doorNo, street, city, pincode].join(", ");
 
-      if (!name || !phone || !email || !address) {
-        showToast("Please fill in Name, Phone, Email, and Delivery Address.");
+      if (!name || !phone || !email || !doorNo || !street || !city || !pincode) {
+        showToast("Please complete all mandatory delivery details.");
+        return;
+      }
+      if (!/^[0-9]{10}$/.test(phone)) {
+        showToast("Mobile number must contain exactly 10 digits.");
+        document.getElementById("custPhone").focus();
+        return;
+      }
+      if (!/^[0-9]{6}$/.test(pincode)) {
+        showToast("Please enter a valid 6-digit pincode.");
+        document.getElementById("custPincode").focus();
         return;
       }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -2228,6 +2263,27 @@
       });
     }
 
+    function openCustomSelection() {
+      const modal = document.getElementById("customSelectionModal");
+      if (!modal) return;
+      modal.classList.add("open");
+      goCustomStep(1);
+      renderCustomFabOptions();
+      renderCustomCutOptions();
+    }
+    function closeCustomSelection() { document.getElementById("customSelectionModal")?.classList.remove("open"); }
+    function goCustomStep(step) {
+      if (step === 2 && !selectedCustomFab) { showToast("Please select a FAB first."); return; }
+      if (step === 3 && !selectedCustomCut) { showToast("Please select a CUT Style ID first."); return; }
+      [1,2,3].forEach(n => document.getElementById(`customStep${n}`)?.classList.toggle("active", n === step));
+      const labels = {1:"Step 1 of 3 — FAB",2:"Step 2 of 3 — CUT",3:"Step 3 of 3 — FIT"};
+      const progress = document.getElementById("customProgress"); if (progress) progress.textContent = labels[step];
+      if (step === 3) {
+        const summary = document.getElementById("customSelectionSummary");
+        if (summary) summary.textContent = `Selected FAB: ${selectedCustomFab?.name || "—"}  |  CUT Style ID: ${selectedCustomCut || "—"}`;
+      }
+    }
+
     async function loadCustomFabOptions() {
       const el = document.getElementById("customFabGrid");
       if (!el) return;
@@ -2269,7 +2325,7 @@
       const available = products.filter(product => !isAllOos(product) && product.image && product.image !== LOGO_IMAGE_SRC);
       window.customCutProducts = available;
       if (!available.length) { el.innerHTML = '<p class="custom-empty-note">No in-stock product designs with a primary image are currently available.</p>'; return; }
-      el.innerHTML = available.map((product, index) => `<button type="button" class="custom-reference-option ${selectedCustomCut === product.style_id ? "selected" : ""}" aria-pressed="${selectedCustomCut === product.style_id}" onclick="selectCustomCut(${index})"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy"><span>${escapeHtml(product.style_id)} • ${escapeHtml(product.name)}</span></button>`).join("");
+      el.innerHTML = available.map((product, index) => `<button type="button" class="custom-reference-option ${selectedCustomCut === product.style_id ? "selected" : ""}" aria-pressed="${selectedCustomCut === product.style_id}" onclick="selectCustomCut(${index})"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy"><span>${escapeHtml(product.style_id)}</span></button>`).join("");
     }
     function selectCustomCut(index) { const list = window.customCutProducts || []; selectedCustomCut = list[index] ? list[index].style_id : null; renderCustomCutOptions(); }
     function selectCustomFit(size) {
@@ -2280,8 +2336,9 @@
       if (!selectedCustomFab || !selectedCustomCut || !selectedCustomFit) { showToast("Please select one FAB, one CUT design and one FIT size."); return; }
       const details = getSavedDeliveryDetails();
       const cutProduct = (window.customCutProducts || []).find(product => product.style_id === selectedCustomCut);
-      const message = `Hello *PARUTHI*! I would like a *Customised FAB, CUT & FIT Order*.\n\n*Customer Details*\nName: ${details.customerName || "Not provided"}\nWhatsApp: ${details.phone || "Not provided"}\nEmail: ${details.email || "Not provided"}\nAddress: ${details.address || "Not provided"}\n\n*My Selections*\nFAB: ${selectedCustomFab.name}\nFAB Image: ${selectedCustomFab.image}\nCUT: ${cutProduct ? cutProduct.name : selectedCustomCut}\nProduct ID: ${selectedCustomCut}\nCUT Image: ${cutProduct ? cutProduct.image : ""}\nFIT: ${selectedCustomFit}\n\nPlease contact me to confirm availability and pricing.`;
+      const message = `Hello *PARUTHI*! I would like a *Customised FAB, CUT & FIT Order*.\n\n*Customer Details*\nName: ${details.customerName || "Not provided"}\nWhatsApp: ${details.phone || "Not provided"}\nEmail: ${details.email || "Not provided"}\nAddress: ${details.address || "Not provided"}\n\n*My Selections*\nFAB: ${selectedCustomFab.name}\nFAB Image: ${selectedCustomFab.image}\nCUT Style ID: ${selectedCustomCut}\nProduct ID: ${selectedCustomCut}\nCUT Image: ${cutProduct ? cutProduct.image : ""}\nFIT: ${selectedCustomFit}\n\nPlease contact me to confirm availability and pricing.`;
       window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+      closeCustomSelection();
     }
 
     function openPolicyPage(tab) {
