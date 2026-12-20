@@ -132,7 +132,7 @@
       flex-shrink: 0;
     }
     .brand-title-group { display: flex; flex-direction: column; min-width: 0; }
-    .brand-name { font-size: 1.65rem; letter-spacing: 0.06em; color: var(--magenta); line-height: 1; }
+    .brand-name { font-size: 1.65rem; font-weight:800; letter-spacing: 0.045em; color: var(--magenta); line-height: 1; }
     .brand-tagline {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
@@ -389,7 +389,7 @@
     }
     .choose-own-btn { justify-self:end; align-self:center; min-height:44px; padding:10px 18px; border:0; border-radius:999px; background:#168653; color:#fff; font-weight:700; font-size:.9rem; cursor:pointer; box-shadow:0 4px 12px rgba(22,134,83,.18); }
     .choose-own-btn:hover { background:#116b42; }
-    .category-pills { display:flex; flex-wrap:nowrap; align-items:center; gap:6px; min-width:0; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
+    .category-pills { display:flex; flex-wrap:nowrap; align-items:center; align-self:center; gap:6px; min-width:0; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
     .category-pills::-webkit-scrollbar { display:none; }
     .cat-pill {
       border: 1px solid var(--border-soft);
@@ -402,20 +402,22 @@
       cursor: pointer;
     }
     .cat-pill.active, .cat-pill:hover { background: var(--magenta); color: var(--white); border-color: var(--gold); }
+    .cat-pill[data-cat="Custom"] { background:#168653; color:#fff; border-color:#168653; font-weight:700; }
+    .cat-pill[data-cat="Custom"]:hover { background:#116b42; border-color:#116b42; }
 
-    .filter-controls-right { display:flex; align-items:center; gap:6px; flex:0 0 auto; flex-wrap:nowrap; }
+    .filter-controls-right { display:flex; align-items:center; align-self:center; gap:6px; flex:0 0 auto; flex-wrap:nowrap; }
     .sort-select {
-      padding: 4px 6px; width:76px; max-width:76px;
+      padding: 3px 5px; width:62px; max-width:62px; height:29px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-soft);
       font-family: inherit;
-      font-size: 0.72rem;
+      font-size: 0.66rem;
       font-weight: 600;
       color: var(--text-dark);
       background: var(--bg-cream);
       cursor: pointer;
     }
-    .search-box { position: relative; width: 220px; }
+    .search-box { position:relative; width:160px; flex:0 1 160px; }
     .search-box-collapsed { display:none; }
     .search-icon-btn { width:30px;height:30px;border:1px solid var(--border-soft);border-radius:50%;background:var(--bg-cream);color:var(--magenta-dark);font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center; }
     .search-box.search-box-open { display:block; }
@@ -452,7 +454,7 @@
       box-shadow: var(--shadow-soft);
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .category-filter-stack { display:flex; flex-direction:column; gap:7px; width:100%; min-width:0; }
+    .category-filter-stack { display:flex; flex-direction:column; justify-content:center; gap:7px; flex:1 1 auto; width:auto; min-width:0; }
     .category-pills { display:flex; flex-wrap:nowrap; gap:7px; width:100%; overflow-x:auto; overflow-y:hidden; padding:2px 1px 7px; white-space:nowrap; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
     .category-pills .cat-pill { flex:0 0 auto; white-space:nowrap; }
     .subcategory-pills { padding-left:0; border-left:0; }
@@ -896,9 +898,9 @@
       .filter-bar { display:flex; flex-wrap:nowrap; gap:6px; padding:3px 0; overflow:visible; }
       .category-filter-stack { flex:1 1 auto; min-width:0; }
       .category-pills { flex-wrap:nowrap; white-space:nowrap; overflow-x:auto; }
-      .cat-pill { padding:5px 8px; font-size:.65rem; }
+      .cat-pill { padding:5px 8px; font-size:.65rem; line-height:1.2; }
       .filter-controls-right { flex:0 0 auto; width:auto; }
-      .filter-controls-right .search-box { position:absolute; right:16px; top:100%; z-index:20; width:min(220px,65vw); }
+      .filter-controls-right .search-box { position:relative; inset:auto; z-index:20; width:min(150px,30vw); flex:0 1 150px; }
       .card-action-group { grid-template-columns: 1fr; gap: 5px; }
     }
     @media (max-width: 680px) {
@@ -931,7 +933,7 @@
           <img id="headerLogoImg" src="Paruthilogo.webp" alt="PARUTHI Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
         <div class="brand-title-group">
-          <span class="brand-name">PARUTHI</span>
+          <span class="brand-name">PAruthi</span>
           <span class="brand-tagline">Simple Edition, Tiny Tradition</span>
         </div>
       </a>
@@ -974,8 +976,8 @@
 
   <div class="hero-running-tagline" aria-label="Hakoba fabric and delivery information">
     <div class="hero-running-track">
-      <span>HAKOBA FAB&nbsp; | &nbsp;Delivery ₹70&nbsp; | &nbsp;Free Delivery Above ₹1,499</span>
-      <span aria-hidden="true">HAKOBA FAB&nbsp; | &nbsp;Delivery ₹70&nbsp; | &nbsp;Free Delivery Above ₹1,499</span>
+      <span>HAKOBA FAB&nbsp; · &nbsp;Delivery ₹70&nbsp; · &nbsp;Free Delivery Above ₹1,499</span>
+      <span aria-hidden="true">HAKOBA FAB&nbsp; · &nbsp;Delivery ₹70&nbsp; · &nbsp;Free Delivery Above ₹1,499</span>
     </div>
   </div>
 
@@ -1054,7 +1056,7 @@
         <div>
           <h3>PARUTHI</h3>
           <p style="font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;">Simple Edition, Tiny Tradition</p>
-          <p style="font-size: 0.8rem; opacity: 0.9;">71 Laxminagar Main Road, Tiruppur 641 607 • Delivering to the Globe</p>
+          <p style="font-size: 0.8rem; opacity: 0.9;">76 Laxminagar Main Road,<br>Tiruppur 641 602<br>Delivering to the Globe</p>
           <div class="footer-contact-details">Phone: <a href="tel:+917339478996">+91 73394 78996</a><br>Email: <a href="mailto:houseofparuthi@gmail.com">houseofparuthi@gmail.com</a></div>
           <div class="footer-social-icons">
             <a id="footerIg" class="brand-social-btn ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
@@ -1093,7 +1095,7 @@
             <img id="policyHeaderLogoImg" src="Paruthilogo.webp" alt="PARUTHI Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />
           </div>
           <div class="brand-title-group">
-            <span class="brand-name">PARUTHI</span>
+            <span class="brand-name">PAruthi</span>
             <span class="brand-tagline">Simple Edition, Tiny Tradition</span>
           </div>
         </div>
@@ -1259,7 +1261,7 @@
 
     const STORE_CONFIG = {
       brandName: "PARUTHI",
-      businessAddress: "71 Laxminagar Main Road, Tiruppur 641 607, Tamil Nadu, India",
+      businessAddress: "76 Laxminagar Main Road, Tiruppur 641 602, Tamil Nadu, India",
       whatsappNumber: "917339478996",
       supportEmail: "houseofparuthi@gmail.com",
       sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF74AI53C07B9YrPYiT_RkQeFndjemz6o2g_cL7jDfqfmY-k-hJuFtKjGRtvvvn31sSFri8NyByKRE/pub?output=csv",
@@ -1566,7 +1568,7 @@
         const isAdults = c === "Adults";
         const isCustom = c === "Custom";
         const label = isAdults ? "Adults · Coming Soon" : c;
-        return `<button type="button" class="cat-pill ${c === activeCategory ? "active" : ""}" ${isAdults ? 'aria-disabled="true" title="Coming Soon"' : `onclick="setCategory('${c}')"`}>${label}</button>`;
+        return `<button type="button" class="cat-pill ${c === activeCategory ? "active" : ""}" data-cat="${c}" ${isAdults ? 'aria-disabled="true" title="Coming Soon"' : `onclick="setCategory('${c}')"`}>${label}</button>`;
       }).join("");
     }
 
