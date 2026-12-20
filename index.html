@@ -438,13 +438,16 @@
       box-shadow: var(--shadow-soft);
       transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
-    .category-filter-stack { display:flex; flex-direction:column; gap:8px; width:100%; }
-    .subcategory-pills { padding-left:10px; border-left:2px solid var(--gold); }
+    .category-filter-stack { display:flex; flex-direction:column; gap:7px; width:100%; min-width:0; }
+    .category-pills { display:flex; flex-wrap:nowrap; gap:7px; width:100%; overflow-x:auto; overflow-y:hidden; padding:2px 1px 7px; white-space:nowrap; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+    .category-pills .cat-pill { flex:0 0 auto; white-space:nowrap; }
+    .subcategory-pills { padding-left:0; border-left:0; }
     .product-body-compact { padding:10px 12px 12px; gap:4px; }
     .product-body-compact .product-title { font-size:1.08rem; margin:0; }
-    .product-body-compact .price-row { margin:0 0 4px; }
-    .card-action-icons { display:flex; align-items:center; gap:8px; }
-    .add-cart-icon { width:42px; min-width:42px; height:40px; padding:8px; display:grid; place-items:center; }
+    .product-body-compact .price-row { margin:0; }
+    .product-price-row { display:flex; align-items:center; gap:8px; min-height:36px; }
+    .product-price-row .add-cart-icon { margin-left:auto; }
+    .add-cart-icon { width:36px; min-width:36px; height:34px; padding:6px; display:grid; place-items:center; border-radius:50%; }
     .add-cart-icon svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
     .card-action-icons .buy-now-btn { flex:1; }
     .product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(158, 11, 75, 0.14); border-color: rgba(212, 175, 55, 0.75); }
@@ -677,9 +680,11 @@
     .custom-step-actions { display:flex; justify-content:space-between; gap:10px; margin-top:18px; }
     .custom-step-actions button { border:1px solid var(--magenta); border-radius:999px; padding:10px 20px; background:#fff; color:var(--magenta); font-weight:700; cursor:pointer; }
     .custom-step-actions .primary { background:var(--magenta); color:#fff; }
-    .custom-cut-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,auto); grid-auto-flow:column; grid-auto-columns:calc((100% - 24px)/3); gap:12px; overflow-x:auto; overflow-y:hidden; padding:4px 2px 12px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; }
-    .custom-cut-grid .custom-reference-option { width:100%; scroll-snap-align:start; }
-    @media(max-width:640px){ .custom-reference-grid{grid-template-columns:repeat(3,minmax(0,1fr));} .custom-reference-option img{width:68px;height:68px;} }
+    .custom-cut-grid { display:flex; gap:12px; width:100%; overflow-x:auto; overflow-y:hidden; padding:4px 2px 12px; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+    .custom-cut-page { flex:0 0 100%; min-width:100%; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,auto); gap:10px; scroll-snap-align:start; }
+    .custom-cut-page .custom-reference-option { width:100%; min-width:0; padding:7px 3px; }
+    .custom-cut-page .custom-reference-option img { width:clamp(48px,15vw,68px); height:clamp(48px,15vw,68px); }
+    @media(max-width:640px){ .custom-reference-grid:not(.custom-cut-grid){grid-template-columns:repeat(3,minmax(0,1fr));} .custom-reference-option img{width:68px;height:68px;} .custom-modal{padding:14px;} }
 
 
     .choose-box {
@@ -933,36 +938,13 @@
         </div>
       </div>
 
-      <div class="hero-copy"><h1>Simple Edition, Tiny Tradition</h1></div>
+      
     </div>
   </section>
 
   <section class="custom-highlight-section" id="customised-collections">
     <div class="custom-highlight-box">
-      <div class="custom-highlight-top">
-        <div>
-          
-          <h2>Customised</h2>
-
-        </div>
-
-        <div class="globe-origin-card">
-          <div class="globe-icon-circle" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>
-              <line x1="8" y1="2" x2="8" y2="18"></line>
-              <line x1="16" y1="6" x2="16" y2="22"></line>
-            </svg>
-          </div>
-          <div>
-            <div style="font-size:0.86rem;font-weight:700;color:var(--magenta-dark);">Tiruppur to the Globe</div>
-            <div style="font-size:0.78rem;color:var(--text-muted);">Affordable premium cotton • Delivering across the globe</div>
-          </div>
-        </div>
-      </div>
-
       <div class="custom-choice-panel">
-        <h3 class="custom-choice-heading">FAB • CUT • FIT</h3>
         <div class="custom-bottom-bar"><button type="button" class="btn-whatsapp-hero" onclick="openCustomSelection()">Start Custom Selection</button></div>
       </div>
       <div class="custom-modal-backdrop" id="customSelectionModal" role="dialog" aria-modal="true" aria-label="Custom order selections" onclick="if(event.target===this)closeCustomSelection()">
@@ -992,10 +974,6 @@
 
 
   <section class="catalog-section" id="collection">
-    <div class="section-header">
-      <div><h2>Collection</h2></div>
-    </div>
-
     <div class="filter-bar">
       <div class="category-filter-stack">
         <div class="category-pills" id="categoryPills"><button type="button" class="cat-pill active" data-cat="All">All</button></div>
@@ -1544,7 +1522,7 @@
       const subs = activeCategory === "All" ? [] : [...new Set(products.filter(p => (p.main_category || p.category) === activeCategory).map(p => p.sub_category).filter(Boolean))];
       if (subWrap) {
         subWrap.hidden = !subs.length;
-        subWrap.innerHTML = ["All", ...subs].map(c => `<button type="button" class="cat-pill ${c === activeSubCategory ? "active" : ""}" onclick="setSubCategory('${String(c).replace(/'/g, "\\'")}')">${c === "All" ? "All" : escapeHtml(c)}</button>`).join("");
+        subWrap.innerHTML = subs.map(c => `<button type="button" class="cat-pill ${c === activeSubCategory ? "active" : ""}" onclick="setSubCategory('${String(c).replace(/'/g, "\'")}')">${escapeHtml(c)}</button>`).join("");
       }
     }
 
@@ -1556,9 +1534,9 @@
     }
 
     function setSubCategory(cat) {
-      activeSubCategory = cat;
+      activeSubCategory = (activeSubCategory === cat) ? "All" : cat;
       const subWrap = document.getElementById("subcategoryPills");
-      if (subWrap) subWrap.querySelectorAll(".cat-pill").forEach(button => button.classList.toggle("active", button.textContent === cat));
+      if (subWrap) subWrap.querySelectorAll(".cat-pill").forEach(button => button.classList.toggle("active", button.textContent === activeSubCategory));
       renderProducts();
     }
 
@@ -1623,12 +1601,10 @@
             </div>
             <div class="product-body product-body-compact">
               <h3 class="product-title">${p.name}</h3>
-              <div class="price-row"><span class="price-now">₹${info.price.toLocaleString("en-IN")}</span>${hasDisc ? `<span class="price-old">₹${info.original_price.toLocaleString("en-IN")}</span>` : ""}</div>
-              <div class="card-action-group card-action-icons">
+              <div class="price-row product-price-row"><span class="price-now">₹${info.price.toLocaleString("en-IN")}</span>${hasDisc ? `<span class="price-old">₹${info.original_price.toLocaleString("en-IN")}</span>` : ""}
                 <button type="button" class="add-cart-btn add-cart-icon ${soldOut ? "out-of-stock-btn" : ""}" ${soldOut ? "disabled" : ""} onclick="addToCart('${p.id}', this)" aria-label="Add to bag" title="Add to bag">
                   ${soldOut ? "×" : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><path d="M3 6h18M16 10a4 4 0 0 1-8 0"></path><path d="M12 12v6m-3-3h6"></path></svg>`}
                 </button>
-                ${soldOut ? "" : `<button type="button" class="buy-now-btn" onclick="buyNow('${p.id}', false)">Buy Now</button>`}
               </div>
             </div>
           </article>
@@ -1934,10 +1910,12 @@
         btnEl.classList.remove("cotton-burst");
         void btnEl.offsetWidth;
         btnEl.classList.add("cotton-burst", "added-state");
-        btnEl.textContent = `✓ Added (${sz})`;
+        btnEl.innerHTML = "✓";
+        btnEl.setAttribute("aria-label", `Added size ${sz}`);
         setTimeout(() => {
           btnEl.classList.remove("added-state", "cotton-burst");
-          btnEl.textContent = "Add to Bag";
+          btnEl.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><path d="M3 6h18M16 10a4 4 0 0 1-8 0"></path><path d="M12 12v6m-3-3h6"></path></svg>`;
+          btnEl.setAttribute("aria-label", "Add to bag");
           if (closeZoom) closeAllOverlays();
         }, 650);
       }
@@ -2312,9 +2290,11 @@
       const available = products.filter(product => !isAllOos(product) && product.image && product.image !== LOGO_IMAGE_SRC);
       window.customCutProducts = available;
       if (!available.length) { el.innerHTML = '<p class="custom-empty-note">No in-stock product designs with a primary image are currently available.</p>'; return; }
-      el.innerHTML = available.map((product, index) => `<button type="button" class="custom-reference-option ${selectedCustomCut === product.style_id ? "selected" : ""}" aria-pressed="${selectedCustomCut === product.style_id}" onclick="selectCustomCut(${index})"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy"><span>${escapeHtml(product.style_id)}</span></button>`).join("");
+      const pages = [];
+      for (let i = 0; i < available.length; i += 9) pages.push(available.slice(i, i + 9));
+      el.innerHTML = pages.map((page, pageIndex) => `<div class="custom-cut-page" aria-label="CUT designs ${pageIndex * 9 + 1} to ${Math.min((pageIndex + 1) * 9, available.length)}">${page.map(product => { const index = available.indexOf(product); return `<button type="button" class="custom-reference-option ${selectedCustomCut === product.style_id ? "selected" : ""}" aria-pressed="${selectedCustomCut === product.style_id}" onclick="selectCustomCut(${index})"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy"><span>${escapeHtml(product.style_id)}</span></button>`; }).join("")}</div>`).join("");
     }
-    function selectCustomCut(index) { const list = window.customCutProducts || []; selectedCustomCut = list[index] ? list[index].style_id : null; renderCustomCutOptions(); }
+    function selectCustomCut(index) { const list = window.customCutProducts || []; const el = document.getElementById("customCutGrid"); const scrollLeft = el ? el.scrollLeft : 0; selectedCustomCut = list[index] ? list[index].style_id : null; renderCustomCutOptions(); const refreshed = document.getElementById("customCutGrid"); if (refreshed) refreshed.scrollLeft = scrollLeft; }
     function selectCustomFit(size) {
       selectedCustomFit = ["1–2Y", "2–3Y", "4–5Y", "6–7Y", "9–10Y", "XS", "S", "M", "L", "XL", "XXL"].includes(size) ? size : "";
       document.querySelectorAll(".custom-fit-option").forEach(button => { const active = button.dataset.fit === selectedCustomFit; button.classList.toggle("selected", active); button.setAttribute("aria-pressed", String(active)); });
