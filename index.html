@@ -376,20 +376,14 @@
     .section-header h2 { font-size: clamp(1.85rem, 3.6vw, 2.5rem); color: var(--magenta-dark); }
 
     .filter-bar {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 12px;
-      background: var(--white);
-      padding: 12px 14px;
-      border-radius: var(--radius-lg);
-      border: 1px solid var(--border-soft);
-      margin-bottom: 22px;
-      box-shadow: var(--shadow-soft);
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+      background:transparent; padding:4px 0; border:0; border-radius:0;
+      margin-bottom:18px; box-shadow:none; min-width:0;
     }
     .choose-own-btn { justify-self:end; align-self:center; min-height:44px; padding:10px 18px; border:0; border-radius:999px; background:#168653; color:#fff; font-weight:700; font-size:.9rem; cursor:pointer; box-shadow:0 4px 12px rgba(22,134,83,.18); }
     .choose-own-btn:hover { background:#116b42; }
-    .category-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .category-pills { display:flex; flex-wrap:nowrap; align-items:center; gap:6px; min-width:0; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
+    .category-pills::-webkit-scrollbar { display:none; }
     .cat-pill {
       border: 1px solid var(--border-soft);
       background: var(--bg-cream);
@@ -402,9 +396,9 @@
     }
     .cat-pill.active, .cat-pill:hover { background: var(--magenta); color: var(--white); border-color: var(--gold); }
 
-    .filter-controls-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .filter-controls-right { display:flex; align-items:center; gap:6px; flex:0 0 auto; flex-wrap:nowrap; }
     .sort-select {
-      padding: 6px 9px;
+      padding: 4px 6px; width:76px; max-width:76px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-soft);
       font-family: inherit;
@@ -416,7 +410,7 @@
     }
     .search-box { position: relative; width: 220px; }
     .search-box-collapsed { display:none; }
-    .search-icon-btn { width:34px;height:34px;border:1px solid var(--border-soft);border-radius:50%;background:var(--bg-cream);color:var(--magenta-dark);font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center; }
+    .search-icon-btn { width:30px;height:30px;border:1px solid var(--border-soft);border-radius:50%;background:var(--bg-cream);color:var(--magenta-dark);font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center; }
     .search-box.search-box-open { display:block; }
     .search-box input {
       width: 100%;
@@ -728,13 +722,27 @@
     .use-saved-details-btn:hover { background:var(--magenta-soft); }
 
     footer { background: var(--magenta-dark); color: #FCE8F0; padding: 36px 16px 26px; width: 100%; border-top: 2px solid var(--gold); }
+
+    .buy-size-overlay { position:fixed; inset:0; z-index:190; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(35,18,27,.58); }
+    .buy-size-overlay.open { display:flex; }
+    .buy-size-dialog { width:min(360px,100%); background:#fffaf5; border:1px solid var(--gold); border-radius:18px; padding:22px 18px 18px; box-shadow:0 18px 55px rgba(0,0,0,.22); position:relative; text-align:center; }
+    .buy-size-dialog h3 { margin:0 28px 5px; color:var(--magenta-dark); font-size:1.2rem; }
+    .buy-size-dialog p { margin:0 0 14px; color:var(--text-muted); font-size:.82rem; }
+    .buy-size-close { position:absolute; right:10px; top:8px; border:0; background:transparent; font-size:1.5rem; color:var(--magenta-dark); cursor:pointer; }
+    .buy-size-options { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:16px; }
+    .buy-size-options button { min-width:54px; padding:9px 12px; border:1px solid var(--border-soft); border-radius:999px; background:#fff; color:var(--text-dark); font-weight:700; cursor:pointer; }
+    .buy-size-options button.selected { background:var(--magenta); border-color:var(--gold); color:#fff; }
+    .buy-size-options button:disabled { opacity:.35; text-decoration:line-through; cursor:not-allowed; }
+    .buy-size-confirm { width:100%; border:0; border-radius:999px; padding:11px 16px; background:var(--magenta); color:#fff; font-weight:700; cursor:pointer; }
+    .buy-size-confirm:disabled { opacity:.45; cursor:not-allowed; }
+
     .why-choose-image { display:block; width:100%; height:auto; max-width:100%; }
     .choose-section { max-width:1220px; margin:24px auto; padding:0 16px; }
-    .footer-inner { max-width: 1220px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px; padding-bottom: 22px; border-bottom: 1px solid rgba(243, 229, 171, 0.22); }
-    .footer-brand { display: flex; align-items: center; gap: 12px; }
+    .footer-inner { max-width:1220px; margin:0 auto; display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-start; flex-wrap:nowrap; gap:10px; padding-bottom:12px; border-bottom:1px solid rgba(243,229,171,.22); }
+    .footer-brand { display:flex; align-items:center; gap:10px; }
     .footer-logo-badge { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--gold); background: var(--bg-blush); flex-shrink: 0; }
     .footer-logo-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .footer-brand h3 { font-size: 1.7rem; color: var(--gold-light); letter-spacing: 0.06em; line-height: 1.1; }
+    .footer-brand h3 { font-size: 1.35rem; color: var(--gold-light); letter-spacing: 0.06em; line-height: 1.1; }
     .footer-vertical-menu { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
     .footer-vertical-menu button.footer-link-btn {
       background: none; border: none; padding: 0; font-family: inherit; color: var(--white);
@@ -744,9 +752,9 @@
     .footer-social-icons { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; }
     .home-contact-strip { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 22px; padding:9px 14px; background:#fff; border-bottom:1px solid var(--border-soft); color:var(--magenta-dark); font-size:.78rem; font-weight:600; }
     .home-contact-strip a { color:inherit; text-decoration:none; }
-    .footer-contact-details { margin-top:8px; font-size:.82rem; line-height:1.7; }
+    .footer-contact-details { margin-top:5px; font-size:.76rem; line-height:1.45; }
     .footer-contact-details a { color:#FCE8F0; text-decoration:none; }
-    .copyright { max-width: 1220px; margin: 18px auto 0; font-size: 0.8rem; color: rgba(255, 255, 255, 0.72); text-align: center; }
+    .copyright { max-width: 1220px; margin: 10px auto 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.72); text-align: center; }
 
     .policy-page-view {
       position: fixed; inset: 0; z-index: 150; background: var(--bg-cream);
@@ -874,12 +882,12 @@
       .hero-banner-slide img { height: auto; max-height: none; object-fit: contain; }
       .fcf-grid { grid-template-columns: 1fr; }
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .filter-bar { grid-template-columns:minmax(0,1fr) auto; gap:8px; padding:10px; }
-      .category-filter-stack { grid-column:1 / -1; }
-      .category-pills { flex-wrap:wrap; white-space:normal; overflow:visible; }
-      .choose-own-btn { grid-column:2; grid-row:2; padding:9px 12px; min-height:38px; font-size:.78rem; }
-      .filter-controls-right { grid-column:1 / -1; width:100%; }
-      .filter-controls-right .search-box { flex:1; width:auto; }
+      .filter-bar { display:flex; flex-wrap:nowrap; gap:6px; padding:3px 0; overflow:visible; }
+      .category-filter-stack { flex:1 1 auto; min-width:0; }
+      .category-pills { flex-wrap:nowrap; white-space:nowrap; overflow-x:auto; }
+      .cat-pill { padding:5px 8px; font-size:.65rem; }
+      .filter-controls-right { flex:0 0 auto; width:auto; }
+      .filter-controls-right .search-box { position:absolute; right:16px; top:100%; z-index:20; width:min(220px,65vw); }
       .card-action-group { grid-template-columns: 1fr; gap: 5px; }
     }
     @media (max-width: 680px) {
@@ -909,8 +917,8 @@
     <div class="top-bar-inner">
       <div class="ticker-viewport" aria-label="Store Announcements">
         <div class="ticker-track">
-          <span class="ticker-item" id="tickerTextA">DELIVERY ₹70 | FREE DELIVERY ABOVE ₹1,499 | HAKOBA FAB</span>
-          <span class="ticker-item" id="tickerTextB" aria-hidden="true">DELIVERY ₹70 | FREE DELIVERY ABOVE ₹1,499 | HAKOBA FAB</span>
+          <span class="ticker-item" id="tickerTextA">HAKOBA FAB | DELIVERY ₹70 | FREE DELIVERY ABOVE ₹1,499</span>
+          <span class="ticker-item" id="tickerTextB" aria-hidden="true">HAKOBA FAB | DELIVERY ₹70 | FREE DELIVERY ABOVE ₹1,499</span>
         </div>
       </div>
       <div class="top-social">
@@ -974,10 +982,6 @@
       
     </div>
   </section>
-  <div class="home-contact-strip" aria-label="PARUTHI contact details">
-    <span>Call / WhatsApp: <a href="tel:+917339478996">+91 73394 78996</a></span>
-    <span>Email: <a href="mailto:houseofparuthi@gmail.com">houseofparuthi@gmail.com</a></span>
-  </div>
 
     <div class="custom-modal-backdrop" id="customSelectionModal" role="dialog" aria-modal="true" aria-label="Custom order selections" onclick="if(event.target===this)closeCustomSelection()">
       <div class="custom-modal">
@@ -1011,7 +1015,7 @@
       </div>
       <div class="filter-controls-right">
         <select id="sortSelect" class="sort-select" aria-label="Sort products" onchange="renderProducts()">
-          <option value="default">Sort: Featured</option>
+          <option value="default">Sort</option>
           <option value="price-asc">Price: Low to High</option>
           <option value="price-desc">Price: High to Low</option>
           <option value="name-asc">Name: A to Z</option>
@@ -1182,6 +1186,16 @@
       <div class="cart-items" id="favItems"></div>
     </div>
   </aside>
+
+  <div class="buy-size-overlay" id="buySizeOverlay" role="dialog" aria-modal="true" aria-labelledby="buySizeTitle" onclick="if(event.target===this)closeBuySizeModal()">
+    <div class="buy-size-dialog">
+      <button type="button" class="buy-size-close" onclick="closeBuySizeModal()" aria-label="Close">&times;</button>
+      <h3 id="buySizeTitle">Choose Size</h3>
+      <p id="buySizeProductName"></p>
+      <div class="buy-size-options" id="buySizeOptions"></div>
+      <button type="button" class="buy-size-confirm" id="buySizeConfirm" disabled onclick="confirmBuyNowSize()">Add to Cart</button>
+    </div>
+  </div>
 
   <div class="zoom-modal" id="zoomModal" role="dialog" aria-modal="true" aria-labelledby="zoomTitle">
     <div class="zoom-top-bar">
@@ -1549,8 +1563,9 @@
     }
 
     function initCategories() {
-      const fromSheet = [...new Set(products.flatMap(p => [p.main_category, p.sub_category, p.category]).filter(Boolean).map(v => String(v).trim()).filter(Boolean))];
-      const cats = ["All", ...fromSheet.filter((v, i, a) => a.findIndex(x => x.toLowerCase() === v.toLowerCase()) === i)];
+      const available = products.flatMap(p => [p.main_category, p.sub_category, p.category]).filter(Boolean).map(v => String(v).trim().toLowerCase());
+      const desired = ["All", "Kiddos", "Girls", "Boys"];
+      const cats = desired.filter(c => c === "All" || available.includes(c.toLowerCase()) || (c === "Kiddos" && available.some(v => ["kids","children","child"].includes(v))));
       const wrap = document.getElementById("categoryPills");
       if (!wrap) return;
       wrap.innerHTML = cats.map(c => `<button type="button" class="cat-pill ${c === activeCategory ? "active" : ""}" onclick="setCategory('${c}')">${c}</button>`).join("");
@@ -1957,21 +1972,39 @@
     }
 
     let pendingBuyNowProductId = null;
-    function buyNow(pid, inModal = false) {
+    let pendingBuyNowSize = null;
+    function buyNow(pid) {
       const p = products.find(x => x.id === pid);
-      if (!p) return;
-      const sz = selectedSizes[pid];
-      if (!sz || isSizeOos(p, sz)) {
-        pendingBuyNowProductId = pid;
-        openZoomModal(pid);
-        showSizeMsg(pid, "Please select a size to continue to your bag.", true);
-        return;
-      }
-      const key = `${p.style_id}__${sz}`;
-      if (!cart.some(i => i.key === key)) {
-        if (!addToCart(pid, null, false)) return;
-      }
+      if (!p || isAllOos(p)) return;
+      pendingBuyNowProductId = pid;
+      pendingBuyNowSize = null;
+      document.getElementById("buySizeProductName").textContent = p.name;
+      document.getElementById("buySizeOptions").innerHTML = p.sizes.map(sz => {
+        const oos = isSizeOos(p, sz);
+        return `<button type="button" ${oos ? "disabled" : ""} onclick="selectBuyNowSize('${pid}', '${String(sz).replace(/'/g,"\\'")}')">${sz}</button>`;
+      }).join("");
+      document.getElementById("buySizeConfirm").disabled = true;
+      document.getElementById("buySizeOverlay").classList.add("open");
+    }
+    function selectBuyNowSize(pid, sz) {
+      const p = products.find(x => x.id === pid);
+      if (!p || isSizeOos(p, sz)) return;
+      pendingBuyNowSize = sz;
+      document.querySelectorAll("#buySizeOptions button").forEach(b => b.classList.toggle("selected", b.textContent === sz));
+      document.getElementById("buySizeConfirm").disabled = false;
+    }
+    function closeBuySizeModal() {
+      document.getElementById("buySizeOverlay")?.classList.remove("open");
+      pendingBuyNowProductId = null; pendingBuyNowSize = null;
+    }
+    function confirmBuyNowSize() {
+      const pid = pendingBuyNowProductId, sz = pendingBuyNowSize;
+      const p = products.find(x => x.id === pid);
+      if (!p || !sz) return;
+      selectedSizes[pid] = sz;
+      if (!addToCart(pid, null, false)) return;
       logCartActivity("Buy Now Clicked");
+      closeBuySizeModal();
       toggleCart(true);
     }
 
