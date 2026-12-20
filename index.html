@@ -275,15 +275,13 @@
     .hero-banner-dot.active { background: var(--gold-light); transform: scale(1.2); }
     .hero-banner-link { display:block; width:100%; height:100%; position:relative; color:inherit; text-decoration:none; cursor:pointer; }
     .hero-banner-link:focus-visible { outline:3px solid var(--gold); outline-offset:-5px; }
-    .hero-copy-overlay { position:absolute; left:5%; bottom:9%; z-index:2; max-width:min(520px,88%); padding:14px 18px; border-radius:16px; background:rgba(255,250,247,.88); box-shadow:0 5px 22px rgba(60,20,35,.12); pointer-events:none; }
-    .hero-copy-overlay strong { display:block; color:var(--magenta-dark); font-family:Georgia,serif; font-size:clamp(1.05rem,2.3vw,1.8rem); line-height:1.2; }
-    .hero-copy-overlay span { display:inline-block; margin-top:8px; padding:8px 17px; border-radius:999px; background:var(--magenta); color:#fff; font-size:.85rem; font-weight:700; }
+    
     .custom-below-collection { max-width:1220px; margin:0 auto 28px; padding:0 16px; }
     .custom-highlight-card { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 24px; border:1px solid #9bc9a8; border-radius:20px; background:linear-gradient(120deg,#edf8ef,#dff1e4); box-shadow:0 8px 24px rgba(30,110,65,.10); }
     .custom-highlight-card h2 { color:#176b43; font-size:clamp(1.25rem,2.4vw,1.8rem); margin:0 0 4px; }
     .custom-highlight-card p { color:#38664b; margin:0; font-size:.9rem; }
     .custom-highlight-card .choose-own-btn { flex:0 0 auto; padding:12px 22px; }
-    @media(max-width:680px){ .hero-copy-overlay{left:4%;bottom:8%;padding:9px 11px;max-width:92%;} .hero-copy-overlay span{font-size:.72rem;padding:6px 12px;margin-top:5px;} .custom-highlight-card{align-items:flex-start;flex-direction:column;padding:16px;} .custom-highlight-card .choose-own-btn{width:100%;} }
+    @media(max-width:680px){ .custom-highlight-card{align-items:flex-start;flex-direction:column;padding:16px;} .custom-highlight-card .choose-own-btn{width:100%;} }
 
     .hero-copy { text-align: center; max-width: 780px; margin: 0 auto; }
     .hero-pill {
@@ -398,7 +396,7 @@
       color: var(--text-dark);
       padding: 6px 13px;
       border-radius: var(--radius-pill);
-      font-size: 0.82rem;
+      font-size: 0.72rem;
       font-weight: 500;
       cursor: pointer;
     }
@@ -406,17 +404,20 @@
 
     .filter-controls-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .sort-select {
-      padding: 8px 12px;
+      padding: 6px 9px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-soft);
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--text-dark);
       background: var(--bg-cream);
       cursor: pointer;
     }
     .search-box { position: relative; width: 220px; }
+    .search-box-collapsed { display:none; }
+    .search-icon-btn { width:34px;height:34px;border:1px solid var(--border-soft);border-radius:50%;background:var(--bg-cream);color:var(--magenta-dark);font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center; }
+    .search-box.search-box-open { display:block; }
     .search-box input {
       width: 100%;
       padding: 8px 14px;
@@ -455,7 +456,7 @@
     .category-pills .cat-pill { flex:0 0 auto; white-space:nowrap; }
     .subcategory-pills { padding-left:0; border-left:0; }
     .product-body-compact { padding:10px 12px 12px; gap:4px; }
-    .product-body-compact .product-title { font-size:1.08rem; margin:0; }
+    .product-body-compact .product-title { font-size:1rem; margin:0; }
     .product-body-compact .price-row { margin:0; }
     .product-price-row { display:flex; align-items:center; gap:8px; min-height:36px; }
     .product-price-row .add-cart-icon { margin-left:auto; }
@@ -722,11 +723,13 @@
     .choose-card-copy strong { display:block; color:var(--magenta-dark); font-size:.92rem; margin-bottom:4px; }
     .choose-card-copy span { display:block; font-size:.79rem; line-height:1.5; color:#66545B; font-weight:500; }
     .saved-details-row { display:flex; justify-content:flex-end; margin:0 0 8px; }
-    .use-saved-details-btn { border:1px solid var(--magenta); color:var(--magenta); background:#fff; border-radius:var(--radius-pill); padding:7px 12px; font:700 .75rem 'Plus Jakarta Sans',sans-serif; cursor:pointer; }
+    .use-saved-details-btn { font-size:.68rem; padding:4px 9px; min-height:26px; border:1px solid var(--magenta); color:var(--magenta); background:#fff; border-radius:var(--radius-pill); font:700 .68rem 'Plus Jakarta Sans',sans-serif; cursor:pointer; }
     .use-saved-details-btn[hidden] { display:none !important; }
     .use-saved-details-btn:hover { background:var(--magenta-soft); }
 
     footer { background: var(--magenta-dark); color: #FCE8F0; padding: 36px 16px 26px; width: 100%; border-top: 2px solid var(--gold); }
+    .why-choose-image { display:block; width:100%; height:auto; max-width:100%; }
+    .choose-section { max-width:1220px; margin:24px auto; padding:0 16px; }
     .footer-inner { max-width: 1220px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px; padding-bottom: 22px; border-bottom: 1px solid rgba(243, 229, 171, 0.22); }
     .footer-brand { display: flex; align-items: center; gap: 12px; }
     .footer-logo-badge { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--gold); background: var(--bg-blush); flex-shrink: 0; }
@@ -739,6 +742,10 @@
     }
     .footer-vertical-menu button.footer-link-btn:hover { color: var(--gold-light); text-decoration: underline; }
     .footer-social-icons { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; }
+    .home-contact-strip { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 22px; padding:9px 14px; background:#fff; border-bottom:1px solid var(--border-soft); color:var(--magenta-dark); font-size:.78rem; font-weight:600; }
+    .home-contact-strip a { color:inherit; text-decoration:none; }
+    .footer-contact-details { margin-top:8px; font-size:.82rem; line-height:1.7; }
+    .footer-contact-details a { color:#FCE8F0; text-decoration:none; }
     .copyright { max-width: 1220px; margin: 18px auto 0; font-size: 0.8rem; color: rgba(255, 255, 255, 0.72); text-align: center; }
 
     .policy-page-view {
@@ -893,6 +900,7 @@
         text-align: center;
       }
     }
+    .why-choose-image { display:block; width:100%; height:auto; max-width:900px; margin:0 auto; border-radius:12px; }
   </style>
 </head>
 <body>
@@ -901,8 +909,8 @@
     <div class="top-bar-inner">
       <div class="ticker-viewport" aria-label="Store Announcements">
         <div class="ticker-track">
-          <span class="ticker-item" id="tickerTextA">DELIVERY ₹70 | FREE DELIVERY ABOVE ₹1,499 | ONLINE PAYMENT ONLY</span>
-          <span class="ticker-item" id="tickerTextB" aria-hidden="true">DELIVERY ₹70 | FREE DELIVERY ABOVE ₹1,499 | ONLINE PAYMENT ONLY</span>
+          <span class="ticker-item" id="tickerTextA">DELIVERY ₹70 | FREE DELIVERY ABOVE ₹1,499 | HAKOBA FAB</span>
+          <span class="ticker-item" id="tickerTextB" aria-hidden="true">DELIVERY ₹70 | FREE DELIVERY ABOVE ₹1,499 | HAKOBA FAB</span>
         </div>
       </div>
       <div class="top-social">
@@ -958,7 +966,6 @@
           <div class="hero-banner-slide">
             <a class="hero-banner-link" href="#collection" onclick="event.preventDefault();document.getElementById('collection').scrollIntoView({behavior:'smooth',block:'start'});">
               <img id="heroBannerFallbackImg" src="Herobanner.webp" alt="PARUTHI premium breathable Hakoba fabric cotton collection" fetchpriority="high" decoding="async" />
-              <span class="hero-copy-overlay"><strong>Premium Breathable Hakoba Fabric Cotton</strong><span>Shop Now</span></span>
             </a>
           </div>
         </div>
@@ -967,6 +974,10 @@
       
     </div>
   </section>
+  <div class="home-contact-strip" aria-label="PARUTHI contact details">
+    <span>Call / WhatsApp: <a href="tel:+917339478996">+91 73394 78996</a></span>
+    <span>Email: <a href="mailto:houseofparuthi@gmail.com">houseofparuthi@gmail.com</a></span>
+  </div>
 
     <div class="custom-modal-backdrop" id="customSelectionModal" role="dialog" aria-modal="true" aria-label="Custom order selections" onclick="if(event.target===this)closeCustomSelection()">
       <div class="custom-modal">
@@ -1005,7 +1016,8 @@
           <option value="price-desc">Price: High to Low</option>
           <option value="name-asc">Name: A to Z</option>
         </select>
-        <div class="search-box">
+        <button type="button" class="search-icon-btn" id="searchToggleBtn" aria-label="Search products" title="Search products" onclick="toggleProductSearch()">⌕</button>
+        <div class="search-box search-box-collapsed" id="searchBoxWrap">
           <input type="search" id="searchInput" placeholder="Search styles or ID..." oninput="renderProducts()" />
         </div>
       </div>
@@ -1029,21 +1041,8 @@
 
 
 
-  <section class="choose-section" id="choose-us">
-    <div class="choose-box">
-      <div class="choose-header">
-        <h2>Why Choose PARUTHI</h2>
-        <span class="choose-tagline">Simple Edition • Tiny Tradition</span>
-      </div>
-      <div class="choose-list-grid">
-        <div class="choose-pill-card"><span class="choose-check">✦</span><div class="choose-card-copy"><strong>Premium Cotton</strong><span>Thoughtfully selected cotton for everyday comfort.</span></div></div>
-        <div class="choose-pill-card"><span class="choose-check">♡</span><div class="choose-card-copy"><strong>Comfort in Every Thread</strong><span>Soft-feel clothing designed for easy movement and everyday wear.</span></div></div>
-        <div class="choose-pill-card"><span class="choose-check">❖</span><div class="choose-card-copy"><strong>Tradition Meets Modern Style</strong><span>Timeless inspiration with a simple, contemporary touch.</span></div></div>
-        <div class="choose-pill-card"><span class="choose-check">✓</span><div class="choose-card-copy"><strong>Made with Care</strong><span>Attention to fabric, stitching and finishing details.</span></div></div>
-        <div class="choose-pill-card"><span class="choose-check">⌂</span><div class="choose-card-copy"><strong>For Every Generation</strong><span>Thoughtful clothing choices for little ones and the whole family.</span></div></div>
-        <div class="choose-pill-card"><span class="choose-check">❀</span><div class="choose-card-copy"><strong>A Thought for Nature</strong><span>Celebrating cotton and encouraging mindful choices.</span></div></div>
-      </div>
-    </div>
+  <section class="choose-section" id="choose-us" aria-label="Why Choose PARUTHI">
+    <img class="why-choose-image" src="Whychoose.webp" alt="Why Choose PARUTHI — benefits for you and nature" loading="lazy" />
   </section>
 
   <footer id="footer-policies">
@@ -1055,7 +1054,8 @@
         <div>
           <h3>PARUTHI</h3>
           <p style="font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;">Simple Edition, Tiny Tradition</p>
-          <p style="font-size: 0.8rem; opacity: 0.9;">Tiruppur, Tamil Nadu, India • Delivering to the Globe</p>
+          <p style="font-size: 0.8rem; opacity: 0.9;">71 Laxminagar Main Road, Tiruppur 641 607 • Delivering to the Globe</p>
+          <div class="footer-contact-details">Phone: <a href="tel:+917339478996">+91 73394 78996</a><br>Email: <a href="mailto:houseofparuthi@gmail.com">houseofparuthi@gmail.com</a></div>
           <div class="footer-social-icons">
             <a id="footerIg" class="brand-social-btn ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
@@ -1139,7 +1139,7 @@
       <div class="cart-items" id="cartItems"></div>
 
       <div class="drawer-footer">
-        <div class="checkout-fields">
+        <div class="checkout-fields" style="display:none">
           <div class="saved-details-row"><button type="button" id="useSavedDetailsBtn" class="use-saved-details-btn" onclick="restoreDeliveryDetails(true)" hidden>Last saved</button></div>
           <input type="text" id="custName" placeholder="Your Full Name *" autocomplete="name" required />
           <input type="tel" id="custPhone" placeholder="10-digit Mobile / WhatsApp Number *" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)" autocomplete="tel-national" required />
@@ -1249,7 +1249,7 @@
 
     const STORE_CONFIG = {
       brandName: "PARUTHI",
-      businessAddress: "Tiruppur, Tamil Nadu, India",
+      businessAddress: "71 Laxminagar Main Road, Tiruppur 641 607, Tamil Nadu, India",
       whatsappNumber: "917339478996",
       supportEmail: "houseofparuthi@gmail.com",
       sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF74AI53C07B9YrPYiT_RkQeFndjemz6o2g_cL7jDfqfmY-k-hJuFtKjGRtvvvn31sSFri8NyByKRE/pub?output=csv",
@@ -1516,7 +1516,7 @@
       if (!track) return;
       const resolved = urls.map(resolveImage);
       track.innerHTML = resolved.map((src, i) => `
-        <div class="hero-banner-slide"><a class="hero-banner-link" href="#collection" onclick="event.preventDefault();document.getElementById('collection').scrollIntoView({behavior:'smooth',block:'start'});"><img src="${src}" alt="PARUTHI premium breathable Hakoba fabric cotton banner ${i + 1}" /><span class="hero-copy-overlay"><strong>Premium Breathable Hakoba Fabric Cotton</strong><span>Shop Now</span></span></a></div>
+        <div class="hero-banner-slide"><a class="hero-banner-link" href="#collection" onclick="event.preventDefault();document.getElementById('collection').scrollIntoView({behavior:'smooth',block:'start'});"><img src="${src}" alt="PARUTHI premium breathable Hakoba fabric cotton banner ${i + 1}" /></a></div>
       `).join("");
       bannerIndex = 0;
       track.style.transform = "translateX(0%)";
@@ -1538,8 +1538,19 @@
       if (dots) dots.querySelectorAll(".hero-banner-dot").forEach((d, idx) => d.classList.toggle("active", idx === i));
     }
 
+    function toggleProductSearch() {
+      const wrap = document.getElementById("searchBoxWrap");
+      const input = document.getElementById("searchInput");
+      if (!wrap || !input) return;
+      const opening = !wrap.classList.contains("search-box-open");
+      wrap.classList.toggle("search-box-open", opening);
+      if (opening) input.focus();
+      else { input.value = ""; renderProducts(); }
+    }
+
     function initCategories() {
-      const cats = ["All", "Kiddos", "Adults", "Kids", "Boys", "Girls", "Womens"];
+      const fromSheet = [...new Set(products.flatMap(p => [p.main_category, p.sub_category, p.category]).filter(Boolean).map(v => String(v).trim()).filter(Boolean))];
+      const cats = ["All", ...fromSheet.filter((v, i, a) => a.findIndex(x => x.toLowerCase() === v.toLowerCase()) === i)];
       const wrap = document.getElementById("categoryPills");
       if (!wrap) return;
       wrap.innerHTML = cats.map(c => `<button type="button" class="cat-pill ${c === activeCategory ? "active" : ""}" onclick="setCategory('${c}')">${c}</button>`).join("");
@@ -1609,9 +1620,6 @@
                 `).join("")}
               </div>
               ${soldOut ? `<span class="badge-tag badge-soldout">Out of Stock</span>` : (discPct > 0 ? `<span class="badge-tag">${discPct}% Off</span>` : "")}
-              <button type="button" class="add-cart-btn add-cart-icon ${soldOut ? "out-of-stock-btn" : ""}" ${soldOut ? "disabled" : ""} onclick="event.stopPropagation();openZoomModal('${p.id}')" aria-label="Choose size and add to bag" title="Choose size and add to bag">
-                ${soldOut ? "×" : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><path d="M3 6h18M16 10a4 4 0 0 1-8 0"></path><path d="M12 12v6m-3-3h6"></path></svg>`}
-              </button>
               ${imgs.length > 1 ? `
                 <div class="slide-dots">
                   ${imgs.map((_, i) => `<button type="button" class="slide-dot ${i === slideIdx ? "active" : ""}" onclick="event.stopPropagation();setCardSlide('${p.id}', ${i})"></button>`).join("")}
@@ -1621,7 +1629,7 @@
             <div class="product-body product-body-compact">
               <h3 class="product-title">${p.name}</h3>
               <div class="price-row product-price-row"><span class="price-now">₹${info.price.toLocaleString("en-IN")}</span>${hasDisc ? `<span class="price-old">₹${info.original_price.toLocaleString("en-IN")}</span>` : ""}
-                <button type="button" class="buy-now-card-btn" ${soldOut ? "disabled" : ""} onclick="openZoomModal('${p.id}')">${soldOut ? "Sold Out" : "Buy Now"}</button>
+                <button type="button" class="buy-now-card-btn" ${soldOut ? "disabled" : ""} onclick="buyNow('${p.id}')">${soldOut ? "Sold Out" : "Buy Now"}</button>
               </div>
             </div>
           </article>
@@ -1760,6 +1768,14 @@
       if (selectedSizes[pid] === sz) delete selectedSizes[pid];
       else selectedSizes[pid] = sz;
       renderProducts();
+      if (pendingBuyNowProductId === pid && selectedSizes[pid]) {
+        pendingBuyNowProductId = null;
+        if (addToCart(pid, null, false)) {
+          closeAllOverlays();
+          toggleCart(true);
+        }
+        return;
+      }
       openZoomModal(pid, 0);
     }
 
@@ -1940,11 +1956,17 @@
       return true;
     }
 
+    let pendingBuyNowProductId = null;
     function buyNow(pid, inModal = false) {
       const p = products.find(x => x.id === pid);
       if (!p) return;
       const sz = selectedSizes[pid];
-      if (!sz || isSizeOos(p, sz)) { showSizeMsg(pid, "Please choose an available size first.", inModal); return; }
+      if (!sz || isSizeOos(p, sz)) {
+        pendingBuyNowProductId = pid;
+        openZoomModal(pid);
+        showSizeMsg(pid, "Please select a size to continue to your bag.", true);
+        return;
+      }
       const key = `${p.style_id}__${sz}`;
       if (!cart.some(i => i.key === key)) {
         if (!addToCart(pid, null, false)) return;
@@ -1973,6 +1995,10 @@
 
     function updateCartUI() {
       const count = cart.reduce((s, i) => s + i.qty, 0);
+      const checkoutFields = document.querySelector(".checkout-fields");
+      const payButton = document.getElementById("onlinePayBtn");
+      if (checkoutFields) checkoutFields.style.display = cart.length ? "grid" : "none";
+      if (payButton) payButton.style.display = cart.length ? "" : "none";
       const countEl = document.getElementById("cartCount");
       if (countEl) countEl.textContent = count;
 
@@ -2350,6 +2376,8 @@
             <ul>
               <li><strong>Origin:</strong> Dispatched from ${STORE_CONFIG.businessAddress}.</li>
               <li><strong>Shipping Charges:</strong> Free shipping above ₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}; ₹${STORE_CONFIG.shippingFlatRate} below ₹${STORE_CONFIG.freeShippingAbove.toLocaleString("en-IN")}.</li>
+              <li><strong>Delivery Timeline:</strong> Delivery may take 7 to 10 days.</li>
+              <li><strong>Payment Methods:</strong> UPI, debit and credit cards, and wallets are accepted through available Razorpay checkout options.</li>
               <li><strong>Delivery Coverage:</strong> Deliveries are available within India and across the globe. International shipping charges and delivery timelines are confirmed based on the destination.</li>
             </ul>
           `
