@@ -367,9 +367,8 @@
     .section-header h2 { font-size: clamp(1.85rem, 3.6vw, 2.5rem); color: var(--magenta-dark); }
 
     .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
       align-items: center;
       gap: 12px;
       background: var(--white);
@@ -379,6 +378,8 @@
       margin-bottom: 22px;
       box-shadow: var(--shadow-soft);
     }
+    .choose-own-btn { justify-self:end; align-self:center; min-height:44px; padding:10px 18px; border:0; border-radius:999px; background:#168653; color:#fff; font-weight:700; font-size:.9rem; cursor:pointer; box-shadow:0 4px 12px rgba(22,134,83,.18); }
+    .choose-own-btn:hover { background:#116b42; }
     .category-pills { display: flex; flex-wrap: wrap; gap: 7px; }
     .cat-pill {
       border: 1px solid var(--border-soft);
@@ -453,6 +454,11 @@
     .product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(158, 11, 75, 0.14); border-color: rgba(212, 175, 55, 0.75); }
 
     .product-img-wrap { position: relative; aspect-ratio: 1 / 1; background: #F6ECEA; overflow: hidden; touch-action: pan-y; }
+    .product-img-wrap .add-cart-icon { position:absolute; top:8px; right:8px; z-index:5; width:30px; min-width:30px; height:30px; padding:5px; border:1px solid #e7a9c2; background:rgba(255,255,255,.94); color:var(--magenta-dark); box-shadow:0 2px 8px rgba(0,0,0,.12); }
+    .product-img-wrap .add-cart-icon svg { width:17px; height:17px; }
+    .product-price-row { display:flex; align-items:center; gap:7px; min-height:36px; }
+    .product-price-row .buy-now-card-btn { margin-left:auto; padding:8px 14px; min-height:34px; border:0; border-radius:999px; background:var(--magenta); color:#fff; font-size:.76rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .product-price-row .buy-now-card-btn:hover { background:var(--magenta-dark); }
     .product-slide-track { display: flex; width: 100%; height: 100%; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
     .product-slide-item { flex: 0 0 100%; width: 100%; height: 100%; cursor: zoom-in; position: relative; }
     .product-slide-item img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.35s ease, transform 0.35s ease; }
@@ -850,6 +856,12 @@
       .hero-banner-slide img { height: auto; max-height: none; object-fit: contain; }
       .fcf-grid { grid-template-columns: 1fr; }
       .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .filter-bar { grid-template-columns:minmax(0,1fr) auto; gap:8px; padding:10px; }
+      .category-filter-stack { grid-column:1 / -1; }
+      .category-pills { flex-wrap:wrap; white-space:normal; overflow:visible; }
+      .choose-own-btn { grid-column:2; grid-row:2; padding:9px 12px; min-height:38px; font-size:.78rem; }
+      .filter-controls-right { grid-column:1 / -1; width:100%; }
+      .filter-controls-right .search-box { flex:1; width:auto; }
       .card-action-group { grid-template-columns: 1fr; gap: 5px; }
     }
     @media (max-width: 680px) {
@@ -942,43 +954,37 @@
     </div>
   </section>
 
-  <section class="custom-highlight-section" id="customised-collections">
-    <div class="custom-highlight-box">
-      <div class="custom-choice-panel">
-        <div class="custom-bottom-bar"><button type="button" class="btn-whatsapp-hero" onclick="openCustomSelection()">Start Custom Selection</button></div>
-      </div>
-      <div class="custom-modal-backdrop" id="customSelectionModal" role="dialog" aria-modal="true" aria-label="Custom order selections" onclick="if(event.target===this)closeCustomSelection()">
-        <div class="custom-modal">
-          <div class="custom-modal-head"><h3 class="custom-choice-heading">Your Custom Order</h3><button type="button" class="custom-modal-close" onclick="closeCustomSelection()" aria-label="Close">&times;</button></div>
-          <div class="custom-progress" id="customProgress">Step 1 of 3 — FAB</div>
-          <section class="custom-step active" id="customStep1"><div class="custom-option-title">FAB — Select Fabric</div><div class="custom-reference-grid" id="customFabGrid"><p class="custom-empty-note">Loading fabric options…</p></div><div class="custom-step-actions"><span></span><button type="button" class="primary" onclick="goCustomStep(2)">Next</button></div></section>
-          <section class="custom-step" id="customStep2"><div class="custom-option-title">CUT — Select Style ID</div><div class="custom-reference-grid custom-cut-grid" id="customCutGrid"><p class="custom-empty-note">Loading in-stock designs…</p></div><div class="custom-step-actions"><button type="button" onclick="goCustomStep(1)">Back</button><button type="button" class="primary" onclick="goCustomStep(3)">Next</button></div></section>
-          <section class="custom-step" id="customStep3"><div class="custom-option-title">FIT — Kids</div><div class="custom-fit-options" id="customFitOptions">
-            <button type="button" class="custom-fit-option" data-fit="1–2Y" aria-pressed="false" onclick="selectCustomFit('1–2Y')">1–2Y</button>
-            <button type="button" class="custom-fit-option" data-fit="2–3Y" aria-pressed="false" onclick="selectCustomFit('2–3Y')">2–3Y</button>
-            <button type="button" class="custom-fit-option" data-fit="4–5Y" aria-pressed="false" onclick="selectCustomFit('4–5Y')">4–5Y</button>
-            <button type="button" class="custom-fit-option" data-fit="6–7Y" aria-pressed="false" onclick="selectCustomFit('6–7Y')">6–7Y</button>
-            <button type="button" class="custom-fit-option" data-fit="9–10Y" aria-pressed="false" onclick="selectCustomFit('9–10Y')">9–10Y</button>
-          </div><div class="custom-option-title" style="margin-top:18px;">FIT — Adults</div><div class="custom-fit-options" id="customAdultFitOptions">
-            <button type="button" class="custom-fit-option" data-fit="XS" aria-pressed="false" onclick="selectCustomFit('XS')">XS</button>
-            <button type="button" class="custom-fit-option" data-fit="S" aria-pressed="false" onclick="selectCustomFit('S')">S</button>
-            <button type="button" class="custom-fit-option" data-fit="M" aria-pressed="false" onclick="selectCustomFit('M')">M</button>
-            <button type="button" class="custom-fit-option" data-fit="L" aria-pressed="false" onclick="selectCustomFit('L')">L</button>
-            <button type="button" class="custom-fit-option" data-fit="XL" aria-pressed="false" onclick="selectCustomFit('XL')">XL</button>
-            <button type="button" class="custom-fit-option" data-fit="XXL" aria-pressed="false" onclick="selectCustomFit('XXL')">XXL</button>
-          </div><div id="customSelectionSummary" class="custom-empty-note"></div><div class="custom-step-actions"><button type="button" onclick="goCustomStep(2)">Back</button><button type="button" class="primary" onclick="openCustomOrderWhatsApp()">WhatsApp Order</button></div></section>
-        </div>
+    <div class="custom-modal-backdrop" id="customSelectionModal" role="dialog" aria-modal="true" aria-label="Custom order selections" onclick="if(event.target===this)closeCustomSelection()">
+      <div class="custom-modal">
+        <div class="custom-modal-head"><h3 class="custom-choice-heading">Choose your Own</h3><button type="button" class="custom-modal-close" onclick="closeCustomSelection()" aria-label="Close">&times;</button></div>
+        <div class="custom-progress" id="customProgress">Step 1 of 3 — FAB</div>
+        <section class="custom-step active" id="customStep1"><div class="custom-option-title">FAB — Select Fabric</div><div class="custom-reference-grid" id="customFabGrid"><p class="custom-empty-note">Loading fabric options…</p></div><div class="custom-step-actions"><span></span><button type="button" class="primary" onclick="goCustomStep(2)">Next</button></div></section>
+        <section class="custom-step" id="customStep2"><div class="custom-option-title">CUT — Select Style ID</div><div class="custom-reference-grid custom-cut-grid" id="customCutGrid"><p class="custom-empty-note">Loading in-stock designs…</p></div><div class="custom-step-actions"><button type="button" onclick="goCustomStep(1)">Back</button><button type="button" class="primary" onclick="goCustomStep(3)">Next</button></div></section>
+        <section class="custom-step" id="customStep3"><div class="custom-option-title">FIT — Kids</div><div class="custom-fit-options" id="customFitOptions">
+          <button type="button" class="custom-fit-option" data-fit="1–2Y" aria-pressed="false" onclick="selectCustomFit('1–2Y')">1–2Y</button>
+          <button type="button" class="custom-fit-option" data-fit="2–3Y" aria-pressed="false" onclick="selectCustomFit('2–3Y')">2–3Y</button>
+          <button type="button" class="custom-fit-option" data-fit="4–5Y" aria-pressed="false" onclick="selectCustomFit('4–5Y')">4–5Y</button>
+          <button type="button" class="custom-fit-option" data-fit="6–7Y" aria-pressed="false" onclick="selectCustomFit('6–7Y')">6–7Y</button>
+          <button type="button" class="custom-fit-option" data-fit="9–10Y" aria-pressed="false" onclick="selectCustomFit('9–10Y')">9–10Y</button>
+        </div><div class="custom-option-title" style="margin-top:18px;">FIT — Adults</div><div class="custom-fit-options" id="customAdultFitOptions">
+          <button type="button" class="custom-fit-option" data-fit="XS" aria-pressed="false" onclick="selectCustomFit('XS')">XS</button>
+          <button type="button" class="custom-fit-option" data-fit="S" aria-pressed="false" onclick="selectCustomFit('S')">S</button>
+          <button type="button" class="custom-fit-option" data-fit="M" aria-pressed="false" onclick="selectCustomFit('M')">M</button>
+          <button type="button" class="custom-fit-option" data-fit="L" aria-pressed="false" onclick="selectCustomFit('L')">L</button>
+          <button type="button" class="custom-fit-option" data-fit="XL" aria-pressed="false" onclick="selectCustomFit('XL')">XL</button>
+          <button type="button" class="custom-fit-option" data-fit="XXL" aria-pressed="false" onclick="selectCustomFit('XXL')">XXL</button>
+        </div><div id="customSelectionSummary" class="custom-empty-note"></div><div class="custom-step-actions"><button type="button" onclick="goCustomStep(2)">Back</button><button type="button" class="primary" onclick="openCustomOrderWhatsApp()">WhatsApp Order</button></div></section>
       </div>
     </div>
+    </div>
   </section>
-
 
   <section class="catalog-section" id="collection">
     <div class="filter-bar">
       <div class="category-filter-stack">
         <div class="category-pills" id="categoryPills"><button type="button" class="cat-pill active" data-cat="All">All</button></div>
-        <div class="category-pills subcategory-pills" id="subcategoryPills" hidden></div>
       </div>
+      <button type="button" class="choose-own-btn" onclick="openCustomSelection()">Choose your Own</button>
       <div class="filter-controls-right">
         <select id="sortSelect" class="sort-select" aria-label="Sort products" onchange="renderProducts()">
           <option value="default">Sort: Featured</option>
@@ -1514,16 +1520,10 @@
     }
 
     function initCategories() {
-      const cats = ["All", ...new Set(products.map(p => p.main_category || p.category).filter(Boolean))];
+      const cats = ["All", "Kiddos", "Adults", "Kids", "Boys", "Girls", "Womens"];
       const wrap = document.getElementById("categoryPills");
-      const subWrap = document.getElementById("subcategoryPills");
       if (!wrap) return;
-      wrap.innerHTML = cats.map(c => `<button type="button" class="cat-pill ${c === activeCategory ? "active" : ""}" onclick="setCategory('${String(c).replace(/'/g, "\\'")}')">${escapeHtml(c)}</button>`).join("");
-      const subs = activeCategory === "All" ? [] : [...new Set(products.filter(p => (p.main_category || p.category) === activeCategory).map(p => p.sub_category).filter(Boolean))];
-      if (subWrap) {
-        subWrap.hidden = !subs.length;
-        subWrap.innerHTML = subs.map(c => `<button type="button" class="cat-pill ${c === activeSubCategory ? "active" : ""}" onclick="setSubCategory('${String(c).replace(/'/g, "\'")}')">${escapeHtml(c)}</button>`).join("");
-      }
+      wrap.innerHTML = cats.map(c => `<button type="button" class="cat-pill ${c === activeCategory ? "active" : ""}" onclick="setCategory('${c}')">${c}</button>`).join("");
     }
 
     function setCategory(cat) {
@@ -1533,12 +1533,7 @@
       renderProducts();
     }
 
-    function setSubCategory(cat) {
-      activeSubCategory = (activeSubCategory === cat) ? "All" : cat;
-      const subWrap = document.getElementById("subcategoryPills");
-      if (subWrap) subWrap.querySelectorAll(".cat-pill").forEach(button => button.classList.toggle("active", button.textContent === activeSubCategory));
-      renderProducts();
-    }
+    function setSubCategory(cat) { /* flat category filters are used; no nested filter */ }
 
     function renderProducts() {
       const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
@@ -1547,7 +1542,9 @@
       if (!grid) return;
 
       let list = products.filter(p => {
-        const matchCat = (activeCategory === "All" || (p.main_category || p.category) === activeCategory) && (activeSubCategory === "All" || p.sub_category === activeSubCategory);
+        const categoryValues = [p.main_category, p.category, p.sub_category, p.gender, p.audience, p.target_group].filter(Boolean).map(v => String(v).trim().toLowerCase());
+        const wanted = activeCategory.toLowerCase();
+        const matchCat = activeCategory === "All" || categoryValues.includes(wanted) || (wanted === "kiddos" && categoryValues.some(v => ["kids", "boys", "girls", "children", "child"].includes(v))) || (wanted === "adults" && categoryValues.some(v => ["womens", "women", "mens", "men", "adult"].includes(v))) || (wanted === "kids" && categoryValues.some(v => ["kiddos", "children", "child"].includes(v))) || (wanted === "womens" && categoryValues.includes("women"));
         const matchQ = !q ||
           p.name.toLowerCase().includes(q) ||
           p.style_id.toLowerCase().includes(q) ||
@@ -1593,6 +1590,9 @@
                 `).join("")}
               </div>
               ${soldOut ? `<span class="badge-tag badge-soldout">Out of Stock</span>` : (discPct > 0 ? `<span class="badge-tag">${discPct}% Off</span>` : "")}
+              <button type="button" class="add-cart-btn add-cart-icon ${soldOut ? "out-of-stock-btn" : ""}" ${soldOut ? "disabled" : ""} onclick="event.stopPropagation();openZoomModal('${p.id}')" aria-label="Choose size and add to bag" title="Choose size and add to bag">
+                ${soldOut ? "×" : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><path d="M3 6h18M16 10a4 4 0 0 1-8 0"></path><path d="M12 12v6m-3-3h6"></path></svg>`}
+              </button>
               ${imgs.length > 1 ? `
                 <div class="slide-dots">
                   ${imgs.map((_, i) => `<button type="button" class="slide-dot ${i === slideIdx ? "active" : ""}" onclick="event.stopPropagation();setCardSlide('${p.id}', ${i})"></button>`).join("")}
@@ -1602,9 +1602,7 @@
             <div class="product-body product-body-compact">
               <h3 class="product-title">${p.name}</h3>
               <div class="price-row product-price-row"><span class="price-now">₹${info.price.toLocaleString("en-IN")}</span>${hasDisc ? `<span class="price-old">₹${info.original_price.toLocaleString("en-IN")}</span>` : ""}
-                <button type="button" class="add-cart-btn add-cart-icon ${soldOut ? "out-of-stock-btn" : ""}" ${soldOut ? "disabled" : ""} onclick="addToCart('${p.id}', this)" aria-label="Add to bag" title="Add to bag">
-                  ${soldOut ? "×" : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><path d="M3 6h18M16 10a4 4 0 0 1-8 0"></path><path d="M12 12v6m-3-3h6"></path></svg>`}
-                </button>
+                <button type="button" class="buy-now-card-btn" ${soldOut ? "disabled" : ""} onclick="openZoomModal('${p.id}')">${soldOut ? "Sold Out" : "Buy Now"}</button>
               </div>
             </div>
           </article>
