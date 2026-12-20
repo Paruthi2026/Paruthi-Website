@@ -947,7 +947,36 @@
     @media (max-width:680px) { .brand-link { gap:6px; } .brand-mini-badge { width:38px; height:38px; } .brand-name { font-size:1.48rem; } .brand-tagline { font-size:.66rem; } .nav-wrap { padding-left:8px; padding-right:8px; } .nav-actions { margin-left:auto; } }
 
     .why-choose-image { display:block; width:100%; height:auto; max-width:900px; margin:0 auto; border-radius:12px; }
-  </style>
+  
+    /* PARUTHI desktop image-fit and brand-colour refinements */
+    .brand-name { text-transform: uppercase; }
+    .hero-banner-stage { height:auto; min-height:0; }
+    .hero-banner-track, .hero-banner-slide { height:auto; }
+    .hero-banner-slide img { width:100%; height:auto; max-height:none; object-fit:contain; object-position:center; }
+    .product-grid { grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); }
+    .product-img-wrap { aspect-ratio: 4 / 5; background:var(--bg-cream); }
+    .product-slide-track, .product-slide-item { height:100%; }
+    .product-slide-item img { object-fit:contain; object-position:center; background:var(--bg-cream); }
+    .zoom-media { background:var(--bg-cream); }
+    .zoom-media img, .zoom-thumb img { object-fit:contain; background:var(--bg-cream); }
+    .zoom-information-heading { color:var(--magenta-dark); font-size:.92rem; margin:12px 0 4px; }
+    .zoom-purchase-sticky { position:sticky; bottom:-18px; z-index:8; margin-top:10px; padding:8px 0 4px; background:rgba(255,255,255,.99); border-top:1px solid var(--border-soft); box-shadow:0 -6px 16px rgba(116,5,53,.05); }
+    .zoom-action-group { padding:4px 0 0; background:transparent; }
+    .choose-own-btn, .cat-pill[data-cat="Custom"], .cat-pill[data-cat="Custom"]:hover { background:var(--magenta); border-color:var(--gold); color:#fff; }
+    .custom-highlight-card { border-color:var(--border-soft); background:linear-gradient(120deg,var(--magenta-soft),var(--bg-cream)); box-shadow:var(--shadow-soft); }
+    .custom-highlight-card h2 { color:var(--magenta-dark); }
+    .custom-highlight-card p { color:var(--text-muted); }
+    @media (min-width:861px) {
+      .hero-banner-stage { height:auto; }
+      .hero-banner-slide img { object-fit:contain; }
+      .product-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px; }
+    }
+    @media (max-width:860px) {
+      .hero-banner-stage, .hero-banner-slide { height:auto; }
+      .hero-banner-slide img { height:auto; object-fit:contain; }
+      .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+</style>
 </head>
 <body>
 
@@ -958,7 +987,7 @@
           <img id="headerLogoImg" src="Paruthilogo.webp" alt="PARUTHI Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />
         </div>
         <div class="brand-title-group">
-          <span class="brand-name">PAruthi</span>
+          <span class="brand-name">PARUTHI</span>
           <span class="brand-tagline">Simple Edition, Tiny Tradition</span>
         </div>
       </a>
@@ -1113,7 +1142,7 @@
             <img id="policyHeaderLogoImg" src="Paruthilogo.webp" alt="PARUTHI Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />
           </div>
           <div class="brand-title-group">
-            <span class="brand-name">PAruthi</span>
+            <span class="brand-name">PARUTHI</span>
             <span class="brand-tagline">Simple Edition, Tiny Tradition</span>
           </div>
         </div>
@@ -1243,27 +1272,19 @@
           <div class="zoom-info-row" id="zoomWashCareRow"><strong>Wash Care</strong><p class="product-desc" id="zoomWashCare"></p></div>
           <p class="product-color-tag" id="zoomColors" style="margin-bottom:8px;"></p>
         </div>
-        <div class="zoom-policy-accordions" aria-label="PARUTHI policies">
-          <h4>Policies &amp; Information</h4>
-          <details><summary>Size Chart</summary><p>Choose from the sizes shown for each product. For exact garment measurements, please contact PARUTHI on WhatsApp before ordering.</p></details>
-          <details><summary>Shipping &amp; Dispatch</summary><p>Delivery charges are ₹70. Free delivery on orders above ₹1,499. Delivery may take 7–10 days. UPI, debit and credit cards, and wallets are accepted through available Razorpay checkout options. Deliveries are available within India and across the globe; international charges and timelines depend on destination.</p></details>
-          <details><summary>Return &amp; Exchange</summary><p>Every item is quality-checked before dispatch. Returns or exchanges are not accepted for change of mind, size preference or incorrect selection. If an item arrives damaged, defective or different from the order, contact PARUTHI promptly with clear photos so we can review and assist. This does not limit rights that cannot legally be excluded under applicable consumer-protection law.</p></details>
-          <details><summary>Cancellation &amp; Refund</summary><p>Contact PARUTHI promptly before dispatch to cancel an unshipped order. Approved refunds are processed to the original payment method after inspection or verification.</p></details>
-          <details><summary>Privacy Policy</summary><p>Your name, phone number, email and delivery address are used to process, ship and confirm your order. Online payments are processed securely via Razorpay; PARUTHI does not store card or UPI credentials.</p></details>
-          <details><summary>Contact PARUTHI</summary><p>76 Laxminagar Main Road, Tiruppur 641 602<br>WhatsApp: +91 73394 78996<br>Email: houseofparuthi@gmail.com</p></details>
-        </div>
-        <div class="price-row" style="margin:8px 0;">
-          <span class="price-now" id="zoomPrice" style="font-size:1.3rem;"></span>
-          <span class="price-old" id="zoomOrigPrice"></span>
-        </div>
-        <div class="size-feedback-msg" id="zoomSizeFeedback"></div>
-        <div class="size-label-row">
-          <span>Select Size:</span>
-        </div>
-        <div class="size-pills" id="zoomSizePills"></div>
-        <div class="zoom-action-group">
-          <button type="button" class="add-cart-btn" id="zoomAddBtn">Add to Paruthi Bag</button>
-          <button type="button" class="buy-now-btn" id="zoomBuyBtn">Buy Now</button>
+        <h4 class="zoom-information-heading">Information</h4>
+        <div class="zoom-purchase-sticky">
+          <div class="price-row" style="margin:8px 0;">
+            <span class="price-now" id="zoomPrice" style="font-size:1.3rem;"></span>
+            <span class="price-old" id="zoomOrigPrice"></span>
+          </div>
+          <div class="size-feedback-msg" id="zoomSizeFeedback"></div>
+          <div class="size-label-row"><span>Select Size:</span></div>
+          <div class="size-pills" id="zoomSizePills"></div>
+          <div class="zoom-action-group">
+            <button type="button" class="add-cart-btn" id="zoomAddBtn">Add to Paruthi Bag</button>
+            <button type="button" class="buy-now-btn" id="zoomBuyBtn">Buy Now</button>
+          </div>
         </div>
       </div>
     </div>
