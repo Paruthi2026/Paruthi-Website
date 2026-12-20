@@ -273,6 +273,17 @@
     }
     .hero-banner-dot { width: 7px; height: 7px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.6); cursor: pointer; padding: 0; }
     .hero-banner-dot.active { background: var(--gold-light); transform: scale(1.2); }
+    .hero-banner-link { display:block; width:100%; height:100%; position:relative; color:inherit; text-decoration:none; cursor:pointer; }
+    .hero-banner-link:focus-visible { outline:3px solid var(--gold); outline-offset:-5px; }
+    .hero-copy-overlay { position:absolute; left:5%; bottom:9%; z-index:2; max-width:min(520px,88%); padding:14px 18px; border-radius:16px; background:rgba(255,250,247,.88); box-shadow:0 5px 22px rgba(60,20,35,.12); pointer-events:none; }
+    .hero-copy-overlay strong { display:block; color:var(--magenta-dark); font-family:Georgia,serif; font-size:clamp(1.05rem,2.3vw,1.8rem); line-height:1.2; }
+    .hero-copy-overlay span { display:inline-block; margin-top:8px; padding:8px 17px; border-radius:999px; background:var(--magenta); color:#fff; font-size:.85rem; font-weight:700; }
+    .custom-below-collection { max-width:1220px; margin:0 auto 28px; padding:0 16px; }
+    .custom-highlight-card { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 24px; border:1px solid #9bc9a8; border-radius:20px; background:linear-gradient(120deg,#edf8ef,#dff1e4); box-shadow:0 8px 24px rgba(30,110,65,.10); }
+    .custom-highlight-card h2 { color:#176b43; font-size:clamp(1.25rem,2.4vw,1.8rem); margin:0 0 4px; }
+    .custom-highlight-card p { color:#38664b; margin:0; font-size:.9rem; }
+    .custom-highlight-card .choose-own-btn { flex:0 0 auto; padding:12px 22px; }
+    @media(max-width:680px){ .hero-copy-overlay{left:4%;bottom:8%;padding:9px 11px;max-width:92%;} .hero-copy-overlay span{font-size:.72rem;padding:6px 12px;margin-top:5px;} .custom-highlight-card{align-items:flex-start;flex-direction:column;padding:16px;} .custom-highlight-card .choose-own-btn{width:100%;} }
 
     .hero-copy { text-align: center; max-width: 780px; margin: 0 auto; }
     .hero-pill {
@@ -890,8 +901,8 @@
     <div class="top-bar-inner">
       <div class="ticker-viewport" aria-label="Store Announcements">
         <div class="ticker-track">
-          <span class="ticker-item" id="tickerTextA">SIMPLE EDITION - TINY TRADITION</span>
-          <span class="ticker-item" id="tickerTextB" aria-hidden="true">SIMPLE EDITION - TINY TRADITION</span>
+          <span class="ticker-item" id="tickerTextA">DELIVERY ₹70 | FREE DELIVERY ABOVE ₹1,499 | ONLINE PAYMENT ONLY</span>
+          <span class="ticker-item" id="tickerTextB" aria-hidden="true">DELIVERY ₹70 | FREE DELIVERY ABOVE ₹1,499 | ONLINE PAYMENT ONLY</span>
         </div>
       </div>
       <div class="top-social">
@@ -945,7 +956,10 @@
       <div class="hero-banner-stage" id="heroBannerStage">
         <div class="hero-banner-track" id="heroBannerTrack">
           <div class="hero-banner-slide">
-            <img id="heroBannerFallbackImg" src="Herobanner.webp" alt="PARUTHI full-width cotton clothing collection banner" fetchpriority="high" decoding="async" />
+            <a class="hero-banner-link" href="#collection" onclick="event.preventDefault();document.getElementById('collection').scrollIntoView({behavior:'smooth',block:'start'});">
+              <img id="heroBannerFallbackImg" src="Herobanner.webp" alt="PARUTHI premium breathable Hakoba fabric cotton collection" fetchpriority="high" decoding="async" />
+              <span class="hero-copy-overlay"><strong>Premium Breathable Hakoba Fabric Cotton</strong><span>Shop Now</span></span>
+            </a>
           </div>
         </div>
       </div>
@@ -984,7 +998,6 @@
       <div class="category-filter-stack">
         <div class="category-pills" id="categoryPills"><button type="button" class="cat-pill active" data-cat="All">All</button></div>
       </div>
-      <button type="button" class="choose-own-btn" onclick="openCustomSelection()">Choose your Own</button>
       <div class="filter-controls-right">
         <select id="sortSelect" class="sort-select" aria-label="Sort products" onchange="renderProducts()">
           <option value="default">Sort: Featured</option>
@@ -1003,6 +1016,13 @@
         <h3>Loading collection...</h3>
         <p>Fetching live items and stock from PARUTHI.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="custom-below-collection" id="custom-order">
+    <div class="custom-highlight-card">
+      <div><h2>Choose your Own</h2><p>Create your customised look with your choice of FAB, CUT &amp; FIT.</p></div>
+      <button type="button" class="choose-own-btn" onclick="openCustomSelection()">Start Custom Selection</button>
     </div>
   </section>
 
@@ -1054,7 +1074,7 @@
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('sizechart')">Size Chart</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('washcare')">Wash Care</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('shipping')">Shipping &amp; Dispatch Policy</button>
-        <button type="button" class="footer-link-btn" onclick="openPolicyPage('returns')">Return &amp; Exchange Policy</button>
+        <button type="button" class="footer-link-btn" onclick="openPolicyPage('returns')">No Return &amp; No Exchange Policy</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('cancellation')">Cancellation &amp; Refund Policy</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('privacy')">Privacy Policy</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('contact')">Contact PARUTHI (Tiruppur)</button>
@@ -1138,7 +1158,7 @@
           <input type="checkbox" id="policyAgreeCheck" />
           <span>
             I agree to the
-            <button type="button" onclick="openPolicyPage('returns')">Return &amp; Exchange Policy</button>,
+            <button type="button" onclick="openPolicyPage('returns')">No Return &amp; No Exchange Policy</button>,
             <button type="button" onclick="openPolicyPage('cancellation')">Cancellation &amp; Refund</button>, and
             <button type="button" onclick="openPolicyPage('privacy')">Privacy Policy</button>.
           </span>
@@ -1246,11 +1266,10 @@
         facebook: "https://www.facebook.com/profile.php?id=61596772737210"
       },
       sizeChart: [
-        { size: "6-12M", chest: "19 in", length: "15 in", note: "Infants" },
-        { size: "1-2Y", chest: "21 in", length: "17 in", note: "Toddlers" },
-        { size: "2-3Y", chest: "22 in", length: "19 in", note: "Early Kids" },
-        { size: "4-5Y", chest: "24 in", length: "22 in", note: "Kids" },
-        { size: "6-7Y", chest: "26 in", length: "25 in", note: "Growing Kids" }
+        { size: "1-2Y", chest: "Please contact us", length: "Please contact us", note: "Toddlers" },
+        { size: "3-4Y", chest: "Please contact us", length: "Please contact us", note: "Kids" },
+        { size: "5-6Y", chest: "Please contact us", length: "Please contact us", note: "Kids" },
+        { size: "7-8Y", chest: "Please contact us", length: "Please contact us", note: "Growing Kids" }
       ]
     };
 
@@ -1497,7 +1516,7 @@
       if (!track) return;
       const resolved = urls.map(resolveImage);
       track.innerHTML = resolved.map((src, i) => `
-        <div class="hero-banner-slide"><img src="${src}" alt="PARUTHI Banner ${i + 1}" /></div>
+        <div class="hero-banner-slide"><a class="hero-banner-link" href="#collection" onclick="event.preventDefault();document.getElementById('collection').scrollIntoView({behavior:'smooth',block:'start'});"><img src="${src}" alt="PARUTHI premium breathable Hakoba fabric cotton banner ${i + 1}" /><span class="hero-copy-overlay"><strong>Premium Breathable Hakoba Fabric Cotton</strong><span>Shop Now</span></span></a></div>
       `).join("");
       bannerIndex = 0;
       track.style.transform = "translateX(0%)";
@@ -2301,7 +2320,7 @@
       if (!selectedCustomFab || !selectedCustomCut || !selectedCustomFit) { showToast("Please select one FAB, one CUT design and one FIT size."); return; }
       const details = getSavedDeliveryDetails();
       const cutProduct = (window.customCutProducts || []).find(product => product.style_id === selectedCustomCut);
-      const message = `Hello *PARUTHI*! I would like a *Customised FAB, CUT & FIT Order*.\n\n*Customer Details*\nName: ${details.customerName || "Not provided"}\nWhatsApp: ${details.phone || "Not provided"}\nEmail: ${details.email || "Not provided"}\nAddress: ${details.address || "Not provided"}\n\n*My Selections*\nFAB: ${selectedCustomFab.name}\nFAB Image: ${selectedCustomFab.image}\nCUT Style ID: ${selectedCustomCut}\nProduct ID: ${selectedCustomCut}\nCUT Image: ${cutProduct ? cutProduct.image : ""}\nFIT: ${selectedCustomFit}\n\nPlease contact me to confirm availability and pricing.`;
+      const message = `Hello *PARUTHI*! I would like a *Customised FAB, CUT & FIT Order*.\n\n*Customer Details*\nName: ${details.customerName || "Not provided"}\nWhatsApp: ${details.phone || "Not provided"}\nEmail: ${details.email || "Not provided"}\nAddress: ${details.address || "Not provided"}\n\n*My Selections*\nFAB: ${selectedCustomFab.name}\nFAB Image: ${selectedCustomFab.image}\nCUT Style ID: ${selectedCustomCut}\nProduct ID: ${selectedCustomCut}\nCUT Image: ${cutProduct ? cutProduct.image : ""}\nFIT: ${selectedCustomFit}\n\nPlease contact me to confirm availability, final pricing and delivery timeline. No advance payment is being collected through this website.`;
       window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
       closeCustomSelection();
     }
@@ -2316,11 +2335,11 @@
         sizechart: {
           title: "Size Chart",
           html: `
-            <p>Measurements below are garment reference guides. Please check chest and length before ordering.</p>
+            <p>Choose from the same age sizes shown on the products. For exact garment measurements, please contact PARUTHI on WhatsApp before ordering.</p>
             <table class="size-table">
-              <thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Age Guide</th></tr></thead>
+              <thead><tr><th>Product Size</th><th>Age Guide</th></tr></thead>
               <tbody>
-                ${STORE_CONFIG.sizeChart.map(r => `<tr><td><strong>${r.size}</strong></td><td>${r.chest}</td><td>${r.length}</td><td>${r.note}</td></tr>`).join("")}
+                ${STORE_CONFIG.sizeChart.map(r => `<tr><td><strong>${r.size}</strong></td><td>${r.note}</td></tr>`).join("")}
               </tbody>
             </table>
           `
