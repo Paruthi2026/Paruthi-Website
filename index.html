@@ -408,7 +408,8 @@
       background: var(--bg-cream);
       cursor: pointer;
     }
-    .search-box { position: relative; width: 220px; }
+    .filter-controls-right { position:relative; }
+    .search-box { position:absolute; right:0; top:calc(100% + 7px); width:min(240px,72vw); z-index:35; }
     .search-box-collapsed { display:none; }
     .search-icon-btn { width:30px;height:30px;border:1px solid var(--border-soft);border-radius:50%;background:var(--bg-cream);color:var(--magenta-dark);font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center; }
     .search-box.search-box-open { display:block; }
@@ -736,6 +737,52 @@
     .buy-size-confirm { width:100%; border:0; border-radius:999px; padding:11px 16px; background:var(--magenta); color:#fff; font-weight:700; cursor:pointer; }
     .buy-size-confirm:disabled { opacity:.45; cursor:not-allowed; }
 
+
+    .hero-under-tagline {
+      margin: 7px auto 0;
+      padding: 0 12px;
+      text-align: center;
+      color: var(--magenta-dark);
+      font-size: .76rem;
+      line-height: 1.3;
+      font-weight: 600;
+      letter-spacing: .015em;
+      background: transparent;
+    }
+    .floating-social-stack { gap: 10px; }
+    .footer-address, .footer-global { font-size: .78rem; opacity: .92; margin-top: 3px; }
+    .footer-global { color: var(--gold-light); font-weight: 600; }
+    .footer-compact-links {
+      display:flex;
+      flex-direction:row;
+      flex-wrap:wrap;
+      justify-content:center;
+      align-items:center;
+      gap:6px 14px;
+      margin-top:12px;
+    }
+    .footer-compact-links .footer-link-btn {
+      border:0;
+      background:transparent;
+      color:inherit;
+      padding:3px 0;
+      font:inherit;
+      font-size:.76rem;
+      line-height:1.35;
+      white-space:nowrap;
+      cursor:pointer;
+      text-decoration:underline;
+      text-underline-offset:3px;
+    }
+    .coming-soon-label { display:block; font-size:.48rem; line-height:1; opacity:.75; font-weight:500; }
+    .cat-custom-pill { border-color:#168653; color:#168653; font-weight:700; }
+    .cat-custom-pill:hover { background:#168653; color:#fff; }
+    @media(max-width:680px) {
+      .footer-compact-links { gap:5px 11px; }
+      .footer-compact-links .footer-link-btn { font-size:.68rem; }
+      .hero-under-tagline { font-size:.7rem; }
+    }
+
     .why-choose-image { display:block; width:100%; height:auto; max-width:100%; }
     .choose-section { max-width:1220px; margin:24px auto; padding:0 16px; }
     .footer-inner { max-width:1220px; margin:0 auto; display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-start; flex-wrap:nowrap; gap:10px; padding-bottom:12px; border-bottom:1px solid rgba(243,229,171,.22); }
@@ -887,7 +934,7 @@
       .category-pills { flex-wrap:nowrap; white-space:nowrap; overflow-x:auto; }
       .cat-pill { padding:5px 8px; font-size:.65rem; }
       .filter-controls-right { flex:0 0 auto; width:auto; }
-      .filter-controls-right .search-box { position:absolute; right:16px; top:100%; z-index:20; width:min(220px,65vw); }
+      .filter-controls-right .search-box { position:absolute; right:0; top:calc(100% + 7px); z-index:35; width:min(220px,65vw); }
       .card-action-group { grid-template-columns: 1fr; gap: 5px; }
     }
     @media (max-width: 680px) {
@@ -912,76 +959,8 @@
   </style>
 </head>
 <body>
-
-  <div class="top-bar">
-    <div class="top-bar-inner">
-      <div class="ticker-viewport" aria-label="Store Announcements">
-        <div class="ticker-track">
-          <span class="ticker-item" id="tickerTextA">HAKOBA FAB | DELIVERY ₹70 | FREE DELIVERY ABOVE ₹1,499</span>
-          <span class="ticker-item" id="tickerTextB" aria-hidden="true">HAKOBA FAB | DELIVERY ₹70 | FREE DELIVERY ABOVE ₹1,499</span>
-        </div>
-      </div>
-      <div class="top-social">
-        <a id="igLink" class="brand-social-btn ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        </a>
-        <a id="fbLink" class="brand-social-btn fb" href="#" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
-        </a>
-        <a id="topWaLink" class="brand-social-btn wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <header id="siteHeader">
-    <div class="nav-wrap">
-      <a href="#top" class="brand-link" onclick="closePolicyPage()">
-        <div class="brand-mini-badge" aria-hidden="true">
-          <img id="headerLogoImg" src="Paruthilogo.webp" alt="PARUTHI Logo" style="width:100%;height:100%;object-fit:cover;display:block;" />
-        </div>
-        <div class="brand-title-group">
-          <span class="brand-name">PARUTHI</span>
-          <span class="brand-tagline">Simple Edition, Tiny Tradition</span>
-        </div>
-      </a>
-
-      <div class="nav-actions">
-        <button type="button" class="fav-header-btn share-header-btn" onclick="shareParuthiPage()" aria-label="Share PARUTHI" title="Share PARUTHI">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>
-        </button>
-        <button type="button" class="fav-header-btn" id="headerFavBtn" onclick="toggleFavDrawer(true)" aria-label="Saved Favorites" title="Saved Favorites">
-          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-          <span class="cart-badge" id="favCount">0</span>
-        </button>
-        <button type="button" class="cart-trigger" id="headerBagBtn" onclick="toggleCart(true)" aria-label="Paruthi Bag" title="Paruthi Bag">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span class="cart-badge" id="cartCount">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <section class="hero" id="top">
-    <div class="hero-inner">
-      <div class="hero-banner-stage" id="heroBannerStage">
-        <div class="hero-banner-track" id="heroBannerTrack">
-          <div class="hero-banner-slide">
-            <a class="hero-banner-link" href="#collection" onclick="event.preventDefault();document.getElementById('collection').scrollIntoView({behavior:'smooth',block:'start'});">
-              <img id="heroBannerFallbackImg" src="Herobanner.webp" alt="PARUTHI premium breathable Hakoba fabric cotton collection" fetchpriority="high" decoding="async" />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      
-    </div>
   </section>
+  <p class="hero-under-tagline">Premium Breathable Hakoba Fabric Cotton</p>
 
     <div class="custom-modal-backdrop" id="customSelectionModal" role="dialog" aria-modal="true" aria-label="Custom order selections" onclick="if(event.target===this)closeCustomSelection()">
       <div class="custom-modal">
@@ -1058,7 +1037,7 @@
         <div>
           <h3>PARUTHI</h3>
           <p style="font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;">Simple Edition, Tiny Tradition</p>
-          <p style="font-size: 0.8rem; opacity: 0.9;">71 Laxminagar Main Road, Tiruppur 641 607 • Delivering to the Globe</p>
+          <p class="footer-address">76 Laxminagar Main Road, Tiruppur 641 602</p><p class="footer-global">Delivering to the Globe</p>
           <div class="footer-contact-details">Phone: <a href="tel:+917339478996">+91 73394 78996</a><br>Email: <a href="mailto:houseofparuthi@gmail.com">houseofparuthi@gmail.com</a></div>
           <div class="footer-social-icons">
             <a id="footerIg" class="brand-social-btn ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
@@ -1074,14 +1053,13 @@
         </div>
       </div>
 
-      <nav class="footer-vertical-menu" aria-label="Policies and Information">
+      <nav class="footer-vertical-menu footer-compact-links" aria-label="Policies and Information">
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('sizechart')">Size Chart</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('washcare')">Wash Care</button>
-        <button type="button" class="footer-link-btn" onclick="openPolicyPage('shipping')">Shipping &amp; Dispatch Policy</button>
-        <button type="button" class="footer-link-btn" onclick="openPolicyPage('returns')">No Return &amp; No Exchange Policy</button>
-        <button type="button" class="footer-link-btn" onclick="openPolicyPage('cancellation')">Cancellation &amp; Refund Policy</button>
+        <button type="button" class="footer-link-btn" onclick="openPolicyPage('shipping')">Shipping Policy</button>
+        <button type="button" class="footer-link-btn" onclick="openPolicyPage('returns')">Return &amp; Exchange</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('privacy')">Privacy Policy</button>
-        <button type="button" class="footer-link-btn" onclick="openPolicyPage('contact')">Contact PARUTHI (Tiruppur)</button>
+        <button type="button" class="footer-link-btn" onclick="openPolicyPage('contact')">Contact</button>
       </nav>
     </div>
     <div class="copyright">
@@ -1113,6 +1091,9 @@
   </div>
 
   <div class="floating-social-stack" aria-label="WhatsApp Support">
+    <a id="floatingIg" class="brand-social-btn ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
     <a id="floatingWa" class="brand-social-btn wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp Us" title="WhatsApp Us">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
     </a>
@@ -1263,7 +1244,7 @@
 
     const STORE_CONFIG = {
       brandName: "PARUTHI",
-      businessAddress: "71 Laxminagar Main Road, Tiruppur 641 607, Tamil Nadu, India",
+      businessAddress: "76 Laxminagar Main Road, Tiruppur 641 602, Tamil Nadu, India",
       whatsappNumber: "917339478996",
       supportEmail: "houseofparuthi@gmail.com",
       sheetCsvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSF74AI53C07B9YrPYiT_RkQeFndjemz6o2g_cL7jDfqfmY-k-hJuFtKjGRtvvvn31sSFri8NyByKRE/pub?output=csv",
@@ -1313,15 +1294,15 @@
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
       const waGeneral = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent("Hi PARUTHI! I have a query about your cotton collection.")}`;
-      ["topWaLink", "footerWa", "floatingWa"].forEach(id => {
+      ["footerWa", "floatingWa"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = waGeneral;
       });
-      ["igLink", "footerIg"].forEach(id => {
+      ["igLink", "footerIg", "floatingIg"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = STORE_CONFIG.socialLinks.instagram;
       });
-      ["fbLink", "footerFb"].forEach(id => {
+      ["footerFb"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.href = STORE_CONFIG.socialLinks.facebook;
       });
@@ -1455,6 +1436,13 @@
         renderCustomCutOptions();
         loadCustomFabOptions();
         updateFavUI();
+        const sharedProductId = new URLSearchParams(window.location.search).get("product");
+        if (sharedProductId) {
+          const sharedProduct = products.find(item => String(item.id) === sharedProductId);
+          if (sharedProduct) {
+            setTimeout(() => openZoomModal(sharedProduct.id, 0), 250);
+          }
+        }
       } catch (_) {
         setCatalogState("Please retry", "Unable to load products right now. Please check your connection and retry.", true);
       }
@@ -1563,12 +1551,14 @@
     }
 
     function initCategories() {
-      const available = products.flatMap(p => [p.main_category, p.sub_category, p.category]).filter(Boolean).map(v => String(v).trim().toLowerCase());
-      const desired = ["All", "Kiddos", "Girls", "Boys"];
-      const cats = desired.filter(c => c === "All" || available.includes(c.toLowerCase()) || (c === "Kiddos" && available.some(v => ["kids","children","child"].includes(v))));
       const wrap = document.getElementById("categoryPills");
       if (!wrap) return;
-      wrap.innerHTML = cats.map(c => `<button type="button" class="cat-pill ${c === activeCategory ? "active" : ""}" onclick="setCategory('${c}')">${c}</button>`).join("");
+      const cats = ["All", "Kiddos", "Girls", "Boys", "Adults", "Custom"];
+      wrap.innerHTML = cats.map(c => {
+        if (c === "Custom") return `<button type="button" class="cat-pill cat-custom-pill" onclick="document.getElementById('custom-order').scrollIntoView({behavior:'smooth',block:'start'})">Custom</button>`;
+        if (c === "Adults") return `<button type="button" class="cat-pill" onclick="showToast('Adults collection coming soon. Explore Choose your Own below.')">Adults <small class="coming-soon-label">Coming Soon</small></button>`;
+        return `<button type="button" class="cat-pill ${c === activeCategory ? "active" : ""}" onclick="setCategory('${c}')">${c}</button>`;
+      }).join("");
     }
 
     function setCategory(cat) {
@@ -1589,7 +1579,7 @@
       let list = products.filter(p => {
         const categoryValues = [p.main_category, p.category, p.sub_category, p.gender, p.audience, p.target_group].filter(Boolean).map(v => String(v).trim().toLowerCase());
         const wanted = activeCategory.toLowerCase();
-        const matchCat = activeCategory === "All" || categoryValues.includes(wanted) || (wanted === "kiddos" && categoryValues.some(v => ["kids", "boys", "girls", "children", "child"].includes(v))) || (wanted === "adults" && categoryValues.some(v => ["womens", "women", "mens", "men", "adult"].includes(v))) || (wanted === "kids" && categoryValues.some(v => ["kiddos", "children", "child"].includes(v))) || (wanted === "womens" && categoryValues.includes("women"));
+        const matchCat = activeCategory === "All" || categoryValues.includes(wanted) || (wanted === "kiddos" && categoryValues.some(v => ["kids", "kiddos", "boys", "girls", "children", "child"].includes(v))) || (wanted === "adults" && categoryValues.some(v => ["womens", "women", "mens", "men", "adult"].includes(v))) || (wanted === "kids" && categoryValues.some(v => ["kiddos", "children", "child"].includes(v))) || (wanted === "womens" && categoryValues.includes("women"));
         const matchQ = !q ||
           p.name.toLowerCase().includes(q) ||
           p.style_id.toLowerCase().includes(q) ||
@@ -1850,7 +1840,7 @@
       const shareData = {
         title: `${p.name} | PARUTHI`,
         text: `Discover ${p.name} at PARUTHI. Style: ${p.style_id}.`,
-        url: window.location.href
+        url: `${window.location.origin}${window.location.pathname}?product=${encodeURIComponent(p.id)}#collection`
       };
       try {
         if (navigator.share) {
@@ -2416,10 +2406,16 @@
           `
         },
         returns: {
-          title: "No Return & No Exchange Policy",
+          title: "Return, Exchange & Cancellation",
           html: `
+            <h3>Return &amp; Exchange</h3>
             <p>Every item is quality-checked before dispatch. We do not accept returns or exchanges for change of mind, size preference or incorrect selection.</p>
             <p>If an item arrives damaged, defective or different from the order, please contact PARUTHI promptly with clear photos so we can review and assist. This policy does not limit any rights that cannot legally be excluded under applicable consumer-protection law.</p>
+            <h3>Cancellation &amp; Refund</h3>
+            <ul>
+              <li><strong>Order Cancellation:</strong> Contact us promptly before dispatch to request cancellation of an unshipped order.</li>
+              <li><strong>Refunds:</strong> Approved refunds are processed back to the original payment method after verification.</li>
+            </ul>
           `
         },
         washcare: {
