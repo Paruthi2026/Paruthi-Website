@@ -112,6 +112,7 @@
       border-bottom: 1px solid var(--border-soft);
     }
     .nav-wrap {
+      position: relative;
       max-width: 1220px;
       margin: 0 auto;
       padding: 10px 16px;
@@ -120,7 +121,7 @@
       justify-content: space-between;
       gap: 14px;
     }
-    .brand-link { text-decoration: none; display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-link { text-decoration: none; display: flex; align-items: center; gap: 10px; min-width: 0; position:absolute; left:50%; transform:translateX(-50%); }
     .brand-mini-badge {
       width: 46px;
       height: 46px;
@@ -132,7 +133,7 @@
       flex-shrink: 0;
     }
     .brand-title-group { display: flex; flex-direction: column; min-width: 0; }
-    .brand-name { font-size: 1.65rem; font-weight:800; letter-spacing: 0.045em; color: var(--magenta); line-height: 1; }
+    .brand-name { font-size: 1.72rem; font-weight:800; letter-spacing: 0.045em; color: var(--magenta); line-height: 1; }
     .brand-tagline {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
@@ -745,6 +746,18 @@
     .buy-size-confirm { width:100%; border:0; border-radius:999px; padding:11px 16px; background:var(--magenta); color:#fff; font-weight:700; cursor:pointer; }
     .buy-size-confirm:disabled { opacity:.45; cursor:not-allowed; }
 
+
+    .zoom-product-information { margin: 12px 0; border-top:1px solid var(--border-soft); }
+    .zoom-info-row { padding:8px 0; border-bottom:1px solid var(--border-soft); }
+    .zoom-info-row > strong { display:block; color:var(--magenta-dark); font-size:.78rem; margin-bottom:2px; }
+    .zoom-info-row p { margin:0; }
+    .zoom-policy-accordions { margin:14px 0 18px; border-top:1px solid var(--border-soft); }
+    .zoom-policy-accordions h4 { color:var(--magenta-dark); font-size:.92rem; margin:10px 0 6px; }
+    .zoom-policy-accordions details { border-bottom:1px solid var(--border-soft); padding:9px 2px; }
+    .zoom-policy-accordions summary { cursor:pointer; color:var(--text-dark); font-size:.8rem; font-weight:700; }
+    .zoom-policy-accordions details p { color:var(--text-muted); font-size:.76rem; line-height:1.55; margin:8px 0 2px; }
+    @media (max-width:680px) { .brand-link { gap:6px; } .brand-mini-badge { width:38px; height:38px; } .brand-name { font-size:1.48rem; } .brand-tagline { font-size:.66rem; } .nav-wrap { padding-left:8px; padding-right:8px; } .nav-actions { margin-left:auto; } }
+
     .why-choose-image { display:block; width:100%; height:auto; max-width:100%; }
     .choose-section { max-width:1220px; margin:24px auto; padding:0 16px; }
     .footer-inner { max-width:1220px; margin:0 auto; display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-start; flex-wrap:nowrap; gap:10px; padding-bottom:12px; border-bottom:1px solid rgba(243,229,171,.22); }
@@ -921,6 +934,18 @@
         text-align: center;
       }
     }
+
+    .zoom-product-information { margin: 12px 0; border-top:1px solid var(--border-soft); }
+    .zoom-info-row { padding:8px 0; border-bottom:1px solid var(--border-soft); }
+    .zoom-info-row > strong { display:block; color:var(--magenta-dark); font-size:.78rem; margin-bottom:2px; }
+    .zoom-info-row p { margin:0; }
+    .zoom-policy-accordions { margin:14px 0 18px; border-top:1px solid var(--border-soft); }
+    .zoom-policy-accordions h4 { color:var(--magenta-dark); font-size:.92rem; margin:10px 0 6px; }
+    .zoom-policy-accordions details { border-bottom:1px solid var(--border-soft); padding:9px 2px; }
+    .zoom-policy-accordions summary { cursor:pointer; color:var(--text-dark); font-size:.8rem; font-weight:700; }
+    .zoom-policy-accordions details p { color:var(--text-muted); font-size:.76rem; line-height:1.55; margin:8px 0 2px; }
+    @media (max-width:680px) { .brand-link { gap:6px; } .brand-mini-badge { width:38px; height:38px; } .brand-name { font-size:1.48rem; } .brand-tagline { font-size:.66rem; } .nav-wrap { padding-left:8px; padding-right:8px; } .nav-actions { margin-left:auto; } }
+
     .why-choose-image { display:block; width:100%; height:auto; max-width:900px; margin:0 auto; border-radius:12px; }
   </style>
 </head>
@@ -939,13 +964,6 @@
       </a>
 
       <div class="nav-actions">
-        <button type="button" class="fav-header-btn share-header-btn" onclick="shareParuthiPage()" aria-label="Share PARUTHI" title="Share PARUTHI">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.6 6.8-4.2M8.6 13.4l6.8 4.2"/></svg>
-        </button>
-        <button type="button" class="fav-header-btn" id="headerFavBtn" onclick="toggleFavDrawer(true)" aria-label="Saved Favorites" title="Saved Favorites">
-          <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-          <span class="cart-badge" id="favCount">0</span>
-        </button>
         <button type="button" class="cart-trigger" id="headerBagBtn" onclick="toggleCart(true)" aria-label="Paruthi Bag" title="Paruthi Bag">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
@@ -1056,7 +1074,7 @@
         <div>
           <h3>PARUTHI</h3>
           <p style="font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;">Simple Edition, Tiny Tradition</p>
-          <p style="font-size: 0.8rem; opacity: 0.9;">76 Laxminagar Main Road,<br>Tiruppur 641 602<br>Delivering to the Globe</p>
+          <p style="font-size: 0.8rem; opacity: 0.9;">76 Laxminagar Main Road,<br>Tiruppur 641 602<br><strong>Delivering to the Globe</strong></p>
           <div class="footer-contact-details">Phone: <a href="tel:+917339478996">+91 73394 78996</a><br>Email: <a href="mailto:houseofparuthi@gmail.com">houseofparuthi@gmail.com</a></div>
           <div class="footer-social-icons">
             <a id="footerIg" class="brand-social-btn ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
@@ -1216,10 +1234,24 @@
       <div class="zoom-details">
         <div class="product-meta" id="zoomCategory"></div>
         <h3 id="zoomTitle"></h3>
-        <p class="product-fabric" id="zoomFabric"></p>
-        <p class="product-desc" id="zoomDesc"></p>
-        <p class="product-desc" id="zoomWashCare" style="display:none;"></p>
-        <p class="product-color-tag" id="zoomColors" style="margin-bottom:8px;"></p>
+        <div class="zoom-product-information">
+          <div class="zoom-info-row" id="zoomDescriptionRow"><strong>Description</strong><p class="product-desc" id="zoomDesc"></p></div>
+          <div class="zoom-info-row"><strong>Fabric</strong><p class="product-fabric" id="zoomFabric"></p></div>
+          <div class="zoom-info-row"><strong>Style</strong><p class="product-desc" id="zoomStyleValue"></p></div>
+          <div class="zoom-info-row"><strong>Sizes</strong><p class="product-desc" id="zoomSizesText"></p></div>
+          <div class="zoom-info-row"><strong>Customisation Available</strong><p class="product-desc" id="zoomCustomisation"></p></div>
+          <div class="zoom-info-row" id="zoomWashCareRow"><strong>Wash Care</strong><p class="product-desc" id="zoomWashCare"></p></div>
+          <p class="product-color-tag" id="zoomColors" style="margin-bottom:8px;"></p>
+        </div>
+        <div class="zoom-policy-accordions" aria-label="PARUTHI policies">
+          <h4>Policies &amp; Information</h4>
+          <details><summary>Size Chart</summary><p>Choose from the sizes shown for each product. For exact garment measurements, please contact PARUTHI on WhatsApp before ordering.</p></details>
+          <details><summary>Shipping &amp; Dispatch</summary><p>Delivery charges are ₹70. Free delivery on orders above ₹1,499. Delivery may take 7–10 days. UPI, debit and credit cards, and wallets are accepted through available Razorpay checkout options. Deliveries are available within India and across the globe; international charges and timelines depend on destination.</p></details>
+          <details><summary>Return &amp; Exchange</summary><p>Every item is quality-checked before dispatch. Returns or exchanges are not accepted for change of mind, size preference or incorrect selection. If an item arrives damaged, defective or different from the order, contact PARUTHI promptly with clear photos so we can review and assist. This does not limit rights that cannot legally be excluded under applicable consumer-protection law.</p></details>
+          <details><summary>Cancellation &amp; Refund</summary><p>Contact PARUTHI promptly before dispatch to cancel an unshipped order. Approved refunds are processed to the original payment method after inspection or verification.</p></details>
+          <details><summary>Privacy Policy</summary><p>Your name, phone number, email and delivery address are used to process, ship and confirm your order. Online payments are processed securely via Razorpay; PARUTHI does not store card or UPI credentials.</p></details>
+          <details><summary>Contact PARUTHI</summary><p>76 Laxminagar Main Road, Tiruppur 641 602<br>WhatsApp: +91 73394 78996<br>Email: houseofparuthi@gmail.com</p></details>
+        </div>
         <div class="price-row" style="margin:8px 0;">
           <span class="price-now" id="zoomPrice" style="font-size:1.3rem;"></span>
           <span class="price-old" id="zoomOrigPrice"></span>
@@ -1450,6 +1482,7 @@
         products = parsed.items;
         initCategories();
         renderProducts();
+        openSharedProductFromUrl();
         renderCustomCutOptions();
         loadCustomFabOptions();
         updateFavUI();
@@ -1513,7 +1546,8 @@
           size_stocks: sizeStocks,
           fabric: obj.fabric || "HAKOBA FAB",
           wash_care: obj.wash_care || obj.washcare || "",
-          description: obj.description || "",
+          description: obj.description || obj.product_description || "",
+          customisation_available: obj.customisation_available || obj.customization_available || obj.customisation || obj.customization || obj.custom_order || "",
           images: imgs,
           image: imgs[0]
         });
@@ -1732,13 +1766,15 @@
       updateZoomFavoriteButton();
       document.getElementById("zoomCategory").textContent = p.category;
       document.getElementById("zoomTitle").textContent = p.name;
-      document.getElementById("zoomFabric").textContent = p.fabric;
+      document.getElementById("zoomFabric").textContent = p.fabric || "HAKOBA FAB";
+      document.getElementById("zoomStyleValue").textContent = p.style_id || "—";
+      document.getElementById("zoomSizesText").textContent = (p.sizes || []).join(", ") || "Please contact us";
+      document.getElementById("zoomCustomisation").textContent = p.customisation_available || "Please contact us for customisation details.";
       const washEl = document.getElementById("zoomWashCare");
-      washEl.textContent = p.wash_care ? `Wash Care: ${p.wash_care}` : "";
-      washEl.style.display = p.wash_care ? "block" : "none";
+      washEl.textContent = p.wash_care || "Wash gently with similar colours. Use mild detergent, avoid bleach, dry in shade.";
+      document.getElementById("zoomWashCareRow").style.display = "block";
       const descEl = document.getElementById("zoomDesc");
-      descEl.textContent = p.description || "";
-      descEl.style.display = p.description ? "block" : "none";
+      descEl.textContent = p.description || "Description not available.";
       const colEl = document.getElementById("zoomColors");
       colEl.textContent = p.colors ? `Color: ${p.colors}` : "";
       colEl.style.display = p.colors ? "block" : "none";
@@ -1850,22 +1886,36 @@
       updateZoomFavoriteButton();
     }
 
+    function getProductShareUrl(product) {
+      const url = new URL(window.location.href);
+      url.searchParams.set("product", product.style_id);
+      url.hash = "collection";
+      return url.toString();
+    }
+
+    function openSharedProductFromUrl() {
+      const requested = new URLSearchParams(window.location.search).get("product");
+      if (!requested || !products.length) return;
+      const match = products.find(p => String(p.style_id).toLowerCase() === requested.toLowerCase() || String(p.id).toLowerCase() === requested.toLowerCase());
+      if (match) openZoomModal(match.id, 0);
+    }
+
     async function shareZoomProduct() {
       const p = products.find(x => x.id === activeZoomProductId);
       if (!p) return;
       const shareData = {
         title: `${p.name} | PARUTHI`,
         text: `Discover ${p.name} at PARUTHI. Style: ${p.style_id}.`,
-        url: window.location.href
+        url: getProductShareUrl(p)
       };
       try {
         if (navigator.share) {
           await navigator.share(shareData);
         } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(`${shareData.text} ${shareData.url}`);
+          await navigator.clipboard.writeText(shareData.url);
           showToast("Product details copied to share.");
         } else {
-          window.prompt("Copy this product link:", `${shareData.text} ${shareData.url}`);
+          window.prompt("Copy this product link:", shareData.url);
         }
       } catch (err) {
         if (err && err.name !== "AbortError") showToast("Unable to share this product right now.");
