@@ -702,8 +702,9 @@
     .custom-reference-option img { width:78px; height:78px; aspect-ratio:1; object-fit:cover; border-radius:50%; display:block; margin:0 auto; }
     .custom-reference-option span { display:block; font-size:.73rem; font-weight:700; color:var(--text-dark); padding:7px 2px 1px; overflow-wrap:anywhere; }
     .custom-fit-options { display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 4px; }
-    .custom-fit-option { width:76px; height:76px; border:2px solid var(--border-soft); border-radius:50%; background:#fff; color:var(--magenta-dark); font:700 .78rem 'Plus Jakarta Sans',sans-serif; cursor:pointer; }
-    .custom-fit-option.selected { border-color:var(--magenta); background:var(--magenta-soft); box-shadow:0 0 0 3px rgba(158,11,75,.13); }
+    .custom-fit-option { position:relative; width:76px; height:76px; border:2px solid var(--border-soft); border-radius:50%; background:#fff; color:var(--magenta-dark); font:700 .78rem 'Plus Jakarta Sans',sans-serif; cursor:pointer; }
+    .custom-fit-option.selected { border-color:#198754; background:#eef8f1; color:#146c43; box-shadow:0 0 0 3px rgba(25,135,84,.14); }
+    .custom-fit-option.selected::after { content:"✓"; position:absolute; top:-5px; right:-3px; width:23px; height:23px; display:grid; place-items:center; border-radius:50%; background:#198754; color:#fff; border:2px solid #fff; font-size:14px; font-weight:900; line-height:1; box-shadow:0 2px 6px rgba(0,0,0,.2); }
     .custom-empty-note { color:var(--text-muted); font-size:.84rem; padding:8px 0; }
     .custom-modal-backdrop { position:fixed; inset:0; z-index:220; background:rgba(25,10,18,.62); display:none; align-items:center; justify-content:center; padding:16px; }
     .custom-modal-backdrop.open { display:flex; }
@@ -782,7 +783,7 @@
     .custom-reference-option.selected { border:0; background:transparent; box-shadow:none; }
     .custom-reference-option img { width:104px; height:104px; border-radius:50%; object-fit:cover; border:3px solid transparent; box-sizing:border-box; transition:border-color .16s ease, transform .16s ease; }
     .custom-reference-option.selected img { border-color:var(--magenta); transform:scale(1.02); }
-    .custom-reference-option.selected::after { content:"✓"; position:absolute; top:5px; right:calc(50% - 52px); width:27px; height:27px; display:grid; place-items:center; border-radius:50%; background:var(--magenta-dark); color:#fff; border:2px solid #fff; font-size:16px; font-weight:800; line-height:1; box-shadow:0 2px 7px rgba(0,0,0,.22); }
+    .custom-reference-option.selected::after { content:"✓"; position:absolute; top:5px; right:calc(50% - 52px); width:27px; height:27px; display:grid; place-items:center; border-radius:50%; background:#198754; color:#fff; border:2px solid #fff; font-size:16px; font-weight:800; line-height:1; box-shadow:0 2px 7px rgba(0,0,0,.22); }
     .custom-reference-option span { font-size:.76rem; }
     .custom-cut-page .custom-reference-option { padding:5px 3px; }
     .custom-cut-page .custom-reference-option img { width:clamp(88px, 12vw, 112px); height:clamp(88px, 12vw, 112px); }
@@ -1280,7 +1281,6 @@
           <p class="footer-address">76 Laxminagar Main Road, Tiruppur 641602</p>
           <p style="font-size: 0.76rem; opacity: 0.9; margin-top:2px;"><strong>Delivering to the Globe</strong></p>
           <div class="footer-contact-details"><a href="tel:+917339478996">+91 73394 78996</a><a href="mailto:houseofparuthi@gmail.com">houseofparuthi@gmail.com</a></div>
-<div>
         </div>
       </div>
 
@@ -2638,7 +2638,7 @@
     }
     function selectCustomCut(index) { const list = window.customCutProducts || []; const el = document.getElementById("customCutGrid"); const scrollLeft = el ? el.scrollLeft : 0; selectedCustomCut = list[index] ? list[index].style_id : null; renderCustomCutOptions(); const refreshed = document.getElementById("customCutGrid"); if (refreshed) refreshed.scrollLeft = scrollLeft; }
     function selectCustomFit(size) {
-      selectedCustomFit = ["1–2Y", "2–3Y", "4–5Y", "6–7Y", "9–10Y", "XS", "S", "M", "L", "XL", "XXL"].includes(size) ? size : "";
+      selectedCustomFit = ["6M-1Y", "1Y-2Y", "3Y-4Y", "5Y-6Y", "7Y-9Y", "XS", "S", "M", "L", "XL", "XXL"].includes(size) ? size : "";
       document.querySelectorAll(".custom-fit-option").forEach(button => { const active = button.dataset.fit === selectedCustomFit; button.classList.toggle("selected", active); button.setAttribute("aria-pressed", String(active)); });
     }
     function openCustomOrderWhatsApp() {
