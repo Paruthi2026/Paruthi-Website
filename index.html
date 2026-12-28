@@ -776,7 +776,7 @@
     .choose-section { max-width:1220px; margin:24px auto; padding:0 16px; }
     .footer-inner { max-width:1220px; margin:0 auto; display:flex; flex-direction:column; justify-content:flex-start; align-items:flex-start; flex-wrap:nowrap; gap:10px; padding-bottom:12px; border-bottom:1px solid rgba(243,229,171,.22); }
     .footer-brand { display:flex; align-items:center; gap:10px; }
-    .footer-logo-badge { width: 52px; height: 52px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--gold); background: var(--bg-blush); flex-shrink: 0; }
+    .footer-logo-badge { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--gold); background: var(--bg-blush); flex-shrink: 0; }
     .footer-logo-badge img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .footer-brand h3 { font-size: 1.35rem; color: var(--gold-light); letter-spacing: 0.06em; line-height: 1.1; }
     .footer-vertical-menu { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
@@ -786,14 +786,17 @@
     }
 
     .footer-vertical-menu { display:flex; flex-direction:row; flex-wrap:wrap; align-items:center; justify-content:flex-start; gap:7px 14px; }
-    .footer-vertical-menu button.footer-link-btn { font-size:.78rem; white-space:nowrap; }
+    .footer-vertical-menu button.footer-link-btn { font-size:.68rem; white-space:nowrap; }
     .footer-vertical-menu button.footer-link-btn:not(:last-child)::after { content:"·"; margin-left:14px; color:var(--gold-light); }
     .footer-vertical-menu button.footer-link-btn:hover { color: var(--gold-light); text-decoration: underline; }
     .footer-social-icons { display: inline-flex; align-items: center; gap: 10px; margin-top: 6px; }
     .home-contact-strip { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 22px; padding:9px 14px; background:#fff; border-bottom:1px solid var(--border-soft); color:var(--magenta-dark); font-size:.78rem; font-weight:600; }
     .home-contact-strip a { color:inherit; text-decoration:none; }
-    .footer-contact-details { margin-top:5px; font-size:.76rem; line-height:1.45; }
-    .footer-contact-details a { color:#FCE8F0; text-decoration:none; }
+    .footer-contact-details { display:flex; flex-wrap:wrap; align-items:center; gap:4px 18px; margin-top:5px; font-size:.76rem; line-height:1.45; }
+    .footer-contact-details a { color:#FCE8F0; text-decoration:none; white-space:nowrap; }
+    .footer-address { font-size:.76rem; line-height:1.45; opacity:.9; white-space:nowrap; }
+    .policy-back-btn { width:38px; height:38px; padding:0; justify-content:center; border-radius:50%; font-size:1.2rem; }
+    .policy-back-btn .back-store-text { display:none; }
     .copyright { max-width: 1220px; margin: 10px auto 0; font-size: 0.72rem; color: rgba(255, 255, 255, 0.72); text-align: center; }
 
     .policy-page-view {
@@ -1249,10 +1252,9 @@
           <img id="footerLogoImg" src="Paruthilogo.webp" alt="PARUTHI Logo" />
         </div>
         <div>
-          <h3>PARUTHI</h3>
-          <p style="font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 1.05rem;">Simple Edition, Tiny Tradition</p>
-          <p style="font-size: 0.8rem; opacity: 0.9;">76 Laxminagar Main Road,<br>Tiruppur 641 602<br><strong>Delivering to the Globe</strong></p>
-          <div class="footer-contact-details">Phone: <a href="tel:+917339478996">+91 73394 78996</a><br>Email: <a href="mailto:houseofparuthi@gmail.com">houseofparuthi@gmail.com</a></div>
+          <p class="footer-address">76 Laxminagar Main Road, Tiruppur 641602</p>
+          <p style="font-size: 0.76rem; opacity: 0.9; margin-top:2px;"><strong>Delivering to the Globe</strong></p>
+          <div class="footer-contact-details"><a href="tel:+917339478996">+91 73394 78996</a><a href="mailto:houseofparuthi@gmail.com">houseofparuthi@gmail.com</a></div>
           <div class="footer-social-icons">
             <a id="footerIg" class="brand-social-btn ig" href="#" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
@@ -1270,15 +1272,15 @@
       <nav class="footer-vertical-menu" aria-label="Policies and Information">
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('sizechart')">Size Chart</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('washcare')">Wash Care</button>
-        <button type="button" class="footer-link-btn" onclick="openPolicyPage('shipping')">Shipping &amp; Dispatch Policy</button>
+        <button type="button" class="footer-link-btn" onclick="openPolicyPage('shipping')">Shipping &amp; Dispatch</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('returns')">Return &amp; Exchange</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('cancellation')">Cancellation Policy</button>
         <button type="button" class="footer-link-btn" onclick="openPolicyPage('privacy')">Privacy Policy</button>
-        <button type="button" class="footer-link-btn" onclick="openPolicyPage('contact')">Contact PARUTHI (Tiruppur)</button>
+        <button type="button" class="footer-link-btn" onclick="openPolicyPage('contact')">Contact</button>
       </nav>
     </div>
     <div class="copyright">
-      &copy; <span id="yearNow"></span> PARUTHI Clothing • Tiruppur, India. All rights reserved.
+      &copy; 2027 PARUTHI Clothing • Tiruppur, India. All rights reserved.
     </div>
   </footer>
 
@@ -1294,7 +1296,7 @@
             <span class="brand-tagline">Simple Edition, Tiny Tradition</span>
           </div>
         </div>
-        <button type="button" class="policy-back-btn" onclick="closePolicyPage()" aria-label="Back to Store"><span aria-hidden="true">←</span><span>Back to Store</span></button>
+        <button type="button" class="policy-back-btn" onclick="closePolicyPage()" aria-label="Back to Store" title="Back to Store"><span aria-hidden="true">←</span></button>
       </div>
     </div>
     <main class="policy-page-content">
